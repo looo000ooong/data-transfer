@@ -1,0 +1,43 @@
+{
+  "schema": "operator-harness/project@1",
+  "id": "dsv41-indexer",
+  "title": "DeepSeek-V4.1 bf16 indexer on Ascend",
+  "status": "active",
+  "owner": "codeagent",
+  "repositories": {
+    "operator": {
+      "path": "repos/operator",
+      "source": "/home/w00933195/tilelang",
+      "base": "562cbc7c8188d4521920e76b708d00168e778f3b",
+      "branch": "codex/dsv41-indexer/operator",
+      "state": "ready"
+    }
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "at": "2026-11-25T16:08:05.255743+00:00",
+      "action": "create",
+      "owner": "codeagent",
+      "detail": null
+    },
+    {
+      "sequence": 2,
+      "at": "2026-11-25T16:08:35.476654+00:00",
+      "action": "prepare-repository",
+      "owner": "codeagent",
+      "detail": {
+        "repository": "operator"
+      }
+    },
+    {
+      "sequence": 3,
+      "at": "2026-11-25T16:08:35.613546+00:00",
+      "action": "repository-ready",
+      "owner": "codeagent",
+      "detail": {
+        "repository": "operator"
+      }
+    }
+  ]
+}
