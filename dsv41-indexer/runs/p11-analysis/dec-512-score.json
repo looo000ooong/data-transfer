@@ -1,0 +1,32 @@
+{
+  "label": "dec-512-score",
+  "engine": "cube",
+  "device": "950pr",
+  "device_cores": 28,
+  "cores": 28,
+  "dtype": "bf16",
+  "useful_ops": 4194304,
+  "executed_ops": 4194304,
+  "assumptions": [
+    "C5 score kernel: every (m,n,h) MAC is useful",
+    "epilogue relu/mul/sum on AIV over UB not counted as Cube work",
+    "HBM flows: q/k/w read + logits write; mask excluded (compress_lens==n)",
+    "peak = 950PR 28 AIC bf16 Cube 378 TFLOPS (whitepaper Table 3-1)",
+    "HBM peak 1.6 TB/s product spec, not measured"
+  ],
+  "resources": [
+    {
+      "name": "HBM",
+      "payload_bytes": {
+        "q_read": 8192,
+        "k_read": 131072,
+        "w_read": 128,
+        "logits_write": 2048
+      },
+      "bandwidth_gbps": 1600,
+      "basis": "official",
+      "source": "Ascend 950PR product HBM 1.6 TB/s"
+    }
+  ],
+  "measured_time_us": 17.2
+}
