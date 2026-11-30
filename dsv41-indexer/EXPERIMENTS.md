@@ -1,0 +1,83 @@
+# 实验
+
+## E1（p2-port，C1）
+
+- 目标：3.2 npuir → V4.1 bf16 main API 初版
+- 结果：精度 12/12 通过；decode 1.6-8.7x，prefill ~0.53x
+- 取舍：persistent 32 blocks 解决大 grid 崩溃；mask 独立 pass
+- 证据：runs/p2-port/
+
+## E2（p3-analysis，诊断）
+
+- H1 q 重载：否决（C2 不变）
+- H2 gemm：否决（去掉 gemm 时间不变）
+- H3 epilogue bank 冲突：确认（1 头 144 vs 32 头 832；N-split 后 4.6-5.1x）
+- H4 blk_n：确认（128→512 再 1.7-3.1x）
+- 证据：runs/p3-analysis/
+
+## E3（p4-develop，C2）
+
+- 改动：N-split 布局 + blk_n=512
+- 结果：12/12 精度通过；全部 ≥2.2x torch，decode 4.4-6.0x
+- 证据：runs/p4-develop/
+
+## E4（p5-baseline-cann，baseline 更新）
+
+- 分母从 torch 换成 ops-transformer `lightning_indexer`（950 可跑）
+- decode：C2 1.1-1.8x CANN；C2+topk 0.8-1.0x
+- prefill：C2 0.08-0.28x CANN
+- 证据：runs/p5-baseline-cann/
+
+## E5（p6-develop，C3）
+
+- 改动：block_Q=16 堆叠
+- 结果：与 C2 持平（3142 vs 3100 µs @ pre-512-16k），不采纳
+- 结论：差距是“全量 logits + 无融合 topk”的结构问题
+- 证据：runs/p6-develop/
+
+## E6（p7-roofline，瓶颈采集）
+
+- 方法：ascend-roofline（MFU/BWU/条件 roofline）+ msprof op 全指标
+- 结果：MFU 5.9%（22.2/378 TFLOPS）、BWU 2.8%；pre-1024-16k 实测 6199 µs vs 地板 364 µs（17x）
+- msprof：AIV vector 88.9%（vf 0.0%、SIMT VF 88.9%）、Cube 12.1%、AIC MTE2 44.1%
+- mask kernel 1075 µs（占 17%），该 case 无元素需 mask
+- 结论：未到硬件瓶颈；瓶颈是 epilogue 标量归约 + mask 空转 + K 重搬
+- 证据：runs/p7-roofline/
+
+## E7（p8-develop，C4）
+
+- 改动：SimdVF epilogue、按行 mask、K 常驻 L1 循环交换、ping-pong 双缓冲、grid 28 + 细粒度分块
+- 结果：pre-1024-16k 6199 → 788 µs（7.87x），MFU 5.9% → 46%
+- 精度：12/12 + 3 masked，max_abs ≤ 6.1e-5
+- 分派：m>128 用 blk_n=512（C10），m<=128 用 blk_n=256 + K 常驻 L0B（C11）
+- 证据：runs/p8-develop/
+
+## E8（p9-develop，C5）
+
+- 改动：block_Q=2（M=64 GEMM）、保持 256 宽 UB 行、工作单元按 m 分档细化、q 以 (m*h,d) 传入
+- 结果：pre-1024-16k 788 → 543 µs（1.45x），MFU 46% → 67%
+- cube 46.4% → 71.7%（忙时 382 µs ≈ 地板 364 µs）；MTE1 55.3% → 46.5%
+- 失败方向：QG=4+blk_n=256（epilogue 慢 1.8x）、vmula 融合、T.unroll(h)
+- 证据：runs/p9-develop/
+
+## E9（p10-develop，C6）
+
+- 目标：把 score 算子扩成真正的 indexer 输出（sparse_indices + sparse_values）
+- 改动：新增 `indexer_fwd_v41_topk(q,k,w,compress_lens,topk=512)`，内部 score + `torch.topk`；输出 `indices [m,512] int32`、`values [m,512] fp32`
+- 验证：与 `torch.topk(本算子 logits)` 逐元素一致；与参考 logits 的 topk 相比索引差异 0.02-0.03%（仅边界并列），values err ≤ 6.1e-5
+- 实测（µs，score+topk vs CANN）：dec-512 37.1/36.3；dec-64k 48.5/54.0；pre-16-4k 43.2/47.7；pre-128-8k 85.6/74.9；pre-512-16k 563.5/280.8；pre-1024-16k 1069.8/517.9
+- 结论：接口层完成；topk 占大 prefill 端到端 44-50%（torch.topk fp32 506 µs @ [1024,16384]）
+- 已否决：把 topk 融进当前 score kernel（K 按行重搬 ~2 GB，回到 C2 量级）；bf16 logits 做 topk（values 误差 6e-5 → ~0.5）
+- 待定路线：(A) 自研 topk kernel；(B) 保持 torch.topk；(C) block_Q>=64 + 每行 top-k 状态放 GM 的融合重构
+- 证据：runs/p10-develop/
+
+## E10（p12-develop，C7）
+
+- 目标：落实 p11 头寸 #1，自研 topk kernel 替换 torch.topk
+- 改动：新增 `topk_tl`（Ascend SIMD 直方图+3 级细化，56 AIV，CAP=8192），`indexer_fwd_v41_topk` 改为 score + `topk_tl`，输出升序 index
+- 精度：abs-randn 6/6 set_ok；pre-512 0 错行；pre-1024 1 行并列值置换（valdiff=0）
+- 实测（µs，端到端 vs CANN）：dec-512 35.6/35.0；dec-4k 37.4/45.5；dec-16k 52.4/47.1；dec-64k 86.3/61.4；pre-16-4k 41.0/63.5；pre-128-8k 104.5/82.6；pre-512-16k 473.4/271.1；pre-1024-16k 916.4/516.7
+- 结论：topk 单算子比 torch.topk 快 ~1.5x，但端到端大 prefill 仍 0.56–0.68x；差距来自未融合（CANN 单 kernel score+topk，我们 logits 往返 GM）
+- 已修复坑：bin0 选 bin、uint16 溢出、VST_VLD、vsel bool 源、并列补位
+- 下一步：路线 C（融合）需 score kernel 持有整行 logits（block_Q>=64 重构）
+- 证据：runs/p12-develop/
