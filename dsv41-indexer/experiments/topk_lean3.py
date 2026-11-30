@@ -1,0 +1,230 @@
+"""TileLang Ascend top-k (per-row, k<=n) producing ascending-index output."""
+import torch
+import tilelang
+import tilelang.ascend.language as T
+from tvm import tirx
+
+NL = 3          # refinement levels after the first histogram
+CAP = 8192
+
+
+def _chunk(n):
+    c = min(4096, n)
+    while n % c != 0:
+        c //= 2
+    return c
+
+
+@tilelang.jit(target="ascend")
+def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, nl: int = NL):
+    ch = _chunk(n)
+    nch = n // ch
+    rows = (m + num_blocks - 1) // num_blocks
+
+    @T.prim_func
+    def main(
+        logits: T.Tensor((m, n), "float32"),
+        out_idx: T.Tensor((m, k), "int32"),
+        out_val: T.Tensor((m, k), "float32"),
+    ):
+        with T.Kernel(num_blocks) as bx:
+            a_ub = T.alloc_shared((n,), "float32")
+            cum_ub = T.alloc_shared((128,), "uint16")
+            m_ub = T.alloc_shared((1,), "float32")
+            s_ub = T.alloc_shared((1,), "float32")
+            lo_ub = T.alloc_shared((1,), "float32")
+            hi_ub = T.alloc_shared((1,), "float32")
+            inv_ub = T.alloc_shared((1,), "float32")
+            b_ub = T.alloc_shared((1,), "int16")
+            cnt_ub = T.alloc_shared((1,), "int32")
+            ngt_ub = T.alloc_shared((1,), "int32")
+            need_ub = T.alloc_shared((1,), "int32")
+            run_ub = T.alloc_shared((64,), "int32")
+            eqrun_ub = T.alloc_shared((64,), "int32")
+            cv_ub = T.alloc_shared((cap,), "float32")
+            cif_ub = T.alloc_shared((cap,), "int32")
+            ov_ub = T.alloc_shared((k,), "float32")
+            oif_ub = T.alloc_shared((k,), "int32")
+            oi_ub = T.alloc_shared((k,), "int32")
+
+            for rr in T.serial(rows):
+                row = bx + rr * num_blocks
+                if row < m:
+                    T.copy(logits[row, 0:n], a_ub)
+                    T.ascend_pipe_barrier("PIPE_ALL")
+                    # ---------------- pass 1: max (register across chunks) ----------------
+                    with T.SimdVF():
+                        macc = T.simd.alloc_var("float32")
+                        macc = T.simd.vdup(T.float32(-1.0), "float32")
+                        for ci in T.serial(nch):
+                            for c in T.serial(ch // 64):
+                                x = T.simd.vld(a_ub[ci * ch + c * 64], dist="NORM")
+                                macc = T.simd.vmax(macc, T.simd.vcmax(x))
+                        T.simd.vsts(m_ub[0], macc, dist="ONEPT_B32", extent=1)
+                    T.ascend_pipe_barrier("PIPE_ALL")
+                    # scale = 127 / max
+                    with T.SimdVF():
+                        mv = T.simd.vdupv(T.simd.vld(m_ub[0], dist="NORM"), pos="POS_LOWEST")
+                        inv = T.simd.vdiv(T.simd.vdup(T.float32(127.0), "float32"), mv)
+                        T.simd.vsts(s_ub[0], inv, dist="ONEPT_B32", extent=1)
+                        m16 = T.simd.pset(16)
+                        z = T.simd.vdup(T.uint16(0), "uint16")
+                        T.simd.vsts(cum_ub[0], z, m16, dist="NORM_B16")
+                    # ---------------- pass 2: histogram (register across chunks) ----------------
+                    with T.SimdVF():
+                        m16 = T.simd.pset(16)
+                        m8m4 = T.simd.pset(8, "PAT_M4")
+                        cum = T.simd.alloc_var("uint16")
+                        cum = T.simd.vdup(T.uint16(0), "uint16")
+                        for ci in T.serial(nch):
+                            for c in T.serial(ch // 64):
+                                x = T.simd.vld(a_ub[ci * ch + c * 64], dist="NORM")
+                                y = T.simd.vmuls(x, s_ub[0])
+                                s16 = T.simd.vcvt(y, "int16", round="ROUND_Z")
+                                b8 = T.simd.vcvt(s16, "uint8")
+                                T.simd.chistv2(cum, b8, m8m4, bin=0)
+                        T.simd.vsts(cum_ub[0], cum, m16, dist="NORM_B16")
+                    T.ascend_pipe_barrier("PIPE_ALL")
+                    # cum[127] == n; for n >= 65536 the uint16 accumulator wraps it to a
+                    # small value that would falsely look "<= nk". Pin it above nk.
+                    cum_ub[127] = T.uint16(65535)
+                    T.ascend_pipe_barrier("PIPE_ALL")
+                    # ---------------- level-1 bin search ----------------
+                    with T.SimdVF():
+                        m16 = T.simd.pset(16)
+                        cum = T.simd.vld(cum_ub[0], dist="NORM_B16")
+                        nk = T.uint16(n - k)
+                        mk = T.simd.vcmps(cum, nk, op="le")
+                        onei = T.simd.vsel(T.simd.vdup(T.int16(1), "int16"), T.simd.vdup(T.int16(0), "int16"), mk)
+                        bv = T.simd.vcvt(T.simd.vdupv(T.simd.vcadd(onei), pos="POS_LOWEST"), "float32")
+                        sv = T.simd.vdupv(T.simd.vld(s_ub[0], dist="NORM"), pos="POS_LOWEST")
+                        lov = T.simd.vdiv(bv, sv)
+                        hiv = T.simd.vdiv(T.simd.vadds(bv, 1.0), sv)
+                        span = T.simd.vsub(hiv, lov)
+                        iv = T.simd.vdiv(T.simd.vdup(T.float32(127.0), "float32"), span)
+                        T.simd.vsts(lo_ub[0], lov, dist="ONEPT_B32", extent=1)
+                        T.simd.vsts(hi_ub[0], hiv, dist="ONEPT_B32", extent=1)
+                        T.simd.vsts(inv_ub[0], iv, dist="ONEPT_B32", extent=1)
+                    T.ascend_pipe_barrier("PIPE_ALL")
+                    # ---------------- pass 3: compact (running offset in register) ----------------
+                    with T.SimdVF():
+                        zr = T.simd.vdup(T.int32(0), "int32")
+                        T.simd.vsts(run_ub[0], zr, dist="NORM_B32")
+                        zf = T.simd.vdup(T.float32(0.0), "float32")
+                        for zc in T.serial(cap // 64):
+                            T.simd.vsts(cv_ub[zc * 64], zf, dist="NORM_B32")
+                    for ci in T.serial(nch):
+                        with T.SimdVF():
+                            runv = T.simd.alloc_var("int32")
+                            runv = T.simd.vld(run_ub[0], dist="NORM_B32")
+                            lovb = T.simd.vdupv(T.simd.vld(lo_ub[0], dist="NORM"), pos="POS_LOWEST")
+                            for c in range(ch // 64):
+                                x = T.simd.vld(a_ub[ci * ch + c * 64], dist="NORM")
+                                mk = T.simd.vcmp(x, lovb, op="ge")
+                                pos = T.simd.vusqz(mk, "int32")
+                                offi = T.simd.vadd(pos, runv)
+                                off = tirx.reinterpret("uint32x64", offi)
+                                T.simd.vscatter(x, cv_ub[0], off, mk)
+                                idx = T.simd.vci(c * 64 + ci * ch, "int32")
+                                T.simd.vscatter(idx, cif_ub[0], off, mk)
+                                one = T.simd.vsel(T.simd.vdup(T.int32(1), "int32"), T.simd.vdup(T.int32(0), "int32"), mk)
+                                totb = T.simd.vdupv(T.simd.vcadd(one), pos="POS_LOWEST")
+                                runv = T.simd.vadd(runv, totb)
+                            T.simd.vsts(run_ub[0], runv, dist="NORM_B32")
+                            T.simd.mem_bar("VST_VLD")
+                        T.ascend_pipe_barrier("PIPE_ALL")
+                    cnt_ub[0] = run_ub[0]
+                    # ---------------- refinement levels (cum in register) ----------------
+                    for lev in T.serial(nl):
+                        cp = ((cnt_ub[0] + 63) >> 6) << 6
+                        with T.SimdVF():
+                            m16 = T.simd.pset(16)
+                            m8m4 = T.simd.pset(8, "PAT_M4")
+                            cum = T.simd.alloc_var("uint16")
+                            cum = T.simd.vdup(T.uint16(0), "uint16")
+                            lovb = T.simd.vdupv(T.simd.vld(lo_ub[0], dist="NORM"), pos="POS_LOWEST")
+                            for c in T.serial(cp >> 6):
+                                x = T.simd.vld(cv_ub[c * 64], dist="NORM")
+                                y = T.simd.vmins(T.simd.vmaxs(T.simd.vmuls(T.simd.vsub(x, lovb), inv_ub[0]), T.float32(0.0)), T.float32(127.0))
+                                s16 = T.simd.vcvt(y, "int16", round="ROUND_Z")
+                                b8 = T.simd.vcvt(s16, "uint8")
+                                T.simd.chistv2(cum, b8, m8m4, bin=0)
+                            T.simd.vsts(cum_ub[0], cum, m16, dist="NORM_B16")
+                        T.ascend_pipe_barrier("PIPE_ALL")
+                        with T.SimdVF():
+                            m16 = T.simd.pset(16)
+                            cum = T.simd.vld(cum_ub[0], dist="NORM_B16")
+                            nk = T.uint16(cp - k)
+                            mk = T.simd.vcmps(cum, nk, op="le")
+                            onei = T.simd.vsel(T.simd.vdup(T.int16(1), "int16"), T.simd.vdup(T.int16(0), "int16"), mk)
+                            bv = T.simd.vcvt(T.simd.vdupv(T.simd.vcadd(onei), pos="POS_LOWEST"), "float32")
+                            lov = T.simd.vdupv(T.simd.vld(lo_ub[0], dist="NORM"), pos="POS_LOWEST")
+                            iv = T.simd.vdupv(T.simd.vld(inv_ub[0], dist="NORM"), pos="POS_LOWEST")
+                            step = T.simd.vdiv(T.simd.vdup(T.float32(1.0), "float32"), iv)
+                            lon = T.simd.vadd(lov, T.simd.vmul(bv, step))
+                            hin = T.simd.vadd(lon, step)
+                            ivn = T.simd.vdiv(T.simd.vdup(T.float32(127.0), "float32"), step)
+                            T.simd.vsts(lo_ub[0], lon, dist="ONEPT_B32", extent=1)
+                            T.simd.vsts(hi_ub[0], hin, dist="ONEPT_B32", extent=1)
+                            T.simd.vsts(inv_ub[0], ivn, dist="ONEPT_B32", extent=1)
+                        T.ascend_pipe_barrier("PIPE_ALL")
+                    # ---------------- output compaction (counters in register) ----------------
+                    cp = ((cnt_ub[0] + 63) >> 6) << 6
+                    # pass A: count n_gt = #{x > lo}
+                    with T.SimdVF():
+                        ng = T.simd.alloc_var("int32")
+                        ng = T.simd.vdup(T.int32(0), "int32")
+                        lovb = T.simd.vdupv(T.simd.vld(lo_ub[0], dist="NORM"), pos="POS_LOWEST")
+                        for c in T.serial(cp >> 6):
+                            x = T.simd.vld(cv_ub[c * 64], dist="NORM")
+                            gt = T.simd.vcmp(x, lovb, op="gt")
+                            one = T.simd.vsel(T.simd.vdup(T.int32(1), "int32"), T.simd.vdup(T.int32(0), "int32"), gt)
+                            ng = T.simd.vadd(ng, T.simd.vdupv(T.simd.vcadd(one), pos="POS_LOWEST"))
+                        T.simd.vsts(ngt_ub[0], ng, dist="NORM_B32")
+                    T.ascend_pipe_barrier("PIPE_ALL")
+                    # pass B: keep all x>lo, then the first `need` of x==lo (by index)
+                    with T.SimdVF():
+                        runv = T.simd.alloc_var("int32")
+                        eqrv = T.simd.alloc_var("int32")
+                        runv = T.simd.vdup(T.int32(0), "int32")
+                        eqrv = T.simd.vdup(T.int32(0), "int32")
+                        ngtv = T.simd.vdupv(T.simd.vld(ngt_ub[0], dist="NORM_B32"), pos="POS_LOWEST")
+                        needv = T.simd.vsub(T.simd.vdup(T.int32(k), "int32"), ngtv)
+                        lovb = T.simd.vdupv(T.simd.vld(lo_ub[0], dist="NORM"), pos="POS_LOWEST")
+                        one_i = T.simd.vdup(T.int32(1), "int32")
+                        zero_i = T.simd.vdup(T.int32(0), "int32")
+                        for c in T.serial(cp >> 6):
+                            x = T.simd.vld(cv_ub[c * 64], dist="NORM")
+                            gt = T.simd.vcmp(x, lovb, op="gt")
+                            eq = T.simd.vcmp(x, lovb, op="eq")
+                            eqp = T.simd.vusqz(eq, "int32")
+                            eqtot = T.simd.vadd(eqrv, eqp)
+                            ok_eq = T.simd.vcmp(eqtot, needv, op="lt")
+                            gti = T.simd.vsel(one_i, zero_i, gt)
+                            oki = T.simd.vsel(one_i, zero_i, ok_eq)
+                            tkeep = T.simd.vsel(oki, gti, eq)
+                            keep = T.simd.vcmps(tkeep, T.int32(0), op="ne")
+                            eqk = T.simd.vsel(oki, zero_i, eq)
+                            pos2 = T.simd.vusqz(keep, "int32")
+                            offi2 = T.simd.vadd(pos2, runv)
+                            off = tirx.reinterpret("uint32x64", offi2)
+                            T.simd.vscatter(x, ov_ub[0], off, keep)
+                            idxi = T.simd.vld(cif_ub[c * 64], dist="NORM_B32")
+                            T.simd.vscatter(idxi, oi_ub[0], off, keep)
+                            onek = T.simd.vsel(one_i, zero_i, keep)
+                            runv = T.simd.vadd(runv, T.simd.vdupv(T.simd.vcadd(onek), pos="POS_LOWEST"))
+                            tote = T.simd.vcadd(eqk)
+                            eqrv = T.simd.vadd(eqrv, T.simd.vdupv(tote, pos="POS_LOWEST"))
+                    T.ascend_pipe_barrier("PIPE_ALL")
+                    T.copy(ov_ub, out_val[row, 0:k])
+                    T.copy(oi_ub, out_idx[row, 0:k])
+    return main
+
+
+def topk_tl(logits, k):
+    m, n = logits.shape
+    kk = min(k, n)
+    out_idx = torch.empty((m, kk), device=logits.device, dtype=torch.int32)
+    out_val = torch.empty((m, kk), device=logits.device, dtype=torch.float32)
+    _topk_kernel(m, n, kk, 56, CAP)(logits.contiguous(), out_idx, out_val)
+    return out_idx, out_val
