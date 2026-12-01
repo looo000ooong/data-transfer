@@ -139,3 +139,18 @@
   P3 396.7/632.6/0.63；P4 0.77–0.93；P5 0.74–0.90；P6 0.61–1.16（噪声）；P7 0.86–0.96；P8 0.86–0.89
 - 剩余方向见 `TODO.md`：score epilogue 重叠、topk 行间双缓冲、负分数行、融合
 - 证据：`runs/p36-develop/`、`bench/raw/`；详见 `ROUND_p36.md`
+
+## E15（p37-develop，topk 搬运收窄 / score 重叠 / 接口边界）
+
+- 来源：`todo/p37/README.md` + 用户提供的 `probe.py`（P2/P3 组件 A/B + contract）
+- 控制组（p36）：topk P2 123.9/P3 244.9µs；score P2 222.9/P3 339.9µs
+- A（topk 只 copy `ceil(cl/64)*64`，动态宽度 DMA）：组件 P2 −13.1%、P3 −13.3%，正确性全过；端到端不变
+- B（同 K tile 先发两组 GEMM 再 drain）：组件 P2 −28.6%、P3 −2.8%，可见区误差 0；端到端不变
+- 关键结论：全流程临界路径是 **AIV 向量工作量**（score epilogue + topk 扫描），不是 Cube/Fixpipe/MTE2；
+  B 把 score 的 AIV 压成 burst，吃掉跨 kernel 重叠；A 减的是被隐藏的 MTE2
+- C1：apply_mask=False 用逻辑宽度 C（只排除物理补齐列），score 的 vis 同步用 C；contract 通过
+- C3：非单调 lengths 的 score 剪枝改用组内最大值（`functools.reduce(T.max, ...)`）；contract 通过
+- C2（负分数）：`(x-min)*127/(max-min)` 在 bisheng 报 `Unsupported scalar instruction in AIV loop`；
+  已试单独 min pass、max+min 合并、`-vmax(-x)`、去 vci/vsel、去运行时分支，均失败；最小变体与报错已存档
+- 结果（P1–P8 ratio）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、P5 0.64、P6 0.22（噪声）、P7 0.87、P8 0.80
+- 证据：`runs/p37-develop/`（attempts + raw JSONL）、`ROUND_p37.md`

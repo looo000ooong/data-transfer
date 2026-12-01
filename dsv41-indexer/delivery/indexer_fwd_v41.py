@@ -20,6 +20,8 @@ Kernel design (see runs/p8-develop and runs/p9-develop):
   * Grid sized to the 28 AIC; fine (kt, group-chunk) work split tuned per m.
   * m == 1 (decode) uses a 256-wide K tile held in L0B.
 """
+import functools
+
 import torch
 import tilelang
 import tilelang.ascend.language as T
@@ -44,7 +46,7 @@ def _score_kernel_big(h: int = H, d: int = D, blk_n: int = BLK_N_BIG, num_blocks
 
     @T.prim_func
     def main(
-        q: T.Tensor((bsz * m * h, d), "bfloat16"),
+        q: T.Tensor((bsz * m, h, d), "bfloat16"),
         k: T.Tensor((bsz * n, d), "bfloat16"),
         w: T.Tensor((bsz * m, h), "float32"),
         vis: T.Tensor((bsz * m,), "int32"),
@@ -74,7 +76,9 @@ def _score_kernel_big(h: int = H, d: int = D, blk_n: int = BLK_N_BIG, num_blocks
                 # task rows for causal prefill and constant for decode, so
                 # the last row is the maximum.
                 if use_vis > 0:
-                    run = vis[b * m + mc * gpc * qg + gpc * qg - 1] > kt * blk_n
+                    _vals = [vis[b * m + mc * gpc * qg + rv] for rv in range(gpc * qg)]
+                    mxv = functools.reduce(lambda a, v: T.max(a, v), _vals[1:], _vals[0])
+                    run = mxv > kt * blk_n
                 else:
                     run = True
                 if run:
@@ -83,7 +87,7 @@ def _score_kernel_big(h: int = H, d: int = D, blk_n: int = BLK_N_BIG, num_blocks
                         for acc, lg, ob, off, qb, wb in ((acc0, lg0, ob0, 0, q_l1a, w_a), (acc1, lg1, ob1, 1, q_l1b, w_b)):
                             g = mc * gpc + gp * 2 + off
                             im0 = g * qg
-                            T.copy(q[(b * m + im0) * h, 0], qb)
+                            T.copy(q[b * m + im0, 0, 0], qb)
                             T.copy(w[b * m + im0, 0], wb)
                             T.gemm(qb, k_l1, acc, transpose_B=True, clear_accum=True)
                             T.dual_copy(acc, lg)
@@ -312,7 +316,7 @@ def _score(q, k, weights, logits, bsz, rows, n, vis=None):
         else:
             vis = vis.reshape(-1).to(torch.int32)
         _score_kernel_big(h, d, BLK_N_BIG, NUM_BLOCKS, mchunks, gpc, QG, rows, n, bsz, use_vis)(
-            q.reshape(bsz * rows * h, d).contiguous(), k.reshape(bsz * n, d).contiguous(),
+            q.reshape(bsz * rows, h, d).contiguous(), k.reshape(bsz * n, d).contiguous(),
             weights.reshape(bsz * rows, h).contiguous(), vis, logits.reshape(-1))
     else:
         _score_kernel_small(h, d, BLK_N_SMALL, NUM_BLOCKS, 1, rows, bsz)(
@@ -320,7 +324,7 @@ def _score(q, k, weights, logits, bsz, rows, n, vis=None):
             weights.reshape(bsz * rows, h).contiguous(), logits.reshape(-1))
 
 
-def indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=True, score_vis=None):
+def indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=True, score_vis=None, vis=None):
     """q [m,h,d] bf16, k [n,d] bf16, weights [m,h] fp32, compress_lens [m] int32 or int.
 
     `score_vis` (default: follow `apply_mask`) lets the score kernel skip
@@ -333,11 +337,12 @@ def indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=True, score_vis=Non
     assert n % BLK_N_BIG == 0, n
     if score_vis is None:
         score_vis = apply_mask
-    vis = None
-    if score_vis:
+    if score_vis and vis is None:
         if not torch.is_tensor(compress_lens):
             compress_lens = torch.full((m,), int(compress_lens), device=q.device, dtype=torch.int32)
         vis = compress_lens
+    elif not score_vis:
+        vis = None
     logits = torch.empty((m, n), device=q.device, dtype=torch.float32)
     _score(q, k, weights, logits, 1, m, n, vis=vis)
     if apply_mask:
@@ -347,7 +352,7 @@ def indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=True, score_vis=Non
     return logits
 
 
-def indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=True, score_vis=None):
+def indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=True, score_vis=None, vis=None):
     """q [B,S,h,d], k [B,C,d], weights [B,S,h], lengths [B,S] int32 -> logits [B,S,n]."""
     B, S, h, d = q.shape
     C = k.shape[1]
@@ -359,7 +364,10 @@ def indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=True, score_vis=N
         k = torch.cat([k, k.new_zeros(B, n - C, d)], dim=1)
     if score_vis is None:
         score_vis = apply_mask
-    vis = lengths.reshape(-1).to(torch.int32) if score_vis else None
+    if score_vis and vis is None:
+        vis = lengths.reshape(-1).to(torch.int32)
+    elif not score_vis:
+        vis = None
     logits = torch.empty((B * S, n), device=q.device, dtype=torch.float32)
     _score(q, k, weights, logits, B, S, n, vis=vis)
     if apply_mask:
@@ -748,12 +756,15 @@ def indexer_fwd_v41_topk(q, k, weights, compress_lens, topk=512, apply_mask=True
     # separate mask pass is unnecessary. Larger n streams chunks and still
     # relies on pre-masked logits.
     pre_mask = apply_mask and k.shape[0] > 32768
-    logits = indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=pre_mask, score_vis=True)
-    # always pass the logical lengths: padded columns (k padded to a tile) hold
-    # zero scores that must not outrank negative valid scores.
-    # `scan` (narrow per-row scan + cl<=k identity) only pays off for prefill
-    # with more than one K tile; keep the lean kernel elsewhere.
-    idx, val = topk_tl(logits, int(topk), compress_lens,
+    # apply_mask=False: every logical column is visible; only physical padding
+    # beyond k is excluded.  apply_mask=True: the caller lengths are the truth.
+    if apply_mask:
+        vis = compress_lens
+    else:
+        vis = torch.full((m,), k.shape[0], device=q.device, dtype=torch.int32)
+    logits = indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=pre_mask,
+                             score_vis=True, vis=vis)
+    idx, val = topk_tl(logits, int(topk), vis,
                        scan=(m > 1 and k.shape[0] >= 2048))
     if offset:
         idx = torch.where(idx >= 0, idx + int(offset), idx)
@@ -774,10 +785,15 @@ def indexer_fwd_v41_topk_batched(q, k, weights, lengths, topk=512, apply_mask=Tr
                 torch.empty((B, S, 0), device=q.device, dtype=torch.float32))
     n = ((C + BLK_N_BIG - 1) // BLK_N_BIG) * BLK_N_BIG
     pre_mask = apply_mask and n > 32768
-    logits = indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=pre_mask, score_vis=True)
-    # always pass the logical lengths: the padded columns [C, n) hold zero
-    # scores that must not be selected when valid scores are negative.
-    idx, val = topk_tl(logits.reshape(B * S, n), K, lengths.reshape(-1),
+    # apply_mask=False: all C logical columns are visible, only the physical
+    # padding [C, n) is excluded.  apply_mask=True: lengths are the truth.
+    if apply_mask:
+        vis = lengths.reshape(-1).to(torch.int32)
+    else:
+        vis = torch.full((B * S,), C, device=q.device, dtype=torch.int32)
+    logits = indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=pre_mask,
+                                     score_vis=True, vis=vis)
+    idx, val = topk_tl(logits.reshape(B * S, n), K, vis,
                        scan=(S > 1 and n >= 2048))
     if offset:
         idx = torch.where(idx >= 0, idx + int(offset), idx)

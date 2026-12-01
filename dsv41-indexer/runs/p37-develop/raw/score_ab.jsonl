@@ -1,0 +1,27 @@
+{"mode": "score", "torch": "2.13.0+cpu", "torch_npu": "2.13.0.rc1", "seed": 37}
+{"label": "p36", "source": "/tmp/p37/delivery_p36.py", "sha256": "6a4536a12a4854550b8f000196043fcab235dc73f9449050eba3c5c5e9736f17"}
+{"label": "candidate", "source": "/tmp/p37/score_overlap.py", "sha256": "2529e333f42b1a15b7adb822a2582d2d8255fbeff21896d0fd76a5799195ab5c"}
+2026-12-01 20:00:48  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:00:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-01 20:00:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:00:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-01 20:00:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:01:04  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "p36-dense", "max_abs_error": 0.0}
+{"case": "P2", "variant": "p36", "max_abs_error": 0.0}
+{"case": "P2", "variant": "candidate", "max_abs_error": 0.0}
+{"case": "P2", "variant": "p36-dense", "p50_us": 349.0988863632083, "p90_us": 349.67618994414806, "samples_us": [350.2841107547283, 349.15448632091284, 349.04328640550375, 349.67618994414806, 348.98119047284126, 348.10679499059916, 348.64458721131086, 349.49600230902433, 349.468900822103, 348.80400635302067], "calls_per_sample": 10, "warmup": 5}
+{"case": "P2", "variant": "p36", "p50_us": 222.8365046903491, "p90_us": 222.9651901870966, "samples_us": [222.51051850616932, 223.1466118246317, 222.44451101869345, 222.8831173852086, 222.9651901870966, 222.8389959782362, 222.62779530137777, 222.89108019322157, 222.68779575824738, 222.834013402462], "calls_per_sample": 10, "warmup": 5}
+{"case": "P2", "variant": "candidate", "p50_us": 158.88669295236468, "p90_us": 159.24270264804363, "samples_us": [158.8671002537012, 159.24270264804363, 158.75999815762043, 158.90919603407383, 158.58879778534174, 158.90628565102816, 158.5516845807433, 158.69790222495794, 158.9643070474267, 159.31089874356985], "calls_per_sample": 10, "warmup": 5}
+2026-12-01 20:01:04  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:01:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-01 20:01:11  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:01:17  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-01 20:01:18  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:01:25  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p36-dense", "max_abs_error": 0.0}
+{"case": "P3", "variant": "p36", "max_abs_error": 0.0}
+{"case": "P3", "variant": "candidate", "max_abs_error": 0.0}
+{"case": "P3", "variant": "p36-dense", "p50_us": 531.4062000252306, "p90_us": 531.7742004990578, "samples_us": [530.6675098836422, 531.7931994795799, 531.3135916367173, 531.7742004990578, 531.3736153766513, 531.5477959811687, 531.0911918058991, 531.3947098329663, 531.417690217495, 531.5948976203799], "calls_per_sample": 10, "warmup": 5}
+{"case": "P3", "variant": "p36", "p50_us": 339.95615085586905, "p90_us": 340.2670845389366, "samples_us": [340.2670845389366, 340.1618916541338, 340.045802295208, 340.2580972760916, 339.86649941653013, 339.3326885998249, 340.5475988984108, 339.29159399122, 339.400814846158, 339.67720810323954], "calls_per_sample": 10, "warmup": 5}
+{"case": "P3", "variant": "candidate", "p50_us": 330.76939871534705, "p90_us": 330.89411444962025, "samples_us": [331.04829490184784, 330.89411444962025, 330.7678969576955, 330.6637052446604, 330.4363926872611, 330.1830030977726, 330.8489918708801, 330.85099421441555, 330.29511105269194, 330.7709004729986], "calls_per_sample": 10, "warmup": 5}
