@@ -16,7 +16,9 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--only", nargs="+", choices=VARIANTS, default=list(VARIANTS))
     parser.add_argument("--timeout", type=int, default=600, help="seconds per stage")
-    parser.add_argument("--all-cases", action="store_true", help="include decode in end-to-end runs")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--quick", action="store_true", help="limit end-to-end diagnostics to P2/P3")
+    scope.add_argument("--all-cases", action="store_true", help="run all eight end-to-end cases (default)")
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--reuse-source", action="store_true", help="run locally edited generated files")
     args = parser.parse_args()
@@ -34,7 +36,7 @@ def main():
 
     logs = out / time.strftime("run-%Y%m%d-%H%M%S")
     logs.mkdir()
-    cases = [f"P{i}" for i in range(1, 9)] if args.all_cases else ["P2", "P3"]
+    cases = ["P2", "P3"] if args.quick else [f"P{i}" for i in range(1, 9)]
     records = []
     for name in args.only:
         mode = VARIANTS[name][0]

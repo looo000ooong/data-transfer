@@ -57,7 +57,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, required=True)
     parser.add_argument("--candidate", type=Path, required=True)
-    parser.add_argument("--cases", nargs="+", default=["P2", "P3"])
+    all_cases = [f"P{i}" for i in range(1, 9)]
+    parser.add_argument("--cases", nargs="+", choices=all_cases, default=all_cases)
     parser.add_argument("--warmup", type=int, default=3)
     parser.add_argument("--samples", type=int, default=6)
     parser.add_argument("--inner", type=int, default=10)
