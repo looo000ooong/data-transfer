@@ -93,3 +93,16 @@
 - 实测（P1–P8，amortized µs，baseline/ours/ratio）：P1 21.0/47.4/0.44；P2 217.7/504.2/0.43；P3 396.7/1062.4/0.37；P4 25.7/50.2/0.51；P5 21.1/34.8/0.61；P6 20.9/39.6/0.53；P7 20.0/25.9/0.77；P8 19.4/26.2/0.74
 - 结论：P1–P8 功能完备性补齐；性能差距是结构性的（topk/mask 各独立一遍），非调参
 - 证据：`/tmp/p12/bench_spec.py`、`test_complete.py`、`test_batched.py`；详见 `ROUND_p33.md`
+
+## E12（p33-develop，harness 优化 P1–P8）
+
+- 目标：按 harness develop 节点优化 8 个交付 shape 的性能
+- 起点分解：P2/P3 的 score 已超 baseline 全流程；mask 与 topk 各占一大块；decode 的 topk 固定开销明显
+- 改动 1（bugfix）：p33 无效槽填尾用 masked `vsts`，掩码全 false（all-valid 行）时输出不确定；改 `vsel` + 无掩码 `vsts`。另：1 元素缓冲 `vld`+`vdupv` 取标量会读错，改 64 宽缓冲
+- 改动 2：mask 融进 topk——64 宽 `clv_ub`，行载入 UB 后把 `lane >= cl` 写 `-inf`；`n<=32768` 时 topk 路径不再跑独立 mask kernel
+- 改动 3：topk 只扫可见 chunk——`cnt_ub=ceil(cl/ch)`，三遍外层用 `T.serial(cnt_ub[0])`
+- 改动 4：mask kernel 28→56 blocks（AIV 数），P2 128→74µs、P3 86→48µs
+- 精度：test_complete + test_batched 全过；同输入连跑 3 次确定性验证通过
+- 结果（µs，base/ours/ratio）：P1 21.0/33.6/0.62；P2 216.2/387.9/0.56；P3 399.2/819.7/0.49；P4 17.6/22.7/0.77；P5 18.9/25.6/0.74；P6 19.7/24.1/0.82；P7 20.7/23.8/0.87；P8 19.6/23.6/0.83
+- 结论：decode 接近 baseline；P2/P3 仍受 score（1.37x/1.45x 地板）与 topk 限制，融合是唯一大方向
+- 证据：`runs/p33-develop/`；详见 `ROUND_p34.md`

@@ -30,6 +30,7 @@ D = 128
 BLK_N_BIG = 512
 BLK_N_SMALL = 256
 NUM_BLOCKS = 28
+MASK_BLOCKS = 56      # mask is vector-only; use the full AIV count
 VL = 64
 QG = 2
 
@@ -297,7 +298,7 @@ def indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=True):
     if apply_mask:
         if not torch.is_tensor(compress_lens):
             compress_lens = torch.full((m,), int(compress_lens), device=q.device, dtype=torch.int32)
-        _mask_kernel(n if n < 4096 else 4096, NUM_BLOCKS)(logits, compress_lens)
+        _mask_kernel(n if n < 4096 else 4096, MASK_BLOCKS)(logits, compress_lens)
     return logits
 
 
@@ -315,7 +316,7 @@ def indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=True):
     _score(q, k, weights, logits, B, S, n)
     if apply_mask:
         cl = lengths.reshape(-1).to(torch.int32)
-        _mask_kernel(n if n < 4096 else 4096, NUM_BLOCKS)(logits, cl)
+        _mask_kernel(n if n < 4096 else 4096, MASK_BLOCKS)(logits, cl)
     return logits.reshape(B, S, n)
 
 
@@ -366,6 +367,7 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
             need_ub = T.alloc_shared((1,), "int32")
             run_ub = T.alloc_shared((64,), "int32")
             eqrun_ub = T.alloc_shared((64,), "int32")
+            clv_ub = T.alloc_shared((64,), "int32")
             cv_ub = T.alloc_shared((cap,), "float32")
             cif_ub = T.alloc_shared((cap,), "float32")
             ov_ub = T.alloc_shared((kpad,), "float32")
@@ -375,15 +377,33 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
             for rr in T.serial(rows):
                 row = bx + rr * num_blocks
                 if row < m:
+                    clv_ub[0] = cl[row]
+                    # scan only the chunks that can hold visible positions
+                    cnt_ub[0] = (clv_ub[0] + ch - 1) // ch
+                    T.ascend_pipe_barrier("PIPE_ALL")
                     if n <= 32768:
                         T.copy(logits[row, 0:n], a_ub)
+                        T.ascend_pipe_barrier("PIPE_ALL")
+                        # exclude j >= cl[row] in UB once, so the scan passes
+                        # below need no per-chunk masking.
+                        if clv_ub[0] < n:
+                            with T.SimdVF():
+                                full = T.simd.pset(32)
+                                ninf = T.simd.vdup(-T.infinity("float32"), "float32", full)
+                                cntv = T.simd.vdupv(T.simd.vld(clv_ub[0], dist="NORM_B32"), pos="POS_LOWEST")
+                                for c in T.serial(n // 64):
+                                    lane = T.simd.vci(c * 64, "int32")
+                                    x = T.simd.vld(a_ub[c * 64], dist="NORM")
+                                    x = T.simd.vsel(x, ninf, T.simd.vcmp(lane, cntv, op="lt"))
+                                    T.simd.vsts(a_ub[c * 64], x, full, dist="NORM_B32")
+                                T.simd.mem_bar("VST_VLD")
                         T.ascend_pipe_barrier("PIPE_ALL")
                     # ---------------- pass 1: max ----------------
                     if n <= 32768:
                         with T.SimdVF():
                             macc = T.simd.alloc_var("float32")
                             macc = T.simd.vdup(T.float32(-1.0), "float32")
-                            for ci in T.serial(nch):
+                            for ci in T.serial(cnt_ub[0]):
                                 for c in T.serial(ch // 64):
                                     x = T.simd.vld(a_ub[ci * ch + c * 64], dist="NORM")
                                     macc = T.simd.vmax(macc, T.simd.vcmax(x))
@@ -391,7 +411,7 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
                         T.ascend_pipe_barrier("PIPE_ALL")
                     else:
                         m_ub[0] = T.float32(-1.0)
-                        for ci in T.serial(nch):
+                        for ci in T.serial(cnt_ub[0]):
                             T.copy(logits[row, ci * ch : ci * ch + ch], a_ub)
                             T.ascend_pipe_barrier("PIPE_ALL")
                             with T.SimdVF():
@@ -417,7 +437,7 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
                             m8m4 = T.simd.pset(8, "PAT_M4")
                             cum = T.simd.alloc_var("uint16")
                             cum = T.simd.vdup(T.uint16(0), "uint16")
-                            for ci in T.serial(nch):
+                            for ci in T.serial(cnt_ub[0]):
                                 for c in T.serial(ch // 64):
                                     x = T.simd.vld(a_ub[ci * ch + c * 64], dist="NORM")
                                     y = T.simd.vmins(T.simd.vmuls(x, s_ub[0]), T.float32(127.0))
@@ -427,7 +447,7 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
                             T.simd.vsts(cum_ub[0], cum, m16, dist="NORM_B16")
                         T.ascend_pipe_barrier("PIPE_ALL")
                     else:
-                        for ci in T.serial(nch):
+                        for ci in T.serial(cnt_ub[0]):
                             T.copy(logits[row, ci * ch : ci * ch + ch], a_ub)
                             T.ascend_pipe_barrier("PIPE_ALL")
                             with T.SimdVF():
@@ -471,7 +491,7 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
                         zf = T.simd.vdup(T.float32(0.0), "float32")
                         for zc in T.serial(cap // 64):
                             T.simd.vsts(cv_ub[zc * 64], zf, dist="NORM_B32")
-                    for ci in T.serial(nch):
+                    for ci in T.serial(cnt_ub[0]):
                         if n > 32768:
                             T.copy(logits[row, ci * ch : ci * ch + ch], a_ub)
                             T.ascend_pipe_barrier("PIPE_ALL")
@@ -597,9 +617,12 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
                         cntv = T.simd.vdupv(T.simd.vld(run_ub[0], dist="NORM_B32"), pos="POS_LOWEST")
                         for c in T.serial(kpad // 64):
                             lane = T.simd.vci(c * 64, "int32")
-                            tail = T.simd.vcmp(lane, cntv, op="ge")
-                            T.simd.vsts(ov_ub[c * 64], ninf, tail, dist="NORM_B32")
-                            T.simd.vsts(oi_ub[c * 64], m1, tail, dist="NORM_B32")
+                            keep = T.simd.vcmp(lane, cntv, op="lt")
+                            f = T.simd.vsel(T.simd.vld(ov_ub[c * 64], dist="NORM"), ninf, keep)
+                            T.simd.vsts(ov_ub[c * 64], f, full, dist="NORM_B32")
+                            i = T.simd.vsel(T.simd.vld(oi_ub[c * 64], dist="NORM_B32"), m1, keep)
+                            T.simd.vsts(oi_ub[c * 64], i, full, dist="NORM_B32")
+                        T.simd.mem_bar("VST_VLD")
                     T.ascend_pipe_barrier("PIPE_ALL")
                     T.copy(ov_ub[0:k], out_val[row, 0:k])
                     T.copy(oi_ub[0:k], out_idx[row, 0:k])
@@ -641,8 +664,12 @@ def indexer_fwd_v41_topk(q, k, weights, compress_lens, topk=512, apply_mask=True
     m = q.shape[0]
     if not torch.is_tensor(compress_lens):
         compress_lens = torch.full((m,), int(compress_lens), device=q.device, dtype=torch.int32)
-    logits = indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=apply_mask)
-    idx, val = topk_tl(logits, int(topk), compress_lens)
+    # n <= 32768: the top-k kernel excludes j >= compress_lens itself, so the
+    # separate mask pass is unnecessary. Larger n streams chunks and still
+    # relies on pre-masked logits.
+    pre_mask = apply_mask and k.shape[0] > 32768
+    logits = indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=pre_mask)
+    idx, val = topk_tl(logits, int(topk), compress_lens if apply_mask else None)
     if offset:
         idx = torch.where(idx >= 0, idx + int(offset), idx)
     return idx, val
@@ -660,9 +687,11 @@ def indexer_fwd_v41_topk_batched(q, k, weights, lengths, topk=512, apply_mask=Tr
     if C == 0:
         return (torch.empty((B, S, 0), device=q.device, dtype=torch.int32),
                 torch.empty((B, S, 0), device=q.device, dtype=torch.float32))
-    logits = indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=apply_mask)
-    n = logits.shape[-1]
-    idx, val = topk_tl(logits.reshape(B * S, n), K, lengths.reshape(-1))
+    n = ((C + BLK_N_BIG - 1) // BLK_N_BIG) * BLK_N_BIG
+    pre_mask = apply_mask and n > 32768
+    logits = indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=pre_mask)
+    idx, val = topk_tl(logits.reshape(B * S, n), K,
+                       lengths.reshape(-1) if apply_mask else None)
     if offset:
         idx = torch.where(idx >= 0, idx + int(offset), idx)
     return idx.reshape(B, S, K), val.reshape(B, S, K)
