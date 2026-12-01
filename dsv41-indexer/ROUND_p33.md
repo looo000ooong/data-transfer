@@ -28,6 +28,36 @@
 
 baseline 实现：`/home/w00933195/ops-transformer-920`（origin/9.2.0，commit 2239c7595）
 源码构建的 custom opp（vendor `li920_transformer`，shadow 包 `/home/w00933195/li920_py`）。
+baseline 二进制没变，变的是**传入的 shape 和调用参数**。
+
+### 2.1 与上一轮 baseline 口径的差异（旧数字不可直接比较）
+
+上一轮（C10 及以前）用的是自建扩展矩阵 `dec-*/pre-*`，baseline 一律
+`B=1, K=512, mask_mode=0, cmp_ratio=1`，`n` 就是直接给的 k 长度。本轮换成
+test.md 的 P1–P8，多个维度同时变了：
+
+| 维度 | 上一轮（C10 及以前） | 本轮（P1–P8） |
+|---|---|---|
+| shape 来源 | 自建扩展矩阵 `dec-*` / `pre-*` | test.md 性能代表 case P1–P8 |
+| 规模 | dec-512/16k/64k；pre-16-2k … pre-1024-16k | S=1–4096，L=512–65536 |
+| batch | 固定 B=1 | B=1/4/16（P3、P5 多 batch） |
+| K | 固定 512 | `min(512, C)`（P1 的 K=256） |
+| 压缩长度 | `n` = 直接给的 k 长度 | `C = floor(L/r)`（如 P2：L=4096,r=2 → C=2048） |
+| prefill baseline 调用 | `mask_mode=0, cmp_ratio=1` | `mask_mode=3` + `cmp_ratio=r` + `cmp_residual_k=L%r` |
+| decode baseline 调用 | `mask_mode=0, cmp_ratio=1` | `mask_mode=0`（同） |
+| 可见长度 | 全可见（`cl=n`） | prefill 行 i 可见 `floor((i+1)/r)`；decode 可见 C |
+| 计时 | amortized | amortized（同） |
+
+因此：
+
+- 旧轮次的比值（例如 C10 decode 0.98–1.11x、大 prefill 0.48–0.50x，修正后 1.24x）
+  **不能和新 P1–P8 的 0.37–0.77 放在一起比较**。
+- 同名的「4k / 16k」也不等价：旧的 `pre-16-4k` 是 `n=4096, K=512`；
+  新的 P2 是 `L=4096, r=2 → C=2048, K=512`，且 prefill 走 `mask_mode=3`。
+- 旧的 `dec-512` 是 decode、`n=512, K=512`；新的 P1 是 **prefill**、`C=256, K=256`。
+- 新的 P3/P5 引入 B>1，旧的 baseline 全部 B=1。
+- baseline 的 prefill 从 `mask_mode=0` 换成 `mask_mode=3`（rightDownCausal），
+  它自身的内核工作量和内存访问也随之改变。
 
 - prefill：`mask_mode=3`（rightDownCausal）+ `cmp_ratio=r` + `cmp_residual_k=L%r`
 - decode：`mask_mode=0`
