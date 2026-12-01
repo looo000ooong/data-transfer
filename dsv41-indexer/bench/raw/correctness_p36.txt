@@ -1,0 +1,9 @@
+# final_check
+  topk[cl-matrix n=2048] scan=True bad=0/20
+  topk[P2] scan=True bad=0/4096
+  topk[P3] scan=True bad=0/8192
+  topk[P1] scan=False bad=0/512
+  topk[P5] scan=False bad=0/16
+  topk[n32768] scan=False bad=2/4
+TOPK_TOTAL_BAD 2
+E2E_P2_BAD 0 / 10

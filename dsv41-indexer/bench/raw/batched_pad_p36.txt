@@ -1,0 +1,12 @@
+# test_batched
+B=2 S=4 C=512 K=64 neg_ok=True maxdiff=0.0e+00 idx_ok=True single=55.5 batch=31.2
+B=4 S=8 C=1024 K=64 neg_ok=True maxdiff=0.0e+00 idx_ok=True single=102.2 batch=32.6
+B=16 S=1 C=2048 K=64 neg_ok=True maxdiff=0.0e+00 idx_ok=True single=347.8 batch=28.1
+B=4 S=2048 C=2048 K=64 neg_ok=True maxdiff=0.0e+00 idx_ok=True single=622.5 batch=625.1
+B=4 S=2048 C=2048 K=512 neg_ok=True maxdiff=0.0e+00 idx_ok=True single=643.2 batch=649.2
+# test_padbug
+apply_mask=False: shape=(1, 2, 512) nvalid=995 max_idx=175 min_valid_idx=11 padded_selected=0
+  val range valid: [20.907,137.898]
+apply_mask=True: shape=(1, 2, 512) nvalid=995 max_idx=175 min_valid_idx=11 padded_selected=0
+  val range valid: [20.907,137.898]
+C=513,K=512: expected nvalid=512, all idx<513

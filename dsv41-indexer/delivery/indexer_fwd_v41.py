@@ -38,7 +38,7 @@ QG = 2
 @tilelang.jit(target="ascend")
 def _score_kernel_big(h: int = H, d: int = D, blk_n: int = BLK_N_BIG, num_blocks: int = NUM_BLOCKS,
                   mchunks: int = 1, gpc: int = 1, qg: int = QG, m: int = 0, n: int = 0,
-                  bsz: int = 1):
+                  bsz: int = 1, use_vis: int = 0):
     half = blk_n // 2
     nchunk = half // VL
 
@@ -47,6 +47,7 @@ def _score_kernel_big(h: int = H, d: int = D, blk_n: int = BLK_N_BIG, num_blocks
         q: T.Tensor((bsz * m * h, d), "bfloat16"),
         k: T.Tensor((bsz * n, d), "bfloat16"),
         w: T.Tensor((bsz * m, h), "float32"),
+        vis: T.Tensor((bsz * m,), "int32"),
         o: T.Tensor((bsz * m * n,), "float32"),
     ):
         nt = n // blk_n
@@ -68,15 +69,50 @@ def _score_kernel_big(h: int = H, d: int = D, blk_n: int = BLK_N_BIG, num_blocks
                 ob0 = T.alloc_shared((qg * half,), "float32")
                 ob1 = T.alloc_shared((qg * half,), "float32")
 
-                T.copy(k[b * n + kt * blk_n, 0], k_l1)
-                for gp in T.Pipelined(gpc // 2, num_stages=2):
-                    for acc, lg, ob, off, qb, wb in ((acc0, lg0, ob0, 0, q_l1a, w_a), (acc1, lg1, ob1, 1, q_l1b, w_b)):
-                        g = mc * gpc + gp * 2 + off
+                # Skip a whole (kt, mc) task when none of its query rows
+                # can see this K tile.  vis is nondecreasing over the
+                # task rows for causal prefill and constant for decode, so
+                # the last row is the maximum.
+                if use_vis > 0:
+                    run = vis[b * m + mc * gpc * qg + gpc * qg - 1] > kt * blk_n
+                else:
+                    run = True
+                if run:
+                    T.copy(k[b * n + kt * blk_n, 0], k_l1)
+                    for gp in T.Pipelined(gpc // 2, num_stages=2):
+                        for acc, lg, ob, off, qb, wb in ((acc0, lg0, ob0, 0, q_l1a, w_a), (acc1, lg1, ob1, 1, q_l1b, w_b)):
+                            g = mc * gpc + gp * 2 + off
+                            im0 = g * qg
+                            T.copy(q[(b * m + im0) * h, 0], qb)
+                            T.copy(w[b * m + im0, 0], wb)
+                            T.gemm(qb, k_l1, acc, transpose_B=True, clear_accum=True)
+                            T.dual_copy(acc, lg)
+                            with T.SimdVF():
+                                full = T.simd.pset(32)
+                                for qi in T.unroll(qg):
+                                    accv = T.simd.alloc_local((nchunk,), "float32")
+                                    for c in T.unroll(nchunk):
+                                        accv[c] = T.simd.vdup(0.0, "float32", full)
+                                    for j in T.serial(h):
+                                        for c in T.unroll(nchunk):
+                                            xr = T.simd.vld(lg[qi * h + j, c * VL])
+                                            accv[c] = T.simd.vadd(
+                                                accv[c],
+                                                T.simd.vmuls(T.simd.vrelu(xr, full), wb[qi, j], full),
+                                                full,
+                                            )
+                                    for c in T.unroll(nchunk):
+                                        T.simd.vsts(ob[qi * half + c * VL], accv[c], full)
+                            for qi in T.unroll(qg):
+                                base = (b * m + im0 + qi) * n + kt * blk_n
+                                T.dual_copy(ob[qi * half : (qi + 1) * half], o[base : base + blk_n])
+                    if gpc % 2 == 1:
+                        g = mc * gpc + gpc - 1
                         im0 = g * qg
-                        T.copy(q[(b * m + im0) * h, 0], qb)
-                        T.copy(w[b * m + im0, 0], wb)
-                        T.gemm(qb, k_l1, acc, transpose_B=True, clear_accum=True)
-                        T.dual_copy(acc, lg)
+                        T.copy(q[(b * m + im0) * h, 0], q_l1a)
+                        T.copy(w[b * m + im0, 0], w_a)
+                        T.gemm(q_l1a, k_l1, acc0, transpose_B=True, clear_accum=True)
+                        T.dual_copy(acc0, lg0)
                         with T.SimdVF():
                             full = T.simd.pset(32)
                             for qi in T.unroll(qg):
@@ -85,43 +121,17 @@ def _score_kernel_big(h: int = H, d: int = D, blk_n: int = BLK_N_BIG, num_blocks
                                     accv[c] = T.simd.vdup(0.0, "float32", full)
                                 for j in T.serial(h):
                                     for c in T.unroll(nchunk):
-                                        xr = T.simd.vld(lg[qi * h + j, c * VL])
+                                        xr = T.simd.vld(lg0[qi * h + j, c * VL])
                                         accv[c] = T.simd.vadd(
                                             accv[c],
-                                            T.simd.vmuls(T.simd.vrelu(xr, full), wb[qi, j], full),
+                                            T.simd.vmuls(T.simd.vrelu(xr, full), w_a[qi, j], full),
                                             full,
                                         )
                                 for c in T.unroll(nchunk):
-                                    T.simd.vsts(ob[qi * half + c * VL], accv[c], full)
+                                    T.simd.vsts(ob0[qi * half + c * VL], accv[c], full)
                         for qi in T.unroll(qg):
                             base = (b * m + im0 + qi) * n + kt * blk_n
-                            T.dual_copy(ob[qi * half : (qi + 1) * half], o[base : base + blk_n])
-                if gpc % 2 == 1:
-                    g = mc * gpc + gpc - 1
-                    im0 = g * qg
-                    T.copy(q[(b * m + im0) * h, 0], q_l1a)
-                    T.copy(w[b * m + im0, 0], w_a)
-                    T.gemm(q_l1a, k_l1, acc0, transpose_B=True, clear_accum=True)
-                    T.dual_copy(acc0, lg0)
-                    with T.SimdVF():
-                        full = T.simd.pset(32)
-                        for qi in T.unroll(qg):
-                            accv = T.simd.alloc_local((nchunk,), "float32")
-                            for c in T.unroll(nchunk):
-                                accv[c] = T.simd.vdup(0.0, "float32", full)
-                            for j in T.serial(h):
-                                for c in T.unroll(nchunk):
-                                    xr = T.simd.vld(lg0[qi * h + j, c * VL])
-                                    accv[c] = T.simd.vadd(
-                                        accv[c],
-                                        T.simd.vmuls(T.simd.vrelu(xr, full), w_a[qi, j], full),
-                                        full,
-                                    )
-                            for c in T.unroll(nchunk):
-                                T.simd.vsts(ob0[qi * half + c * VL], accv[c], full)
-                    for qi in T.unroll(qg):
-                        base = (b * m + im0 + qi) * n + kt * blk_n
-                        T.dual_copy(ob0[qi * half : (qi + 1) * half], o[base : base + blk_n])
+                            T.dual_copy(ob0[qi * half : (qi + 1) * half], o[base : base + blk_n])
 
     return main
 
@@ -273,28 +283,63 @@ def _score_plan(m, n):
     return mchunks, ngroups // mchunks
 
 
-def _score(q, k, weights, logits, bsz, rows, n):
-    """Launch the score kernel for `bsz` batches of `rows` rows each."""
+_VIS_CACHE = {}
+
+
+def _dummy_vis(m, device):
+    key = (m, device)
+    v = _VIS_CACHE.get(key)
+    if v is None:
+        v = torch.zeros((m,), device=device, dtype=torch.int32)
+        _VIS_CACHE[key] = v
+    return v
+
+
+def _score(q, k, weights, logits, bsz, rows, n, vis=None):
+    """Launch the score kernel for `bsz` batches of `rows` rows each.
+
+    `vis` holds the per-row visible length.  When given (and n > one K tile),
+    the big kernel skips whole (kt, mc) tasks whose rows cannot see that tile.
+    It must be nondecreasing over each task row range (true for the causal
+    prefill and for decode).
+    """
     h, d = H, D
     if rows >= QG:
         mchunks, gpc = _score_plan(rows, n)
-        _score_kernel_big(h, d, BLK_N_BIG, NUM_BLOCKS, mchunks, gpc, QG, rows, n, bsz)(
+        use_vis = 1 if (vis is not None and n > BLK_N_BIG) else 0
+        if vis is None:
+            vis = _dummy_vis(bsz * rows, q.device)
+        else:
+            vis = vis.reshape(-1).to(torch.int32)
+        _score_kernel_big(h, d, BLK_N_BIG, NUM_BLOCKS, mchunks, gpc, QG, rows, n, bsz, use_vis)(
             q.reshape(bsz * rows * h, d).contiguous(), k.reshape(bsz * n, d).contiguous(),
-            weights.reshape(bsz * rows, h).contiguous(), logits.reshape(-1))
+            weights.reshape(bsz * rows, h).contiguous(), vis, logits.reshape(-1))
     else:
         _score_kernel_small(h, d, BLK_N_SMALL, NUM_BLOCKS, 1, rows, bsz)(
             q.reshape(bsz * rows, h, d).contiguous(), k.reshape(bsz * n, d).contiguous(),
             weights.reshape(bsz * rows, h).contiguous(), logits.reshape(-1))
 
 
-def indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=True):
-    """q [m,h,d] bf16, k [n,d] bf16, weights [m,h] fp32, compress_lens [m] int32 or int."""
+def indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=True, score_vis=None):
+    """q [m,h,d] bf16, k [n,d] bf16, weights [m,h] fp32, compress_lens [m] int32 or int.
+
+    `score_vis` (default: follow `apply_mask`) lets the score kernel skip
+    invisible K tiles.  Only enable it when the consumer ignores j >= cl
+    (the mask pass or the top-k kernel), because skipped tiles are not written.
+    """
     m, h, d = q.shape
     n = k.shape[0]
     assert h == H and d == D, (h, d)
     assert n % BLK_N_BIG == 0, n
+    if score_vis is None:
+        score_vis = apply_mask
+    vis = None
+    if score_vis:
+        if not torch.is_tensor(compress_lens):
+            compress_lens = torch.full((m,), int(compress_lens), device=q.device, dtype=torch.int32)
+        vis = compress_lens
     logits = torch.empty((m, n), device=q.device, dtype=torch.float32)
-    _score(q, k, weights, logits, 1, m, n)
+    _score(q, k, weights, logits, 1, m, n, vis=vis)
     if apply_mask:
         if not torch.is_tensor(compress_lens):
             compress_lens = torch.full((m,), int(compress_lens), device=q.device, dtype=torch.int32)
@@ -302,7 +347,7 @@ def indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=True):
     return logits
 
 
-def indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=True):
+def indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=True, score_vis=None):
     """q [B,S,h,d], k [B,C,d], weights [B,S,h], lengths [B,S] int32 -> logits [B,S,n]."""
     B, S, h, d = q.shape
     C = k.shape[1]
@@ -312,8 +357,11 @@ def indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=True):
     n = ((C + BLK_N_BIG - 1) // BLK_N_BIG) * BLK_N_BIG
     if n > C:
         k = torch.cat([k, k.new_zeros(B, n - C, d)], dim=1)
+    if score_vis is None:
+        score_vis = apply_mask
+    vis = lengths.reshape(-1).to(torch.int32) if score_vis else None
     logits = torch.empty((B * S, n), device=q.device, dtype=torch.float32)
-    _score(q, k, weights, logits, B, S, n)
+    _score(q, k, weights, logits, B, S, n, vis=vis)
     if apply_mask:
         cl = lengths.reshape(-1).to(torch.int32)
         _mask_kernel(n if n < 4096 else 4096, MASK_BLOCKS)(logits, cl)
@@ -339,7 +387,7 @@ def _chunk(n):
 
 @tilelang.jit(target="ascend")
 def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, nl: int = NL,
-                 kpad: int = 0):
+                 kpad: int = 0, scan: int = 0):
     ch = _chunk(n)
     nch = n // ch
     rows = (m + num_blocks - 1) // num_blocks
@@ -363,6 +411,8 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
             inv_ub = T.alloc_shared((1,), "float32")
             b_ub = T.alloc_shared((1,), "int16")
             cnt_ub = T.alloc_shared((1,), "int32")
+            if scan:
+                nvec_ub = T.alloc_shared((1,), "int32")
             ngt_ub = T.alloc_shared((1,), "int32")
             need_ub = T.alloc_shared((1,), "int32")
             run_ub = T.alloc_shared((64,), "int32")
@@ -380,6 +430,8 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
                     clv_ub[0] = cl[row]
                     # scan only the chunks that can hold visible positions
                     cnt_ub[0] = (clv_ub[0] + ch - 1) // ch
+                    if scan:
+                        nvec_ub[0] = (clv_ub[0] + 63) // 64
                     T.ascend_pipe_barrier("PIPE_ALL")
                     if n <= 32768:
                         T.copy(logits[row, 0:n], a_ub)
@@ -391,15 +443,24 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
                                 full = T.simd.pset(32)
                                 ninf = T.simd.vdup(-T.infinity("float32"), "float32", full)
                                 cntv = T.simd.vdupv(T.simd.vld(clv_ub[0], dist="NORM_B32"), pos="POS_LOWEST")
-                                for c in T.serial(n // 64):
-                                    lane = T.simd.vci(c * 64, "int32")
-                                    x = T.simd.vld(a_ub[c * 64], dist="NORM")
+                                if scan:
+                                    # only the vector holding the cl boundary can
+                                    # contain lanes >= cl; later vectors are not scanned.
+                                    base = (clv_ub[0] // 64) * 64
+                                    lane = T.simd.vci(base, "int32")
+                                    x = T.simd.vld(a_ub[base], dist="NORM")
                                     x = T.simd.vsel(x, ninf, T.simd.vcmp(lane, cntv, op="lt"))
-                                    T.simd.vsts(a_ub[c * 64], x, full, dist="NORM_B32")
+                                    T.simd.vsts(a_ub[base], x, full, dist="NORM_B32")
+                                else:
+                                    for c in T.serial(n // 64):
+                                        lane = T.simd.vci(c * 64, "int32")
+                                        x = T.simd.vld(a_ub[c * 64], dist="NORM")
+                                        x = T.simd.vsel(x, ninf, T.simd.vcmp(lane, cntv, op="lt"))
+                                        T.simd.vsts(a_ub[c * 64], x, full, dist="NORM_B32")
                                 T.simd.mem_bar("VST_VLD")
                         T.ascend_pipe_barrier("PIPE_ALL")
                         # all visible positions fit in K -> identity output
-                        if (n <= 1024) and (clv_ub[0] <= k):
+                        if ((n <= 32768) if scan else (n <= 1024)) and (clv_ub[0] <= k):
                             with T.SimdVF():
                                 full = T.simd.pset(32)
                                 ninf = T.simd.vdup(-T.infinity("float32"), "float32", full)
@@ -416,14 +477,14 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
                             T.ascend_pipe_barrier("PIPE_ALL")
                             T.copy(ov_ub[0:k], out_val[row, 0:k])
                             T.copy(oi_ub[0:k], out_idx[row, 0:k])
-                        if (n > 1024) or (clv_ub[0] > k):
+                        if ((n > 32768) if scan else (n > 1024)) or (clv_ub[0] > k):
                             # ---------------- pass 1: max ----------------
                             if n <= 32768:
                                 with T.SimdVF():
                                     macc = T.simd.alloc_var("float32")
                                     macc = T.simd.vdup(T.float32(-1.0), "float32")
                                     for ci in T.serial(cnt_ub[0]):
-                                        for c in T.serial(ch // 64):
+                                        for c in T.serial(T.min(ch // 64, nvec_ub[0] - ci * (ch // 64)) if scan else ch // 64):
                                             x = T.simd.vld(a_ub[ci * ch + c * 64], dist="NORM")
                                             macc = T.simd.vmax(macc, T.simd.vcmax(x))
                                     T.simd.vsts(m_ub[0], macc, dist="ONEPT_B32", extent=1)
@@ -457,7 +518,7 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
                                     cum = T.simd.alloc_var("uint16")
                                     cum = T.simd.vdup(T.uint16(0), "uint16")
                                     for ci in T.serial(cnt_ub[0]):
-                                        for c in T.serial(ch // 64):
+                                        for c in T.serial(T.min(ch // 64, nvec_ub[0] - ci * (ch // 64)) if scan else ch // 64):
                                             x = T.simd.vld(a_ub[ci * ch + c * 64], dist="NORM")
                                             y = T.simd.vmins(T.simd.vmuls(x, s_ub[0]), T.float32(127.0))
                                             s16 = T.simd.vcvt(y, "int16", round="ROUND_Z")
@@ -490,7 +551,7 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
                             with T.SimdVF():
                                 m16 = T.simd.pset(16)
                                 cum = T.simd.vld(cum_ub[0], dist="NORM_B16")
-                                nk = T.uint16(n - k)
+                                nk = T.uint16(nvec_ub[0] * 64 - k) if scan else T.uint16(n - k)
                                 mk = T.simd.vcmps(cum, nk, op="le")
                                 onei = T.simd.vsel(T.simd.vdup(T.int16(1), "int16"), T.simd.vdup(T.int16(0), "int16"), mk)
                                 bv = T.simd.vcvt(T.simd.vdupv(T.simd.vcadd(onei), pos="POS_LOWEST"), "float32")
@@ -518,7 +579,7 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
                                     runv = T.simd.alloc_var("int32")
                                     runv = T.simd.vld(run_ub[0], dist="NORM_B32")
                                     lovb = T.simd.vdupv(T.simd.vld(lo_ub[0], dist="NORM"), pos="POS_LOWEST")
-                                    for c in range(ch // 64):
+                                    for c in (T.serial(T.min(ch // 64, nvec_ub[0] - ci * (ch // 64))) if scan else range(ch // 64)):
                                         x = T.simd.vld(a_ub[(ci * ch if n <= 32768 else 0) + c * 64], dist="NORM")
                                         mk = T.simd.vcmp(x, lovb, op="ge")
                                         pos = T.simd.vusqz(mk, "int32")
@@ -651,7 +712,7 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
 _CL_CACHE = {}
 
 
-def topk_tl(logits, k, cl=None):
+def topk_tl(logits, k, cl=None, scan=False):
     m, n = logits.shape
     kk = min(k, n)
     kpad = ((kk + 63) // 64) * 64
@@ -665,7 +726,7 @@ def topk_tl(logits, k, cl=None):
         cl = cl.reshape(-1).to(torch.int32)
     out_idx = torch.empty((m, kpad), device=logits.device, dtype=torch.int32)
     out_val = torch.empty((m, kpad), device=logits.device, dtype=torch.float32)
-    _topk_kernel(m, n, kk, 56, CAP, NL, kpad)(logits.contiguous(), out_idx, out_val, cl)
+    _topk_kernel(m, n, kk, 56, CAP, NL, kpad, 1 if scan else 0)(logits.contiguous(), out_idx, out_val, cl)
     if kpad != kk:
         out_idx = out_idx[:, :kk].contiguous()
         out_val = out_val[:, :kk].contiguous()
@@ -687,8 +748,13 @@ def indexer_fwd_v41_topk(q, k, weights, compress_lens, topk=512, apply_mask=True
     # separate mask pass is unnecessary. Larger n streams chunks and still
     # relies on pre-masked logits.
     pre_mask = apply_mask and k.shape[0] > 32768
-    logits = indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=pre_mask)
-    idx, val = topk_tl(logits, int(topk), compress_lens if apply_mask else None)
+    logits = indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=pre_mask, score_vis=True)
+    # always pass the logical lengths: padded columns (k padded to a tile) hold
+    # zero scores that must not outrank negative valid scores.
+    # `scan` (narrow per-row scan + cl<=k identity) only pays off for prefill
+    # with more than one K tile; keep the lean kernel elsewhere.
+    idx, val = topk_tl(logits, int(topk), compress_lens,
+                       scan=(m > 1 and k.shape[0] >= 2048))
     if offset:
         idx = torch.where(idx >= 0, idx + int(offset), idx)
     return idx, val
@@ -708,9 +774,11 @@ def indexer_fwd_v41_topk_batched(q, k, weights, lengths, topk=512, apply_mask=Tr
                 torch.empty((B, S, 0), device=q.device, dtype=torch.float32))
     n = ((C + BLK_N_BIG - 1) // BLK_N_BIG) * BLK_N_BIG
     pre_mask = apply_mask and n > 32768
-    logits = indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=pre_mask)
-    idx, val = topk_tl(logits.reshape(B * S, n), K,
-                       lengths.reshape(-1) if apply_mask else None)
+    logits = indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=pre_mask, score_vis=True)
+    # always pass the logical lengths: the padded columns [C, n) hold zero
+    # scores that must not be selected when valid scores are negative.
+    idx, val = topk_tl(logits.reshape(B * S, n), K, lengths.reshape(-1),
+                       scan=(S > 1 and n >= 2048))
     if offset:
         idx = torch.where(idx >= 0, idx + int(offset), idx)
     return idx.reshape(B, S, K), val.reshape(B, S, K)

@@ -117,3 +117,25 @@
 - 结果（µs，base/ours/ratio）：P1 20.4/25.6/0.80；P2 215.9/387.8/0.56；P3 398.2/821.8/0.48；P4 24.9/27.2/0.91；P5 20.2/25.5/0.79；P6 18.1/24.8/0.73；P7 21.4/26.0/0.82；P8 19.8/26.7/0.74
 - 剩余方向见 `TODO.md`：topk 行间流水、P2/P3 score 结构、融合、decode topk
 - 证据：`runs/p34-develop/`；详见 `ROUND_p35.md`
+
+## E14（p36-develop，score 因果跳过 + topk 扫描收窄）
+
+- 目标：按 todo.md 第 1/2/3 项优化 P2/P3
+- score：`_score_kernel_big` 增加编译期 `use_vis` + `vis`（每行可见长度），按任务最后一行
+  判断整块 `(b,kt,mc)` 是否可见；不可见则跳过 K load/GEMM/Fixpipe/归约
+- score A/B（score-only 中位 µs）：P2 257.6→166.9（−35.2%）；P3 534.3→346.0（−35.2%）；
+  可见区 maxdiff=0；GEMM 任务 P2 512→320、P3 2048→1280（37.5%）
+- msprof op（每块平均 µs）：P2 dense cube 181.6/fixpipe 212.2 → causal cube 113.5/fixpipe 132.6；
+  P3 dense cube 363.1/fixpipe 409.3 → causal cube 227.0/fixpipe 255.3；skip 后 fixpipe 成瓶颈
+- topk：`scan` 编译期开关；`n<=32768` 时扫描缩到 `ceil(cl/64)`，只 mask 边界向量，
+  rank 阈值改 `nvec*64-k`；只对 `S>1 且 n>=2048` 编译
+- topk A/B（中位 µs）：P2 145.6→135.0（−7.3%）；P3 276.7→258.8（−6.5%）；P1 持平
+- 正确性：cl=0/1/2/63/64/65/127/128/129/255/256/257/448/449/511/512/513/1023/2047/2048
+  全 0 错行；P2/P3 全量 0 错行；n=32768 decode 0 错行；端到端 P2 抽样 10 行 0 错
+- 发现并修复既有 bug：topk 在 `cl<k` 时 `nk=uint16(cp-k)` 回绕，输出错误且不确定
+  （P2 两次运行 650/4096 行不同）；恒等路径扩到 `n<=32768` + rank 阈值修正后 0 错
+- 修复 batched 补齐列 bug：总是传逻辑长度；C=513 负分数 `padded_selected=0`
+- 结果（µs，base/ours/ratio）：P1 21.3/28.4–30.3/0.70–0.75；P2 216.8/293.5/0.74；
+  P3 396.7/632.6/0.63；P4 0.77–0.93；P5 0.74–0.90；P6 0.61–1.16（噪声）；P7 0.86–0.96；P8 0.86–0.89
+- 剩余方向见 `TODO.md`：score epilogue 重叠、topk 行间双缓冲、负分数行、融合
+- 证据：`runs/p36-develop/`、`bench/raw/`；详见 `ROUND_p36.md`

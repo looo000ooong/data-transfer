@@ -1,0 +1,21 @@
+# bench_spec P1-P8 (p36 delivery), two runs
+--- run 1
+case B S L C K role  base_us  ours_us  ratio(base/ours)
+P1 1 512 512 256 256 normal  21.3  30.3  0.70
+P2 1 4096 4096 2048 512 normal  217.0  294.0  0.74
+P3 4 2048 2048 2048 512 source  397.3  633.1  0.63
+P4 1 1 2048 2048 512 source  21.1  22.7  0.93
+P5 16 1 4096 2048 512 normal  24.7  27.5  0.90
+P6 1 1 65536 32768 512 normal  28.0  24.2  1.16
+P7 1 1 32768 32768 512 source  22.1  23.1  0.96
+P8 1 1 32768 32768 512 consumer  19.7  22.3  0.89
+--- run 2
+case B S L C K role  base_us  ours_us  ratio(base/ours)
+P1 1 512 512 256 256 normal  21.2  28.4  0.75
+P2 1 4096 4096 2048 512 normal  216.8  293.5  0.74
+P3 4 2048 2048 2048 512 source  396.7  632.6  0.63
+P4 1 1 2048 2048 512 source  18.2  23.5  0.77
+P5 16 1 4096 2048 512 normal  18.9  25.5  0.74
+P6 1 1 65536 32768 512 normal  20.8  34.2  0.61
+P7 1 1 32768 32768 512 source  20.0  23.3  0.86
+P8 1 1 32768 32768 512 consumer  19.5  22.7  0.86

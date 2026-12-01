@@ -1,0 +1,8 @@
+# msprof op on the score kernel, per-block averages over 28 AIC
+# command: msprof op --kernel-name=main --launch-count 1 --warm-up 0 --output=<dir> python bench/prof_one.py <case> <dense|causal>
+# columns: aic_time cube mte1 mte2 fixpipe | aiv_time vec aiv_mte2 aiv_mte3  (us)
+P2 dense : aic=241.3 cube=181.6 mte1=124.5 mte2=115.8 fixpipe=212.2 | aiv=241.5 vec=170.0 mte2=54.8 mte3=61.1
+P2 causal: aic=152.1 cube=113.5 mte1= 77.6 mte2= 78.0 fixpipe=132.6 | aiv=152.3 vec=106.3 mte2=39.3 mte3=38.1
+P3 dense : aic=516.5 cube=363.1 mte1=249.2 mte2=247.6 fixpipe=409.3 | aiv=516.9 vec=340.0 mte2=60.1 mte3=122.5
+P3 causal: aic=326.7 cube=227.0 mte1=155.7 mte2=170.1 fixpipe=255.3 | aiv=327.1 vec=212.3 mte2=44.1 mte3=76.5
+# task-level skip: P2 512 -> 320 tasks, P3 2048 -> 1280 tasks (37.5% of GEMMs skipped)
