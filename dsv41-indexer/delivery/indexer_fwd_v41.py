@@ -36,22 +36,25 @@ QG = 2
 
 @tilelang.jit(target="ascend")
 def _score_kernel_big(h: int = H, d: int = D, blk_n: int = BLK_N_BIG, num_blocks: int = NUM_BLOCKS,
-                  mchunks: int = 1, gpc: int = 1, qg: int = QG, m: int = 0, n: int = 0):
+                  mchunks: int = 1, gpc: int = 1, qg: int = QG, m: int = 0, n: int = 0,
+                  bsz: int = 1):
     half = blk_n // 2
     nchunk = half // VL
 
     @T.prim_func
     def main(
-        q: T.Tensor((m * h, d), "bfloat16"),
-        k: T.Tensor((n, d), "bfloat16"),
-        w: T.Tensor((m, h), "float32"),
-        o: T.Tensor((m * n,), "float32"),
+        q: T.Tensor((bsz * m * h, d), "bfloat16"),
+        k: T.Tensor((bsz * n, d), "bfloat16"),
+        w: T.Tensor((bsz * m, h), "float32"),
+        o: T.Tensor((bsz * m * n,), "float32"),
     ):
         nt = n // blk_n
         with T.Kernel(num_blocks) as bx:
-            for t in T.Persistent([nt * mchunks], num_blocks, bx):
-                kt = t // mchunks
-                mc = t % mchunks
+            for t in T.Persistent([bsz * nt * mchunks], num_blocks, bx):
+                b = t // (nt * mchunks)
+                rem = t % (nt * mchunks)
+                kt = rem // mchunks
+                mc = rem % mchunks
                 k_l1 = T.alloc_l1((blk_n, d), "bfloat16")
                 q_l1a = T.alloc_l1((qg * h, d), "bfloat16")
                 q_l1b = T.alloc_l1((qg * h, d), "bfloat16")
@@ -64,13 +67,13 @@ def _score_kernel_big(h: int = H, d: int = D, blk_n: int = BLK_N_BIG, num_blocks
                 ob0 = T.alloc_shared((qg * half,), "float32")
                 ob1 = T.alloc_shared((qg * half,), "float32")
 
-                T.copy(k[kt * blk_n, 0], k_l1)
+                T.copy(k[b * n + kt * blk_n, 0], k_l1)
                 for gp in T.Pipelined(gpc // 2, num_stages=2):
                     for acc, lg, ob, off, qb, wb in ((acc0, lg0, ob0, 0, q_l1a, w_a), (acc1, lg1, ob1, 1, q_l1b, w_b)):
                         g = mc * gpc + gp * 2 + off
                         im0 = g * qg
-                        T.copy(q[im0 * h, 0], qb)
-                        T.copy(w[im0, 0], wb)
+                        T.copy(q[(b * m + im0) * h, 0], qb)
+                        T.copy(w[b * m + im0, 0], wb)
                         T.gemm(qb, k_l1, acc, transpose_B=True, clear_accum=True)
                         T.dual_copy(acc, lg)
                         with T.SimdVF():
@@ -90,13 +93,13 @@ def _score_kernel_big(h: int = H, d: int = D, blk_n: int = BLK_N_BIG, num_blocks
                                 for c in T.unroll(nchunk):
                                     T.simd.vsts(ob[qi * half + c * VL], accv[c], full)
                         for qi in T.unroll(qg):
-                            base = (im0 + qi) * n + kt * blk_n
+                            base = (b * m + im0 + qi) * n + kt * blk_n
                             T.dual_copy(ob[qi * half : (qi + 1) * half], o[base : base + blk_n])
                 if gpc % 2 == 1:
                     g = mc * gpc + gpc - 1
                     im0 = g * qg
-                    T.copy(q[im0 * h, 0], q_l1a)
-                    T.copy(w[im0, 0], w_a)
+                    T.copy(q[(b * m + im0) * h, 0], q_l1a)
+                    T.copy(w[b * m + im0, 0], w_a)
                     T.gemm(q_l1a, k_l1, acc0, transpose_B=True, clear_accum=True)
                     T.dual_copy(acc0, lg0)
                     with T.SimdVF():
@@ -116,7 +119,7 @@ def _score_kernel_big(h: int = H, d: int = D, blk_n: int = BLK_N_BIG, num_blocks
                             for c in T.unroll(nchunk):
                                 T.simd.vsts(ob0[qi * half + c * VL], accv[c], full)
                     for qi in T.unroll(qg):
-                        base = (im0 + qi) * n + kt * blk_n
+                        base = (b * m + im0 + qi) * n + kt * blk_n
                         T.dual_copy(ob0[qi * half : (qi + 1) * half], o[base : base + blk_n])
 
     return main
@@ -124,23 +127,24 @@ def _score_kernel_big(h: int = H, d: int = D, blk_n: int = BLK_N_BIG, num_blocks
 
 @tilelang.jit(target="ascend")
 def _score_kernel_small(h: int = H, d: int = D, blk_n: int = BLK_N_SMALL, num_blocks: int = NUM_BLOCKS,
-                  mchunks: int = 1, rows: int = 1):
-    m = T.symbolic("m")
+                  mchunks: int = 1, rows: int = 1, bsz: int = 1):
     n = T.symbolic("n")
     nchunk = blk_n // 2 // VL
 
     @T.prim_func
     def main(
-        q: T.Tensor((m, h, d), "bfloat16"),
-        k: T.Tensor((n, d), "bfloat16"),
-        w: T.Tensor((m, h), "float32"),
-        o: T.Tensor((m * n,), "float32"),
+        q: T.Tensor((bsz * rows, h, d), "bfloat16"),
+        k: T.Tensor((bsz * n, d), "bfloat16"),
+        w: T.Tensor((bsz * rows, h), "float32"),
+        o: T.Tensor((bsz * rows * n,), "float32"),
     ):
         nt = n // blk_n
         with T.Kernel(num_blocks) as bx:
-            for t in T.Persistent([nt * mchunks], num_blocks, bx):
-                kt = t // mchunks
-                mc = t % mchunks
+            for t in T.Persistent([bsz * nt * mchunks], num_blocks, bx):
+                b = t // (nt * mchunks)
+                rem = t % (nt * mchunks)
+                kt = rem // mchunks
+                mc = rem % mchunks
                 k_l1 = T.alloc_l1((blk_n, d), "bfloat16")
                 q_l1 = T.alloc_l1((h, d), "bfloat16")
                 q_l0a = T.alloc_l0a((h, d), "bfloat16")
@@ -153,13 +157,13 @@ def _score_kernel_small(h: int = H, d: int = D, blk_n: int = BLK_N_SMALL, num_bl
                 ob0 = T.alloc_shared((blk_n // 2,), "float32")
                 ob1 = T.alloc_shared((blk_n // 2,), "float32")
 
-                T.copy(k[kt * blk_n, 0], k_l1)
+                T.copy(k[b * n + kt * blk_n, 0], k_l1)
                 T.copy(k_l1, k_l0b)
                 for rp in T.Pipelined(rows // 2, num_stages=4):
                     for acc, lg, ob, off in ((acc0, lg0, ob0, 0), (acc1, lg1, ob1, 1)):
                         im = mc * rows + rp * 2 + off
-                        T.copy(q[im, 0, 0], q_l1)
-                        T.copy(w[im, 0], w_ub)
+                        T.copy(q[b * rows + im, 0, 0], q_l1)
+                        T.copy(w[b * rows + im, 0], w_ub)
                         T.copy(q_l1, q_l0a)
                         T.gemm(q_l0a, k_l0b, acc, transpose_B=True, clear_accum=True)
                         T.dual_copy(acc, lg)
@@ -178,12 +182,12 @@ def _score_kernel_small(h: int = H, d: int = D, blk_n: int = BLK_N_SMALL, num_bl
                                     )
                             for c in T.unroll(nchunk):
                                 T.simd.vsts(ob[c * VL], accv[c], full)
-                        base = im * n + kt * blk_n
+                        base = (b * rows + im) * n + kt * blk_n
                         T.dual_copy(ob, o[base : base + blk_n])
                 if rows % 2 == 1:
                     im = mc * rows + rows - 1
-                    T.copy(q[im, 0, 0], q_l1)
-                    T.copy(w[im, 0], w_ub)
+                    T.copy(q[b * rows + im, 0, 0], q_l1)
+                    T.copy(w[b * rows + im, 0], w_ub)
                     T.copy(q_l1, q_l0a)
                     T.gemm(q_l0a, k_l0b, acc0, transpose_B=True, clear_accum=True)
                     T.dual_copy(acc0, lg0)
@@ -202,7 +206,7 @@ def _score_kernel_small(h: int = H, d: int = D, blk_n: int = BLK_N_SMALL, num_bl
                                 )
                         for c in T.unroll(nchunk):
                             T.simd.vsts(ob0[c * VL], accv[c], full)
-                    base = im * n + kt * blk_n
+                    base = (b * rows + im) * n + kt * blk_n
                     T.dual_copy(ob0, o[base : base + blk_n])
 
     return main
@@ -210,6 +214,7 @@ def _score_kernel_small(h: int = H, d: int = D, blk_n: int = BLK_N_SMALL, num_bl
 
 @tilelang.jit(target="ascend")
 def _mask_kernel(tile: int = 4096, num_blocks: int = NUM_BLOCKS):
+    # `tile` must divide n; the caller picks 512 or 4096 (n is a multiple of 512).
     m = T.symbolic("m")
     n = T.symbolic("n")
 
@@ -220,6 +225,7 @@ def _mask_kernel(tile: int = 4096, num_blocks: int = NUM_BLOCKS):
     ):
         with T.Kernel(num_blocks) as bx:
             neg_ub = T.alloc_shared((tile,), "float32")
+            head_ub = T.alloc_shared((tile,), "float32")
             with T.SimdVF():
                 full = T.simd.pset(32)
                 neg = T.simd.vdup(-T.infinity("float32"), "float32", full)
@@ -228,15 +234,56 @@ def _mask_kernel(tile: int = 4096, num_blocks: int = NUM_BLOCKS):
             for row in T.Persistent([m], num_blocks, bx):
                 start = cl[row]
                 if start < n:
-                    c0 = T.ceildiv(start, tile)
-                    for c in T.serial(c0, n // tile):
+                    # The tile containing `start` may have a valid prefix
+                    # [base, start): load it, mask the suffix in UB, write back.
+                    base = (start // tile) * tile
+                    off = start - base
+                    T.copy(o[row, base : base + tile], head_ub)
+                    T.ascend_pipe_barrier("PIPE_ALL")
+                    with T.SimdVF():
+                        full = T.simd.pset(32)
+                        neg = T.simd.vdup(-T.infinity("float32"), "float32", full)
+                        a = (off // VL) * VL
+                        lane = T.simd.vci(a, "int32")
+                        keep = T.simd.vcmps(lane, off, op="ge")
+                        T.simd.vsts(head_ub[a], neg, keep)
+                        for c in T.serial((a + VL) // VL, tile // VL):
+                            T.simd.vsts(head_ub[c * VL], neg, full)
+                    T.ascend_pipe_barrier("PIPE_ALL")
+                    T.copy(head_ub, o[row, base : base + tile])
+                    # remaining full tiles are entirely invalid
+                    for c in T.serial(base // tile + 1, n // tile):
                         T.copy(neg_ub, o[row, c * tile : (c + 1) * tile])
-                    for i in T.serial(start, T.min(c0 * tile, n)):
-                        o[row, i] = -T.infinity("float32")
 
     return main
 
 
+
+
+def _score_plan(m, n):
+    """Pick (mchunks, gpc) for `m` rows per batch against `n` keys."""
+    ngroups = m // QG
+    want = max(1, (896 if m >= 512 else 224) // (n // BLK_N_BIG))
+    cap = max(1, ngroups // 2)
+    mchunks = 1
+    while mchunks * 2 <= min(cap, want):
+        mchunks *= 2
+    assert ngroups % mchunks == 0
+    return mchunks, ngroups // mchunks
+
+
+def _score(q, k, weights, logits, bsz, rows, n):
+    """Launch the score kernel for `bsz` batches of `rows` rows each."""
+    h, d = H, D
+    if rows >= QG:
+        mchunks, gpc = _score_plan(rows, n)
+        _score_kernel_big(h, d, BLK_N_BIG, NUM_BLOCKS, mchunks, gpc, QG, rows, n, bsz)(
+            q.reshape(bsz * rows * h, d).contiguous(), k.reshape(bsz * n, d).contiguous(),
+            weights.reshape(bsz * rows, h).contiguous(), logits.reshape(-1))
+    else:
+        _score_kernel_small(h, d, BLK_N_SMALL, NUM_BLOCKS, 1, rows, bsz)(
+            q.reshape(bsz * rows, h, d).contiguous(), k.reshape(bsz * n, d).contiguous(),
+            weights.reshape(bsz * rows, h).contiguous(), logits.reshape(-1))
 
 
 def indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=True):
@@ -246,27 +293,30 @@ def indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=True):
     assert h == H and d == D, (h, d)
     assert n % BLK_N_BIG == 0, n
     logits = torch.empty((m, n), device=q.device, dtype=torch.float32)
-    if m >= QG:
-        ngroups = m // QG
-        want = max(1, (896 if m >= 512 else 224) // (n // BLK_N_BIG))
-        cap = max(1, ngroups // 2)
-        mchunks = 1
-        while mchunks * 2 <= min(cap, want):
-            mchunks *= 2
-        assert ngroups % mchunks == 0
-        gpc = ngroups // mchunks
-        _score_kernel_big(h, d, BLK_N_BIG, NUM_BLOCKS, mchunks, gpc, QG, m, n)(
-            q.reshape(m * h, d).contiguous(), k.contiguous(), weights.contiguous(), logits.reshape(-1))
-    else:
-        mchunks = 1
-        rows = m
-        _score_kernel_small(h, d, BLK_N_SMALL, NUM_BLOCKS, mchunks, rows)(
-            q.contiguous(), k.contiguous(), weights.contiguous(), logits.reshape(-1))
+    _score(q, k, weights, logits, 1, m, n)
     if apply_mask:
         if not torch.is_tensor(compress_lens):
             compress_lens = torch.full((m,), int(compress_lens), device=q.device, dtype=torch.int32)
-        _mask_kernel(4096, NUM_BLOCKS)(logits, compress_lens)
+        _mask_kernel(n if n < 4096 else 4096, NUM_BLOCKS)(logits, compress_lens)
     return logits
+
+
+def indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=True):
+    """q [B,S,h,d], k [B,C,d], weights [B,S,h], lengths [B,S] int32 -> logits [B,S,n]."""
+    B, S, h, d = q.shape
+    C = k.shape[1]
+    assert h == H and d == D, (h, d)
+    if C == 0:
+        return torch.empty((B, S, 0), device=q.device, dtype=torch.float32)
+    n = ((C + BLK_N_BIG - 1) // BLK_N_BIG) * BLK_N_BIG
+    if n > C:
+        k = torch.cat([k, k.new_zeros(B, n - C, d)], dim=1)
+    logits = torch.empty((B * S, n), device=q.device, dtype=torch.float32)
+    _score(q, k, weights, logits, B, S, n)
+    if apply_mask:
+        cl = lengths.reshape(-1).to(torch.int32)
+        _mask_kernel(n if n < 4096 else 4096, NUM_BLOCKS)(logits, cl)
+    return logits.reshape(B, S, n)
 
 
 # ---------------------------------------------------------------------------
@@ -287,16 +337,19 @@ def _chunk(n):
 
 
 @tilelang.jit(target="ascend")
-def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, nl: int = NL):
+def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, nl: int = NL,
+                 kpad: int = 0):
     ch = _chunk(n)
     nch = n // ch
     rows = (m + num_blocks - 1) // num_blocks
+    kpad = kpad or k
 
     @T.prim_func
     def main(
         logits: T.Tensor((m, n), "float32"),
-        out_idx: T.Tensor((m, k), "int32"),
-        out_val: T.Tensor((m, k), "float32"),
+        out_idx: T.Tensor((m, kpad), "int32"),
+        out_val: T.Tensor((m, kpad), "float32"),
+        cl: T.Tensor((m,), "int32"),
     ):
         with T.Kernel(num_blocks) as bx:
             # whole row in UB when it fits (n<=32768); else one chunk at a time
@@ -315,9 +368,9 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
             eqrun_ub = T.alloc_shared((64,), "int32")
             cv_ub = T.alloc_shared((cap,), "float32")
             cif_ub = T.alloc_shared((cap,), "float32")
-            ov_ub = T.alloc_shared((k,), "float32")
-            oif_ub = T.alloc_shared((k,), "float32")
-            oi_ub = T.alloc_shared((k,), "int32")
+            ov_ub = T.alloc_shared((kpad,), "float32")
+            oif_ub = T.alloc_shared((kpad,), "float32")
+            oi_ub = T.alloc_shared((kpad,), "int32")
 
             for rr in T.serial(rows):
                 row = bx + rr * num_blocks
@@ -527,32 +580,89 @@ def _topk_kernel(m: int, n: int, k: int, num_blocks: int = 28, cap: int = CAP, n
                     T.ascend_pipe_barrier("PIPE_ALL")
                     # convert float indices to int32
                     with T.SimdVF():
-                        for c in T.serial(k // 64):
+                        for c in T.serial(kpad // 64):
                             f = T.simd.vld(oif_ub[c * 64], dist="NORM")
                             i = T.simd.vcvt(f, "int32")
                             T.simd.vsts(oi_ub[c * 64], i, dist="NORM_B32")
                     T.ascend_pipe_barrier("PIPE_ALL")
-                    T.copy(ov_ub, out_val[row, 0:k])
-                    T.copy(oi_ub, out_idx[row, 0:k])
+                    # slots past the row's visible length -> idx -1 / val -inf.
+                    # kept entries are written in ascending index order, so every
+                    # finite position precedes every masked (-inf) one.
+                    run_ub[0] = cl[row]
+                    T.ascend_pipe_barrier("PIPE_ALL")
+                    with T.SimdVF():
+                        full = T.simd.pset(32)
+                        ninf = T.simd.vdup(-T.infinity("float32"), "float32", full)
+                        m1 = T.simd.vdup(T.int32(-1), "int32")
+                        cntv = T.simd.vdupv(T.simd.vld(run_ub[0], dist="NORM_B32"), pos="POS_LOWEST")
+                        for c in T.serial(kpad // 64):
+                            lane = T.simd.vci(c * 64, "int32")
+                            tail = T.simd.vcmp(lane, cntv, op="ge")
+                            T.simd.vsts(ov_ub[c * 64], ninf, tail, dist="NORM_B32")
+                            T.simd.vsts(oi_ub[c * 64], m1, tail, dist="NORM_B32")
+                    T.ascend_pipe_barrier("PIPE_ALL")
+                    T.copy(ov_ub[0:k], out_val[row, 0:k])
+                    T.copy(oi_ub[0:k], out_idx[row, 0:k])
     return main
 
 
-def topk_tl(logits, k):
+_CL_CACHE = {}
+
+
+def topk_tl(logits, k, cl=None):
     m, n = logits.shape
     kk = min(k, n)
-    out_idx = torch.empty((m, kk), device=logits.device, dtype=torch.int32)
-    out_val = torch.empty((m, kk), device=logits.device, dtype=torch.float32)
-    _topk_kernel(m, n, kk, 56, CAP)(logits.contiguous(), out_idx, out_val)
+    kpad = ((kk + 63) // 64) * 64
+    if cl is None:
+        key = (m, n, logits.device)
+        cl = _CL_CACHE.get(key)
+        if cl is None:
+            cl = torch.full((m,), n, device=logits.device, dtype=torch.int32)
+            _CL_CACHE[key] = cl
+    else:
+        cl = cl.reshape(-1).to(torch.int32)
+    out_idx = torch.empty((m, kpad), device=logits.device, dtype=torch.int32)
+    out_val = torch.empty((m, kpad), device=logits.device, dtype=torch.float32)
+    _topk_kernel(m, n, kk, 56, CAP, NL, kpad)(logits.contiguous(), out_idx, out_val, cl)
+    if kpad != kk:
+        out_idx = out_idx[:, :kk].contiguous()
+        out_val = out_val[:, :kk].contiguous()
     return out_idx, out_val
 
 
-def indexer_fwd_v41_topk(q, k, weights, compress_lens, topk=512, apply_mask=True):
+def indexer_fwd_v41_topk(q, k, weights, compress_lens, topk=512, apply_mask=True, offset=0):
     """Full indexer contract: score + top-k, both in TileLang.
 
     Returns (sparse_indices [m, topk] int32, sparse_values [m, topk] fp32),
     with indices in **ascending order** -- matching CANN `lightning_indexer`
     (its sparse_indices [1, m, 1, topk] is ascending by index, not sorted by
-    value).
+    value). Invalid slots are -1; `offset` is added to valid indices.
     """
+    m = q.shape[0]
+    if not torch.is_tensor(compress_lens):
+        compress_lens = torch.full((m,), int(compress_lens), device=q.device, dtype=torch.int32)
     logits = indexer_fwd_v41(q, k, weights, compress_lens, apply_mask=apply_mask)
-    return topk_tl(logits, int(topk))
+    idx, val = topk_tl(logits, int(topk), compress_lens)
+    if offset:
+        idx = torch.where(idx >= 0, idx + int(offset), idx)
+    return idx, val
+
+
+def indexer_fwd_v41_topk_batched(q, k, weights, lengths, topk=512, apply_mask=True, offset=0):
+    """Batched contract: q [B,S,h,d], k [B,C,d], w [B,S,h], lengths [B,S].
+
+    Returns (indices [B,S,K] int32 ascending, values [B,S,K] fp32), K=min(topk,C).
+    Invalid slots are -1; `offset` is added to valid indices.
+    """
+    B, S, h, d = q.shape
+    C = k.shape[1]
+    K = min(int(topk), C)
+    if C == 0:
+        return (torch.empty((B, S, 0), device=q.device, dtype=torch.int32),
+                torch.empty((B, S, 0), device=q.device, dtype=torch.float32))
+    logits = indexer_fwd_v41_batched(q, k, weights, lengths, apply_mask=apply_mask)
+    n = logits.shape[-1]
+    idx, val = topk_tl(logits.reshape(B * S, n), K, lengths.reshape(-1))
+    if offset:
+        idx = torch.where(idx >= 0, idx + int(offset), idx)
+    return idx.reshape(B, S, K), val.reshape(B, S, K)

@@ -81,3 +81,15 @@
 - 已修复坑：bin0 选 bin、uint16 溢出、VST_VLD、vsel bool 源、并列补位
 - 下一步：路线 C（融合）需 score kernel 持有整行 logits（block_Q>=64 重构）
 - 证据：runs/p12-develop/
+
+## E11（p33，mask 修复 + B>1 + 完备性）
+
+- 背景：baseline shape 固定为 `/home/w00933195/test.md` 的 P1–P8（C=floor(L/r)，K=min(512,C)；prefill 行 i 可见 floor((i+1)/r)，decode 可见 C）；只做 bf16 indexer
+- 改动 1（mask）：原实现对 n<tile 逐元素标量写，重写为整 tile 读入 UB → SIMD 掩码写 -inf → 写回；P1 600→44µs、P2 11968→518µs、P3 24402→1089µs
+- 改动 2（B>1）：score kernel 增加 bsz，任务空间 bsz*nt*mchunks；新增 `indexer_fwd_v41_batched` / `indexer_fwd_v41_topk_batched`；batched 与逐 batch logits maxdiff 0、topk idx 一致；P5 303→27.7µs
+- 改动 3（完备性）：kpad 编译参数修复 K%64；C=0 早退；offset；无效槽 -1/-inf
+- 改动 4（填尾移入 kernel）：`_topk_kernel` 新增 `cl` 输入，压缩后按 `lane >= cl[row]` 用 `vcmp` 掩码写 -1/-inf；移除 host `_fill_invalid`（曾给 decode 多 3 次 launch ~25µs）
+- 验证（新 `TILELANG_CACHE_DIR`）：valid<K 63 个 -1、val=-inf；K=511/512/256/100 尾正确；C=0 返回空；offset=128 有效索引 +128
+- 实测（P1–P8，amortized µs，baseline/ours/ratio）：P1 21.0/47.4/0.44；P2 217.7/504.2/0.43；P3 396.7/1062.4/0.37；P4 25.7/50.2/0.51；P5 21.1/34.8/0.61；P6 20.9/39.6/0.53；P7 20.0/25.9/0.77；P8 19.4/26.2/0.74
+- 结论：P1–P8 功能完备性补齐；性能差距是结构性的（topk/mask 各独立一遍），非调参
+- 证据：`/tmp/p12/bench_spec.py`、`test_complete.py`、`test_batched.py`；详见 `ROUND_p33.md`
