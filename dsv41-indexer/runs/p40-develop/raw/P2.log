@@ -1,0 +1,21 @@
+{"label": "B_fix", "source": "/tmp/indexer-p40/sources/B_fix.py", "sha256": "f4936eea3cde57e799a8f6fab99ebd4a7b9fc7162742793e2e815a9bdff7d784"}
+{"label": "C_offset", "source": "/tmp/indexer-p40/sources/C_offset.py", "sha256": "4633c2dea01cff7af38f2272c56529a3bd539ad16f57b771d7539045713084b7"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 12:57:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 12:57:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "B_fix", "correctness": "pass"}
+2026-12-02 12:57:59  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+[12:58:12] : Warning: Iteration buffer versioning for storage wb uses a non-affine loop nest.
+[12:58:15] : Warning: flag MTE3->MTE2: reverse ordering too loose to bound flag reuse.
+2026-12-02 12:58:18  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "C_offset", "correctness": "pass"}
+{"case": "P2", "variant": "B_fix", "p50_us": 279.11639772355556, "p90_us": 279.9317007884383, "samples_us": [279.34680692851543, 278.84708251804113, 278.01680844277143, 279.2034996673465, 279.02929577976465, 279.9317007884383], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "C_offset", "p50_us": 279.7744469717145, "p90_us": 280.9562021866441, "samples_us": [279.3177030980587, 279.4719999656081, 279.69630900770426, 279.9165900796652, 279.85258493572474, 280.9562021866441], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P2", "cann_amort_us": 218.0218929424882}

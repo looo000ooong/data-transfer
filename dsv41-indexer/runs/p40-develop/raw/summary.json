@@ -1,0 +1,42 @@
+[
+  {
+    "case": "P1",
+    "status": "exit 1",
+    "log": "P1.log"
+  },
+  {
+    "case": "P2",
+    "status": "pass",
+    "log": "P2.log"
+  },
+  {
+    "case": "P3",
+    "status": "pass",
+    "log": "P3.log"
+  },
+  {
+    "case": "P4",
+    "status": "pass",
+    "log": "P4.log"
+  },
+  {
+    "case": "P5",
+    "status": "pass",
+    "log": "P5.log"
+  },
+  {
+    "case": "P6",
+    "status": "pass",
+    "log": "P6.log"
+  },
+  {
+    "case": "P7",
+    "status": "pass",
+    "log": "P7.log"
+  },
+  {
+    "case": "P8",
+    "status": "pass",
+    "log": "P8.log"
+  }
+]

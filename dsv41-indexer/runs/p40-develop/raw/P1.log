@@ -1,0 +1,27 @@
+{"label": "B_fix", "source": "/tmp/indexer-p40/sources/B_fix.py", "sha256": "f4936eea3cde57e799a8f6fab99ebd4a7b9fc7162742793e2e815a9bdff7d784"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 12:57:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 12:57:18  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-02 12:57:18  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 12:57:32  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+Traceback (most recent call last):
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p40/validate.py", line 71, in <module>
+    main(Path(sys.argv[1]), sys.argv[2])
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p40/validate.py", line 61, in main
+    probe.check_topk(expected, lengths.reshape(-1),
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p37/probe.py", line 64, in check_topk
+    torch.testing.assert_close(vals[row, :count], logits[row, actual], atol=1e-5, rtol=1e-5)
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/torch/testing/_comparison.py", line 1631, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 1 / 1 (100.0%)
+Greatest absolute difference: 38.67371368408203 at index (0,) (up to 1e-05 allowed)
+Greatest relative difference: 1.0 at index (0,) (up to 1e-05 allowed)
+[ERROR] 2026-12-02-12:57:33 (PID:2101642, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
