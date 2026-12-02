@@ -1,0 +1,7 @@
+{"label": "p52_compact_tail", "source": "/tmp/indexer-p52/sources/p52_compact_tail.py", "sha256": "facf4bf0b577d966e7c706bc25e76ea42b0e32cdcb22d5554ecbbe785ccf797f"}
+2026-12-02 20:09:18  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 20:09:35  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"variant": "p52_compact_tail", "context": 2048, "rows": 112, "correctness": "pass"}
+2026-12-02 20:09:35  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 20:09:47  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"variant": "p52_compact_tail", "context": 32768, "rows": 8, "correctness": "pass"}

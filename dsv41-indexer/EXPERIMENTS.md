@@ -452,3 +452,20 @@
 - 设备 trace：P4 busy 5.28/span 78.64、P6 16.93/84.05 µs，topk 10.81 µs。
 - 结论：p51 不采用，保留 p50_hist_register。
 - 证据：`runs/p51-develop/`、`ROUND_p51.md`
+
+## E30（p52-develop，尾向量按需清零）
+
+- 来源：`todo/p52/README.md`；从 `p50_hist_register` 生成
+  `p52_compact_tail`：删除 scatter 前整块 `cap//64` 清零，只在
+  `cnt % 64 != 0` 时用 `vcmp_ge(lanes, count)` 掩码清尾向量，并加 PIPE_ALL。
+- 精度：P1–P8、`tail_check`（并列 + 511/512/513/543/575/576/577/639 边界）、
+  P2/P3 边界全过（P2 首轮 507035，设备 5 复测）。
+- 计时：P2 231.88 vs 231.91（−0.01%）、P3 441.62 vs 440.87（+0.17%）；
+  P1 +1.25%、P4 +0.96%、P5 −1.48%、P6 −1.10%、P7 +0.80%、P8 +0.47%，
+  均在噪声内。
+- ASC：`vcmp_ge(lanes, count)` + `vsts_norm(zf, cv_ub[(cnt>>6)*64], missing)`，
+  P3 两路 AIV 与 P6 独立 top-k 均生成；整块清零循环消失。
+- 设备 trace：P6 busy 17.04/span 117.65（topk 10.85）、P8 16.93/63.19
+  （topk 10.78）µs。
+- 结论：p52 不采用，保留 p50_hist_register。
+- 证据：`runs/p52-develop/`、`ROUND_p52.md`

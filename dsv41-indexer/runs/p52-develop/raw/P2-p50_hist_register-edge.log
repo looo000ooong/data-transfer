@@ -1,0 +1,22 @@
+{"label": "p50_hist_register", "source": "/tmp/indexer-p52/sources/p50_hist_register.py", "sha256": "c295b7f0c99f6933fa7736808b85864899aaa03da33a8daa2a3c60bc518cf1a7"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+Traceback (most recent call last):
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p52/../p49/edge.py", line 47, in <module>
+    main()
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p52/../p49/edge.py", line 25, in main
+    q = bench.fp4_fake_quant(q)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/dt_push2/dsv41-indexer/bench/bench_spec.py", line 34, in fp4_fake_quant
+    q = torch.sign(q) * levels[idx]; torch.npu.synchronize()
+                                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/torch_npu/npu/utils.py", line 72, in synchronize
+    return torch_npu._C._npu_synchronize()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: npuSynchronizeDevice:../torch_npu/csrc/core/npu/NPUStream.cpp:798 NPU function error: device error type 3, error code is 507035
+[ERROR] 2026-12-02-20:09:02 (PID:2669382, Device:0, RankID:-1) ERR00100 PTA call acl api failed

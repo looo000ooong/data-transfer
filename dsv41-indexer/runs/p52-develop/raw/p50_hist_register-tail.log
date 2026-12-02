@@ -1,0 +1,7 @@
+{"label": "p50_hist_register", "source": "/tmp/indexer-p52/sources/p50_hist_register.py", "sha256": "c295b7f0c99f6933fa7736808b85864899aaa03da33a8daa2a3c60bc518cf1a7"}
+2026-12-02 20:08:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 20:08:42  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"variant": "p50_hist_register", "context": 2048, "rows": 112, "correctness": "pass"}
+2026-12-02 20:08:43  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 20:08:54  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"variant": "p50_hist_register", "context": 32768, "rows": 8, "correctness": "pass"}

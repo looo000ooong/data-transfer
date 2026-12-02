@@ -1,0 +1,29 @@
+{
+  "round": "p52",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p50_hist_register",
+    "source": "runs/p50-develop/sources/p50_hist_register.py",
+    "note": "p52 compact tail is neutral; p50 retained"
+  },
+  "correctness": {
+    "p50_hist_register": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "tail_check": "pass", "edge": "pass"},
+    "p52_compact_tail": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "tail_check": "pass", "edge": "pass"}
+  },
+  "timing_us": {
+    "P1": {"control": 14.52, "candidate": 14.70, "delta_pct": 1.25, "cann": 16.99},
+    "P2": {"control": 231.91, "candidate": 231.88, "delta_pct": -0.01, "cann": 218.39},
+    "P3": {"control": 440.87, "candidate": 441.62, "delta_pct": 0.17, "cann": 396.01},
+    "P4": {"control": 30.78, "candidate": 31.07, "delta_pct": 0.96, "cann": 24.33, "note": "contention"},
+    "P5": {"control": 30.76, "candidate": 30.31, "delta_pct": -1.48, "cann": 24.33},
+    "P6": {"control": 37.62, "candidate": 37.21, "delta_pct": -1.10, "cann": 23.29},
+    "P7": {"control": 21.94, "candidate": 22.12, "delta_pct": 0.80, "cann": 20.77},
+    "P8": {"control": 21.59, "candidate": 21.69, "delta_pct": 0.47, "cann": 20.12}
+  },
+  "device_trace_us": {
+    "P6": {"busy": 17.04, "span": 117.65, "fused": [6.18, 6.16], "topk": 10.85, "topk_start": 106.80},
+    "P8": {"busy": 16.93, "span": 63.19, "fused": [6.14, 6.12], "topk": 10.78, "topk_start": 52.41}
+  },
+  "asc_evidence": "vcmp_ge(lanes,count) masked vsts_norm to tail vector; block clear loop removed; P3 and P6"
+}

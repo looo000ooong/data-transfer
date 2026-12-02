@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p51-develop 完成——refinement VF 融合无收益，保留 p50_hist_register
+- 当前阶段：p52-develop 完成——尾向量按需清零中性，保留 p50_hist_register
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -154,4 +154,16 @@
   回退来自调度/寄存器压力，不是融合未生效。
 - 设备 trace：P4 busy 5.28/span 78.64、P6 16.93/84.05 µs，topk 单段 10.81；
   融合核本体与 p50 一致。
+- **保留 `p50_hist_register` 为当前最优。**
+
+## p52 追加
+
+- `p52_compact_tail` 精度全过：P1–P8、`tail_check`（并列 + 64 边界两侧）、
+  P2/P3 边界（相邻长度、原地修改）。
+- 性能中性：P2 231.88 vs 231.91（−0.01%）、P3 441.62 vs 440.87（+0.17%）；
+  P1/P4–P8 均在噪声内。
+- ASC 确认尾清零生效：P3 两路 AIV 与 P6 独立 top-k 均为
+  `vcmp_ge(lanes, count)` 掩码 + 单次 `vsts_norm`，整块 `cap//64` 清零已删除。
+- 设备 trace：P6 busy 17.04/span 117.65（topk 10.85）、P8 16.93/63.19
+  （topk 10.78）µs，与 p50/p51 一致。
 - **保留 `p50_hist_register` 为当前最优。**
