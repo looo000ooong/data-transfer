@@ -176,3 +176,10 @@ p38 已筛出可提升的候选，但交付尚未更新。
 - P3：按 Harness ascend950-device-profiling 采 InstrTimeline/分阶段，把 epilogue
   与 selector 对应到同一构建，优先优化实测关键段。
 - P4/P5/P6：注意设备噪声，复测确认；P4/P5 设备已优于 CANN，避免牺牲 K 分片并行。
+
+## p49 待上板
+
+- [p49 实测说明](todo/p49/README.md) 保留 p48 的 P1 专用入口作为交付候选。
+- P2/P3 将 lengths 打包替换为原始 int32 的 M-split 短搬运，再隔离测试 UB 尾向量屏蔽条件。分别用干净 trace 量化调用和混合核开销。
+- P3 单独采集带 `-g` 的 InstrTimeline 或 Source/PCSampling，把 AIV 向量和等待映射到 epilogue 与 selector。
+- P4–P8 保留各自 decode 路径并全量回归。P4/P5/P6 慢样本需交错复测，若仍出现则采完整调用证据。
