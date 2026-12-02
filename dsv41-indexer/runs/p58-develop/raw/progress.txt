@@ -1,0 +1,15 @@
+P4=0
+P5=0
+P1=0
+P2=1
+P3=0
+P6=0
+P7=0
+P8=0
+P4 p50_hist_register contract=0
+P4 p58_decode_fast contract=0
+P4 trace=0
+P5 p50_hist_register contract=0
+P5 p58_decode_fast contract=0
+P5 trace=0
+DONE

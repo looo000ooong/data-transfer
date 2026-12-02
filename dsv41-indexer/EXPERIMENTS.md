@@ -544,3 +544,19 @@
 - 结论：P4/P5 的差距主要是封装/分配/提交开销；优先 shape 专用绑定，
   调用方可持有 workspace 时用 reused。本轮不改正式入口。
 - 证据：`runs/p57-develop/`、`ROUND_p57.md`
+
+## E36（p58-develop，短 decode 快速分派）
+
+- 来源：`todo/p58/README.md`；`fast_dispatch.inc` 追加到 p50 源，P4/P5
+  （连续 bf16 输入、fp32 权重、int32 lengths、默认 mask、offset=0）进入
+  shape 专用分派，按 `(batch, device)` 缓存 score/selector JIT handle，
+  每次仍分配新输出。
+- 精度/语义：P1–P8 全过；P4/P5 输出所有权（新旧不共享存储）与 lengths
+  原地更新全过。
+- 计时：P4 22.07 → 19.94（−9.7%）、P5 24.08 → 19.00（−21.1%）；
+  其余噪声内。
+- 三路径：p58 wrapped 19.68/17.72，bound 12.53/12.60，reused 7.28/9.97；
+  配对 CANN 16.65/16.19 → 比值 0.846/0.914。
+- 设备：P4 6.2–7.1、P5 10.4–10.9 µs；CANN 9.28/11.51 µs。
+- 结论：正式入口采用 shape 专用分派；剩余约 5–7 µs 在分派/视图/分配。
+- 证据：`runs/p58-develop/`、`ROUND_p58.md`

@@ -1,0 +1,47 @@
+{"label": "p58_decode_fast", "source": "/tmp/indexer-p58/sources/p58_decode_fast.py", "sha256": "57040821dd82a3ae6357b99d3ebbb61894604fb6df49c3f1fb0df1a4cdf6b153"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P4", "variant": "wrapped", "correctness": "pass"}
+{"case": "P4", "variant": "bound", "correctness": "pass"}
+{"case": "P4", "variant": "reused", "correctness": "pass"}
+ninja: no work to do.
+{"case": "P4", "variant": "wrapped", "p50_us": 19.684521248564124, "p90_us": 20.410597790032625, "samples_us": [30.43609904125333, 20.410597790032625, 19.87324794754386, 20.068546291440725, 19.680499099195004, 19.71254823729396, 19.498204346746206, 19.687542226165533, 19.58790235221386, 19.681500270962715, 19.520241767168045, 19.651500042527914], "calls_per_sample": 20, "warmup": 5}
+{"case": "P4", "variant": "bound", "p50_us": 12.52777874469757, "p90_us": 13.048050459474325, "samples_us": [13.048050459474325, 12.812693603336811, 12.424599844962358, 14.196755364537239, 12.482202146202326, 12.573355343192816, 12.370501644909382, 12.474192772060633, 12.471701484173536, 12.460211291909218, 12.594903819262981, 12.666499242186546], "calls_per_sample": 20, "warmup": 5}
+{"case": "P4", "variant": "reused", "p50_us": 7.276650285348296, "p90_us": 7.440650369971991, "samples_us": [7.280404679477215, 8.087605237960815, 7.37054506316781, 7.199298124760389, 7.100100629031658, 7.2728958912193775, 7.322942838072777, 7.440650369971991, 7.300951983779669, 7.187249138951302, 7.126154378056526, 7.231300696730614], "calls_per_sample": 20, "warmup": 5}
+{"case": "P4", "variant": "cann", "p50_us": 16.647949814796448, "p90_us": 17.220794688910246, "samples_us": [18.472643569111824, 16.3579941727221, 16.67350297793746, 16.075093299150467, 17.220794688910246, 16.329006757587194, 16.881839837878942, 16.67700707912445, 16.622396651655436, 16.130704898387194, 17.149699851870537, 16.262847930192947], "calls_per_sample": 20, "warmup": 5}
+[2026-12-02 22:23:08] [WARNING] [2772947] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:23:08] [WARNING] [2772947] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:23:09] [WARNING] [2772947] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-02 22:23:09] [INFO] [2773261] profiler.py: Start parsing profiling data in sync mode at: /tmp/indexer-p58/P4-trace/wrapped/ubuntu162_2772947_20261202222308936_ascend_pt
+|/[2026-12-02 22:23:11] [ERROR] [2773261] profiler.py: Failed to get acl to npu flow events. For details, please check the logs at: /tmp/indexer-p58/P4-trace/wrapped/ubuntu162_2772947_20261202222308936_ascend_pt/logs
+-[2026-12-02 22:23:11] [INFO] [2773277] profiler.py: CANN profiling data parsed in a total time of 0:00:02.014231
+\[2026-12-02 22:23:12] [INFO] [2773261] profiler.py: All profiling data parsed in a total time of 0:00:03.388467
+[2026-12-02 22:23:13] [WARNING] [2772947] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:23:13] [WARNING] [2772947] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:23:13] [WARNING] [2772947] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-02 22:23:14] [INFO] [2773650] profiler.py: Start parsing profiling data in sync mode at: /tmp/indexer-p58/P4-trace/bound/ubuntu162_2772947_20261202222313597_ascend_pt
+|/-[2026-12-02 22:23:17] [ERROR] [2773650] profiler.py: Failed to get acl to npu flow events. For details, please check the logs at: /tmp/indexer-p58/P4-trace/bound/ubuntu162_2772947_20261202222313597_ascend_pt/logs
+\[2026-12-02 22:23:17] [INFO] [2773667] profiler.py: CANN profiling data parsed in a total time of 0:00:03.018378
+|[2026-12-02 22:23:18] [INFO] [2773650] profiler.py: All profiling data parsed in a total time of 0:00:04.398339
+[2026-12-02 22:23:19] [WARNING] [2772947] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:23:19] [WARNING] [2772947] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:23:19] [WARNING] [2772947] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-02 22:23:20] [INFO] [2774041] profiler.py: Start parsing profiling data in sync mode at: /tmp/indexer-p58/P4-trace/reused/ubuntu162_2772947_20261202222319324_ascend_pt
+|/-[2026-12-02 22:23:22] [ERROR] [2774041] profiler.py: Failed to get acl to npu flow events. For details, please check the logs at: /tmp/indexer-p58/P4-trace/reused/ubuntu162_2772947_20261202222319324_ascend_pt/logs
+\[2026-12-02 22:23:23] [INFO] [2774056] profiler.py: CANN profiling data parsed in a total time of 0:00:03.018798
+|[2026-12-02 22:23:24] [INFO] [2774041] profiler.py: All profiling data parsed in a total time of 0:00:04.414569
+[2026-12-02 22:23:25] [WARNING] [2772947] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:23:25] [WARNING] [2772947] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:23:25] [WARNING] [2772947] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-02 22:23:25] [INFO] [2774431] profiler.py: Start parsing profiling data in sync mode at: /tmp/indexer-p58/P4-trace/cann/ubuntu162_2772947_20261202222325088_ascend_pt
+|/-\[2026-12-02 22:23:28] [INFO] [2774446] profiler.py: CANN profiling data parsed in a total time of 0:00:03.021975
+|[2026-12-02 22:23:30] [INFO] [2774431] profiler.py: All profiling data parsed in a total time of 0:00:04.409234
+[WARN]FormatFeatureList,feature_mgr.cpp:59:Do not support feature: AICORE_SHAPE, log is: It not support feature: AICORE_SHAPE!
+[WARN]FormatFeatureList,feature_mgr.cpp:59:Do not support feature: AICORE_SHAPE, log is: It not support feature: AICORE_SHAPE!
+[WARN]FormatFeatureList,feature_mgr.cpp:59:Do not support feature: AICORE_SHAPE, log is: It not support feature: AICORE_SHAPE!
+[WARN]FormatFeatureList,feature_mgr.cpp:59:Do not support feature: AICORE_SHAPE, log is: It not support feature: AICORE_SHAPE!

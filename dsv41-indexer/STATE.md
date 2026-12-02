@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p57-develop 完成——P4/P5 差距在封装/分配/提交；bound 12.8/13.0、reused 7.5/10.0 µs
+- 当前阶段：p58-develop 完成——P4/P5 快速分派 19.94/19.00 µs（-9.7%/-21.1%）
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -226,3 +226,15 @@
   封装/分配/提交。
 - 建议：优先 shape 专用绑定（`bound`）；调用方可持有 workspace 时用 `reused`。
 - 交付仍为 `p50_hist_register`，本轮不改正式入口。
+
+## p58 追加
+
+- `p58_decode_fast`（P4/P5 shape 专用快速分派）P1–P8 精度全过；
+  P4/P5 输出所有权与 lengths 原地更新全过。
+- 正式入口提速：P4 22.07 → 19.94 µs（−9.7%）、P5 24.08 → 19.00 µs（−21.1%）；
+  其余用例在噪声内。
+- 设备调度不变：P4 两段约 6.2–7.1、P5 约 10.4–10.9 µs；
+  CANN `LightningIndexerV2` 为 9.28/11.51 µs。
+- 仍有 host 余量：p58 19.68/17.72，bound 12.53/12.60，reused 7.28/9.97 µs。
+- 配对 CANN 比值：P4 0.846、P5 0.914；validate 的 P5 CANN 分母本轮偏低。
+- **建议正式入口采用 shape 专用快速分派；其余 shape 仍用 p50 路径。**

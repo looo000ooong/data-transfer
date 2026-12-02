@@ -1,0 +1,31 @@
+{
+  "round": "p58",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p58_decode_fast",
+    "source": "runs/p58-develop/sources/p58_decode_fast.py",
+    "note": "shape-specific fast dispatch for P4/P5; other shapes unchanged from p50"
+  },
+  "correctness": {
+    "p58_decode_fast": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P4_contract": "pass", "P5_contract": "pass"}
+  },
+  "timing_us": {
+    "P1": {"control": 14.66, "candidate": 14.61, "cann": 17.17, "ratio": 1.175},
+    "P2": {"control": 231.48, "candidate": 231.08, "cann": 217.70, "ratio": 0.942},
+    "P3": {"control": 440.25, "candidate": 441.07, "cann": 395.70, "ratio": 0.897},
+    "P4": {"control": 22.07, "candidate": 19.94, "delta_pct": -9.7, "cann": 19.47, "ratio": 0.976},
+    "P5": {"control": 24.08, "candidate": 19.00, "delta_pct": -21.1, "cann": 14.10, "ratio": 0.742},
+    "P6": {"control": 22.35, "candidate": 22.65, "cann": 19.48, "ratio": 0.860},
+    "P7": {"control": 21.91, "candidate": 22.14, "cann": 22.14, "ratio": 1.000},
+    "P8": {"control": 21.58, "candidate": 22.06, "cann": 19.69, "ratio": 0.892}
+  },
+  "decode_submit_us": {
+    "P4": {"wrapped": 19.68, "bound": 12.53, "reused": 7.28, "cann": 16.65, "ratio": 0.846},
+    "P5": {"wrapped": 17.72, "bound": 12.60, "reused": 9.97, "cann": 16.19, "ratio": 0.914}
+  },
+  "device_kernels_us": {
+    "P4": {"wrapped": [3.54, 2.69], "bound": [2.72, 3.26], "reused": [3.97, 3.15], "cann": 9.28},
+    "P5": {"wrapped": [7.22, 3.21], "bound": [5.96, 3.72], "reused": [7.04, 3.60], "cann": 11.51}
+  }
+}
