@@ -1,0 +1,33 @@
+P1 exit=0
+P2 exit=0
+P3 exit=0
+P4 exit=0
+P5 exit=0
+P6 exit=0
+P7 exit=0
+P8 exit=0
+P2 guard exit=1
+P2 p48_control edge exit=1
+P2 p50_packed_guard edge exit=0
+P2 p50_hist_register edge exit=0
+P3 guard exit=0
+P3 p48_control edge exit=0
+P3 p50_packed_guard edge exit=0
+P3 p50_hist_register edge exit=0
+DONE
+P2 guard r2=0
+P2 control edge r2=0
+P3 hist edge=0
+P4 r2=0
+P6 r2=0
+RERUN_DONE
+instr exit=0
+trace P4 exit=2
+trace P5 exit=2
+TRACE_DONE
+trace P4 exit=0
+trace P5 exit=0
+TRACE_DONE
+trace P6 exit=0
+trace P8 exit=0
+TRACE_DONE

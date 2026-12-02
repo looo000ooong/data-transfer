@@ -1,0 +1,99 @@
+=================================================================
+                   >>>>>   MindStudio   <<<<<
+    THE END-TO-END TOOLCHAIN TO UNLEASH HUAWEI ASCEND COMPUTE
+=================================================================
+
+[W1202 19:13:46.891332171 FunctionLoader.cpp:44] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+ninja: no work to do.
+[WARN]  Currently, the root permission is used, which is unrecommended. Please ensure the security of the execution environment and programs.
+[INFO]  Op profiling analysis start.
+[INFO]  Running device task: DeviceProf
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+[INFO]  Kernel Cast_b2717900ea7de2d41ea9c63d23aa269b_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Abs_5c5e58e043224cccf51a06108010ae13_high_performance_102 skipped: not selected via --kernel-name.
+[INFO]  Kernel ReduceMax_float32_int64_high_performance_10285 skipped: not selected via --kernel-name.
+[INFO]  Kernel ClipByValueV2_54f1d1caf8fe36c496f699fefe98fbca_high_performance_8 skipped: not selected via --kernel-name.
+[INFO]  Kernel Muls_291664ae3e88b38b8b46c2efbbea27c9_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Log_fb42ea349cd1f1779279250bf66d5d90_high_performance_5 skipped: not selected via --kernel-name.
+[INFO]  Kernel Ceil_5c5e58e043224cccf51a06108010ae13_high_performance_7 skipped: not selected via --kernel-name.
+[INFO]  Kernel Pow_ee98c6628030785f610b924ab1557b31_high_performance_300000001000100 skipped: not selected via --kernel-name.
+[INFO]  Kernel RealDiv_FLOAT32_high_precision_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel ClipByValueV2_54f1d1caf8fe36c496f699fefe98fbca_high_performance_8 skipped: not selected via --kernel-name.
+[INFO]  Kernel Abs_5c5e58e043224cccf51a06108010ae13_high_performance_102 skipped: not selected via --kernel-name.
+[INFO]  Kernel Sub_22da2d463071d0367997632c181a6a76_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Abs_5c5e58e043224cccf51a06108010ae13_high_performance_102 skipped: not selected via --kernel-name.
+[INFO]  Kernel ArgMin_d2de96e53a4ea3822bbd612e0c751cb1_high_performance_10001_mix_aiv skipped: not selected via --kernel-name.
+[INFO]  Kernel Sign_80cbbfa4accec6c45b996f98531ebca9_high_performance_103 skipped: not selected via --kernel-name.
+[INFO]  Kernel Index_float32_high_performance_260 skipped: not selected via --kernel-name.
+[INFO]  Kernel Mul_ee98c6628030785f610b924ab1557b31_high_performance_8 skipped: not selected via --kernel-name.
+[INFO]  Kernel Mul_ee98c6628030785f610b924ab1557b31_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Cast_9f288b80370c6545ffe8cef142d37f5c_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Cast_b2717900ea7de2d41ea9c63d23aa269b_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Abs_5c5e58e043224cccf51a06108010ae13_high_performance_102 skipped: not selected via --kernel-name.
+[INFO]  Kernel ReduceMax_float32_int64_high_performance_10285 skipped: not selected via --kernel-name.
+[INFO]  Kernel ClipByValueV2_54f1d1caf8fe36c496f699fefe98fbca_high_performance_8 skipped: not selected via --kernel-name.
+[INFO]  Kernel Muls_291664ae3e88b38b8b46c2efbbea27c9_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Log_fb42ea349cd1f1779279250bf66d5d90_high_performance_5 skipped: not selected via --kernel-name.
+[INFO]  Kernel Ceil_5c5e58e043224cccf51a06108010ae13_high_performance_7 skipped: not selected via --kernel-name.
+[INFO]  Kernel Pow_ee98c6628030785f610b924ab1557b31_high_performance_300000001000100 skipped: not selected via --kernel-name.
+[INFO]  Kernel RealDiv_FLOAT32_high_precision_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel ClipByValueV2_54f1d1caf8fe36c496f699fefe98fbca_high_performance_8 skipped: not selected via --kernel-name.
+[INFO]  Kernel Abs_5c5e58e043224cccf51a06108010ae13_high_performance_102 skipped: not selected via --kernel-name.
+[INFO]  Kernel Sub_22da2d463071d0367997632c181a6a76_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Abs_5c5e58e043224cccf51a06108010ae13_high_performance_102 skipped: not selected via --kernel-name.
+[INFO]  Kernel ArgMin_d2de96e53a4ea3822bbd612e0c751cb1_high_performance_10001_mix_aiv skipped: not selected via --kernel-name.
+[INFO]  Kernel Sign_80cbbfa4accec6c45b996f98531ebca9_high_performance_103 skipped: not selected via --kernel-name.
+[INFO]  Kernel Index_float32_high_performance_260 skipped: not selected via --kernel-name.
+[INFO]  Kernel Mul_ee98c6628030785f610b924ab1557b31_high_performance_8 skipped: not selected via --kernel-name.
+[INFO]  Kernel Mul_ee98c6628030785f610b924ab1557b31_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Cast_9f288b80370c6545ffe8cef142d37f5c_high_performance_0 skipped: not selected via --kernel-name.
+{"case": "P3", "source": "/tmp/indexer-p50/sources/p50_packed_instr.py", "sha256": "7b6793a18ba2ca0255967151c35852fc6e26f5733efb867387b8841e4f513959", "cann": false, "warmup": 0}
+[INFO]  Kernel BroadcastTo_7538f6ca8b4e71ac38750eb26a539cca7_high_performance_11001 skipped: not selected via --kernel-name.
+[2026-12-02 19:14:08] [2614268] [ProfDataCollect.cpp:1296] [INFO] Warm Up enabled. times:5
+[2026-12-02 19:14:09] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 11 (core0.cubecore0) has data loss
+[2026-12-02 19:14:11] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 12 (core0.veccore0) has data loss
+[2026-12-02 19:14:14] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 13 (core0.veccore1) has data loss
+[2026-12-02 19:14:18] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 14 (core1.cubecore0) has data loss
+[2026-12-02 19:14:21] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 15 (core1.veccore0) has data loss
+[2026-12-02 19:14:25] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 16 (core1.veccore1) has data loss
+[2026-12-02 19:14:29] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 17 (core2.cubecore0) has data loss
+[2026-12-02 19:14:32] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 18 (core2.veccore0) has data loss
+[2026-12-02 19:14:36] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 19 (core2.veccore1) has data loss
+[2026-12-02 19:14:40] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 20 (core3.cubecore0) has data loss
+[2026-12-02 19:14:43] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 21 (core3.veccore0) has data loss
+[2026-12-02 19:14:47] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 22 (core3.veccore1) has data loss
+[2026-12-02 19:14:50] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 23 (core4.cubecore0) has data loss
+[2026-12-02 19:14:54] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 24 (core4.veccore0) has data loss
+[2026-12-02 19:14:58] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 25 (core4.veccore1) has data loss
+[2026-12-02 19:15:01] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 26 (core5.cubecore0) has data loss
+[2026-12-02 19:15:05] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 27 (core5.veccore0) has data loss
+[2026-12-02 19:15:09] [2614268] [ProfTask.cpp:788] [WARN] InstrProf channel 28 (core5.veccore1) has data loss
+[2026-12-02 19:15:09] [2614268] [ProfDataCollect.cpp:1259] [INFO] Start profiling on device 4, kernel: main_kernel
+[2026-12-02 19:15:09] [2614268] [ProfDataCollect.cpp:1296] [INFO] Warm Up enabled. times:5
+2026-12-02 19:13:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 19:14:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "outputs": [[4, 2048, 512], [4, 2048, 512]]}
+[INFO]  Profiling running finished. All task success.
+[INFO]  Start analyze kernel on device: device4, kernel: main_kernel, name is: 0
+[INFO]  Extract 166 relations from kernel
+[INFO]  Parse 561 addr2line relations
+[INFO]  Operator Basic Information:
+
+	Op Name: main_kernel
+	Op Type: mix
+	Task Duration(us): 474.075989
+	Block Dim: 28
+	Mix Block Dim: 56
+	Device Id: 4
+	Pid: 2614268
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Profiling results saved in /tmp/indexer-p50/P3-instr/OPPROF_20261202191346_GZSZHCHQELLFFFFM
+[INFO]  Profiling data parse finished.
+[INFO]  Op profiling finish. Welcome to next use.

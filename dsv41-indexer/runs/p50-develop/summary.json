@@ -1,0 +1,33 @@
+{
+  "round": "p50",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p50_hist_register",
+    "source": "runs/p50-develop/sources/p50_hist_register.py",
+    "ratio": {"P1": 1.49, "P2": 0.944, "P3": 0.899, "P4": null, "P5": 0.863, "P6": 1.21, "P7": 0.921, "P8": 0.908}
+  },
+  "correctness": {
+    "p48_control": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass"},
+    "p50_packed_guard": {"P2": "pass", "P3": "pass", "edge": "pass"},
+    "p50_hist_register": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "edge": "pass"}
+  },
+  "timing_us": {
+    "P1": {"control": 14.55, "hist": 14.65, "cann": 21.87},
+    "P2": {"control": 237.21, "hist": 230.67, "cann": 217.88, "delta_pct": -2.76},
+    "P3": {"control": 456.73, "hist": 440.10, "cann": 395.76, "delta_pct": -3.64},
+    "P4": {"control": [34.37, 48.32], "hist": [33.97, 48.05], "cann": [19.96, 30.75], "note": "device contention"},
+    "P5": {"control": 23.91, "hist": 24.40, "cann": 21.05},
+    "P6": {"control": [42.39, 23.91], "hist": [41.97, 23.91], "cann": [19.96, 29.00]},
+    "P7": {"control": 21.78, "hist": 21.77, "cann": 20.04},
+    "P8": {"control": 21.94, "hist": 21.83, "cann": 19.82}
+  },
+  "device_trace_us": {
+    "P4": {"busy": 5.0, "span": 75.0, "fused": [2.72, 2.69], "topk": 2.68, "topk_start": 72.58},
+    "P5": {"busy": 9.0, "span": 74.0, "fused": [6.22, 6.20], "topk": 3.20, "topk_start": 70.39},
+    "P6": {"busy": 16.9, "span": 127.8, "fused": [6.29, 6.26], "topk": 10.63, "topk_start": 117.17},
+    "P8": {"busy": 16.5, "span": 91.8, "fused": [5.82, 5.79], "topk": 10.71, "topk_start": 81.12}
+  },
+  "p3_instr_timeline": {"kernel_us": 474.08, "blocks": 28, "mix_blocks": 56, "vf_pct": 22.6, "data_loss": true},
+  "asc_evidence": "cl_pack sid*64, out_idx/out_val sid*512; hist vdiv+chistv2 same VF"
+}

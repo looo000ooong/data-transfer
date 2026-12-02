@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p49-develop 完成——实时 lengths 移植 P2/P3 失败（奇数行），p48_control 全过
+- 当前阶段：p50-develop 完成——hist_register P2 -2.76%、P3 -3.64%
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -126,3 +126,20 @@
   P4–P8 三变体一致（P4 21.29–21.33、P5 23.49–23.59、P6 22.10–22.11、
   P7 21.72–21.90、P8 21.91–22.05）。
 - P3 InstrTimeline 本轮未采（设备 507035）。
+
+## p50 追加
+
+- `p50_hist_register` P1–P8 精度全过，P2 237.21→230.67（−2.76%）、
+  P3 456.73→440.10（−3.64%），为当前最优。
+- `p50_packed_guard` P2/P3 精度通过，计时 236.47 vs control 237.14（−0.29%，
+  噪声内）；P2/P3 边界全过。
+- 4B lengths 失败与行映射无关：`f31c019d` 的 P3 ASC 中 `cl_pack` 用 `sid*64`、
+  `out_idx/out_val` 用 `sid*512`，两路 AIV 处理相邻行，与 WSL `b1950fcb` 一致；
+  问题在短搬运或同步。
+- P3 InstrTimeline：`main_kernel, mix, 474.08 µs, 28 blocks, 56 mix`；
+  VF 22.6%、WAIT_FLAG 10.3%、GET_BUF 9.1%、RLS_BUF 8.0%、SET_FLAG 7.7%、
+  MMAD 5.1%；部分通道 1024 条/pipe 截断。
+- 设备 trace：P4 busy 5.0/span 75.0、P5 9.0/74.0、P6 16.9/127.8、
+  P8 16.5/91.8；长 decode topk 单段 10.6–10.7 µs。
+- 本轮设备争用明显：P4 墙钟 34–48 µs（p49 21.3），CANN 也升至 19.96–30.75；
+  P4 比值不可用，P6 首轮 42 µs 复测回到 23.9。

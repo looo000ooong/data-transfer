@@ -419,3 +419,21 @@
 - 计时：P1 14.43/14.49/14.51 µs（CANN 20.11，1.39–1.40）；
   P4–P8 三变体一致。
 - 证据：`runs/p49-develop/`、`ROUND_p49.md`
+
+## E28（p50-develop，隔离选择器与直方图寄存器化）
+
+- 来源：`todo/p50/README.md`；从 p49 `p48_control` 生成
+  `p50_packed_guard`（仅在 `cl > K` 且尾向量有无效 lane 时标记 score）、
+  `p50_hist_register`（`n <= 32768` 时在同一 VF 计算并消费直方图缩放因子）、
+  `p50_packed_instr`（加 `-g` 保存 ASC）。
+- 精度：control P1–P8 全过；guard P2/P3 与边界全过；hist P1–P8 与边界全过。
+- 计时：hist P2 237.21→230.67（−2.76%）、P3 456.73→440.10（−3.64%）；
+  P1 14.55→14.65；P5–P8 在噪声内。guard P2 236.47 vs 237.14（−0.29%）。
+- ASC：`cl_pack` 索引含 `sid*64`、`out_idx/out_val` 含 `sid*512`，两路 AIV
+  处理相邻行，与 WSL `b1950fcb` 一致；p49 的 4B 变体问题在短搬运/同步。
+  hist 的 `vdiv` 与 `chistv2` 同 VF，扫描用 `vmul(x, inv)`。
+- P3 InstrTimeline：474.08 µs / 28 blocks / 56 mix；VF 22.6% 指令时间，
+  部分通道 1024 条/pipe 截断。
+- 设备 trace：P4 5.0/75.0、P5 9.0/74.0、P6 16.9/127.8、P8 16.5/91.8 µs；
+  长 decode topk 单段 10.6–10.7 µs。
+- 证据：`runs/p50-develop/`、`ROUND_p50.md`
