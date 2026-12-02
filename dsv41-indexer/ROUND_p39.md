@@ -150,7 +150,7 @@ if ASC_IS_AIV {
 
 - 目录：`/home/w00933195/p39-sim/`
 - 压缩包：`/home/w00933195/p39-sim.tar.gz`
-  （sha256 `8f24dc6de0597d1b02a405060246ecb22a21f14fc132085bf87bbb9e39054d74`）
+  （sha256 `3d040ae399d5797f7424f078b63bc1d3010156ad3f2fca1fdd9ce3450611d08d`）
 - 内容：`sources/{B,C,B_fix,C_fix}.py`、`trace_one.py`、`trace_small.py`、
   `parse_trace.py`、`run_sim.sh`、`README.md`
 - 用法：`SMALL=1 DEV=4 ./run_sim.sh` 先跑缩小版；全量用

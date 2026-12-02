@@ -13,4 +13,4 @@
   Fixed with subblock cross-core flags; 6/6 clean; +1.0%/+1.2%.
 - C `T.Pipelined(2)` is a no-op: B/C device_kernel.asc byte-identical.
 - Simulation not completed; manual package: /home/w00933195/p39-sim.tar.gz
-  sha256 8f24dc6de0597d1b02a405060246ecb22a21f14fc132085bf87bbb9e39054d74
+  sha256 3d040ae399d5797f7424f078b63bc1d3010156ad3f2fca1fdd9ce3450611d08d
