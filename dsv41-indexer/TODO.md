@@ -189,3 +189,9 @@ p38 已筛出可提升的候选，但交付尚未更新。
 - p49 的 P2/P3 4B lengths 路径精度失败，继续使用 P1–P8 全过的 `p48_control`。WSL 上两路 AIV 读取的行与写回行对应，工作机根因需要当次 ASC 才能判定。
 - [p50 实测说明](todo/p50/README.md) 用原打包路径隔离测试 P2/P3 尾向量条件，并测试直方图缩放因子在寄存器复用，后者覆盖 P2–P8。
 - P3 的 InstrTimeline 用正确的 packed 控制采集，独立取 C/V PipeTimeline；P6/P8 分别采独立 top-k 和完整调用，P1–P8 同轮精度与延迟回归。
+
+## p50 回传与 p51 待上板
+
+- p50 的 histogram register 版本全 8 例精度通过，P2 −2.76%、P3 −3.64%。P4 的墙钟与 P6 的比值遇到设备争用，保留原始样本并续测。
+- [p51 实测说明](todo/p51/README.md) 以该版本为同轮对照，逐项测试 refinement 的 VF 合并与缩放复用，覆盖 P1–P8。
+- P3 把截断的 InstrTimeline 用 PCSampling 和独立 PipeTimeline 补齐；P6–P8 同轮区分 top-k 设备时间与启动间隔。

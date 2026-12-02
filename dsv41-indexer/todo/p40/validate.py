@@ -51,7 +51,8 @@ def main(src, case, *names):
         if b == 1:
             logical_p1 = ("p1_identity", "p1_live_lengths", "p48_control",
                           "p49_live_lengths", "p49_mask_guard",
-                          "p50_packed_guard", "p50_hist_register")
+                          "p50_packed_guard", "p50_hist_register",
+                          "p51_refine_fused", "p51_refine_operands")
             key_input = keys[0] if case == "P1" and name in logical_p1 else single_keys
             fn = lambda mod=mod, key=key_input: mod.indexer_fwd_v41_topk(q[0], key, weights[0], lens[0], topk=k_count)
         else:
