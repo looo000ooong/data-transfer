@@ -10,6 +10,7 @@ p38 已筛出可提升的候选，但交付尚未更新。
 1. 先验证大 score kernel 的 Q 搬运和奇数行错误。P1 虽然逻辑宽度为 256，但 `rows >= QG`，实际走 `_score_kernel_big`。用独立 Torch 参考验 P1–P8。
 2. 以 p40 `B_fix` 为性能对照，在 P2/P3 上先验证 M-split 行归属与 GM 路径，再测去掉跨 AIV 交接和 GM 中转。最终复测 P1–P8。
 3. p40 的 offset 已生成不同 stage，P2/P3 墙钟基本持平。继续做显式 CV 双槽前，先收集 M-split 的 Fixpipe、AIV Vec 和整算子结果。
+4. P1 测恒等 top-k 跳过前置 UB mask。P4–P8 同轮评估独立 top-k 的 int32 scatter 对照。八例分别记录正确性、P50/P90 与 CANN 耗时。
 
 ## 待做
 

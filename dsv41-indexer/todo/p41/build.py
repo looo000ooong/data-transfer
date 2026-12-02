@@ -1,9 +1,12 @@
 """Generate the Q DMA and M-split experiment modules from p40 B_fix."""
 import argparse
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "runs/p40-develop/sources/B_fix.py"
+sys.path.insert(0, str(ROOT / "todo/p38"))
+from variants import integer_indices
 
 
 def replace(text, old, new, count=1):
@@ -55,7 +58,22 @@ if __name__ == "__main__":
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     source = BASE.read_text(encoding="utf-8")
-    variants = {"original": source, "q_flat": q_flat(source), "m_split_gm": m_split(q_flat(source))}
+    flat = q_flat(source)
+    # Apply the known p38 change only to the standalone selector. The fused
+    # selector has its own AIV layout and stays covered by the M-split candidate.
+    split_start = flat.index("def _fused_kernel(")
+    scatter = integer_indices(flat[:split_start]) + flat[split_start:]
+    # Short rows that fit in K get their mask in the identity output VF.
+    short_identity = replace(flat[:split_start], "                        if clv_ub[0] < n:",
+                             "                        if clv_ub[0] < n and (n > 1024 or clv_ub[0] > k):")
+    short_identity += flat[split_start:]
+    variants = {
+        "original": source,
+        "q_flat": flat,
+        "m_split_gm": m_split(flat),
+        "scatter_indices": scatter,
+        "short_identity": short_identity,
+    }
     for name, text in variants.items():
         compile(text, name, "exec")
         (args.out / f"{name}.py").write_text(text, encoding="utf-8")

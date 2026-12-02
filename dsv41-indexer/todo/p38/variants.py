@@ -81,7 +81,9 @@ def integer_indices(source):
                      'T.simd.vscatter(idx,')
     source = replace(source, 'T.simd.vscatter(idxf, oif_ub[0]', 'T.simd.vscatter(idxf, oi_ub[0]')
     start = source.index("                            # convert float indices to int32")
-    end = source.index("                            # slots past", start)
+    tail = source.index("                            # slots past", start)
+    guard = source.find("                            if not scan or n > 32768:", start, tail)
+    end = guard if guard >= 0 else tail
     return source[:start] + source[end:]
 
 
