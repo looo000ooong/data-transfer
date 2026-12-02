@@ -402,3 +402,20 @@
   （31.85/57.79/31.10），复测 21.15/23.84/21.68。
 - P3 的 InstrTimeline/分阶段采集未做；p46 的 AIV Vec 65.6% 仍是依据。
 - 证据：`runs/p48-develop/`、`ROUND_p48.md`
+
+## E27（p49-develop，实时 lengths 移植到长 prefill）
+
+- 来源：`todo/p49/README.md`；`build.py` 从 p48 `p1_live_lengths` 生成
+  `p49_live_lengths` 与 `p49_mask_guard`（`cl_pack[row:row+2,0:64]` →
+  `T.dual_copy(cl[row:row+qg], length_pair)`）。
+- 精度：`p48_control` P1–P8 全过；`p49_live_lengths` P2/P3 fail
+  （`invalid index` row=1063/563，奇数行）；`p49_mask_guard` P2 fail
+  row=1066。P1、P4–P8 通过。
+- 根因：融合选择器两路的行基址/列分片不等于「每 AIV 一行」的 M-split
+  所有权；`dual_copy(cl[row:row+qg])`（qg=2）把相邻两行分给两路 AIV，
+  奇数行用错长度。
+- 尝试：`dual_copy(cl[row:row+1])` 报 `src [1] vs dst [1]`；
+  `T.copy(cl[row:row+1])` 仍 `invalid index row=1`。
+- 计时：P1 14.43/14.49/14.51 µs（CANN 20.11，1.39–1.40）；
+  P4–P8 三变体一致。
+- 证据：`runs/p49-develop/`、`ROUND_p49.md`

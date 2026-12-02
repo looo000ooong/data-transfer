@@ -1,0 +1,27 @@
+{
+  "round": "p49",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p48_control",
+    "alias": "p1_live_lengths",
+    "source": "runs/p48-develop/sources/p1_live_lengths.py",
+    "mirror": "runs/p49-develop/sources/p48_control.py",
+    "ratio": {"P1": 1.59, "P2": 0.912, "P3": 0.860, "P4": 0.906, "P5": 0.815, "P6": 0.920, "P7": 0.909, "P8": 0.976}
+  },
+  "variants": {
+    "p48_control": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass"},
+    "p49_live_lengths": {"P1": "pass", "P2": "fail: invalid index row=1063", "P3": "fail: invalid index row=563", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass"},
+    "p49_mask_guard": {"P1": "pass", "P2": "fail: invalid index row=1066", "P3": "not_retested", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass"}
+  },
+  "timing_us": {
+    "P1": {"p48_control": 14.43, "p49_live_lengths": 14.49, "p49_mask_guard": 14.51, "cann": 20.11},
+    "P4": {"p48_control": 21.33, "p49_live_lengths": 21.31, "p49_mask_guard": 21.29, "cann": 23.28},
+    "P5": {"p48_control": 23.50, "p49_live_lengths": 23.49, "p49_mask_guard": 23.59, "cann": 24.01},
+    "P6": {"p48_control": 22.10, "p49_live_lengths": 22.11, "p49_mask_guard": 22.11, "cann": 20.17},
+    "P7": {"p48_control": 21.90, "p49_live_lengths": 21.81, "p49_mask_guard": 21.72, "cann": 21.95},
+    "P8": {"p48_control": 22.05, "p49_live_lengths": 21.91, "p49_mask_guard": 22.05, "cann": 18.90}
+  },
+  "root_cause": "fused selector row ownership is not one-row-per-AIV; dual_copy 2:1 split mismatches lengths row base",
+  "not_done": ["P3 InstrTimeline (device 507035)"]
+}

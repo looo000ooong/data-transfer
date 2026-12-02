@@ -1,0 +1,20 @@
+{"label": "p49_mask_guard", "source": "/tmp/indexer-p49/sources/p49_mask_guard.py", "sha256": "b884ff496b698f6b508566be3d58bfaeda67303da17542cd1739236669e71519"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 18:38:52  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 18:39:09  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+Traceback (most recent call last):
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p49/../p40/validate.py", line 80, in <module>
+    main(Path(sys.argv[1]), sys.argv[2], *sys.argv[3:])
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p49/../p40/validate.py", line 70, in main
+    probe.check_topk(expected, lengths.reshape(-1),
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p37/probe.py", line 59, in check_topk
+    assert bool(((actual >= 0) & (actual < visible)).all()), f"invalid index row={row}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: invalid index row=1066
+[ERROR] 2026-12-02-18:39:10 (PID:2577018, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
