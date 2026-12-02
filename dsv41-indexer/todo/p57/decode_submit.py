@@ -16,6 +16,7 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("case", choices=("P4", "P5"))
     parser.add_argument("--trace-dir", type=Path)
+    parser.add_argument("--compare-cann", action="store_true")
     args = parser.parse_args()
     mod = probe.load(args.source, args.source.stem)
     sys.modules["indexer_fwd_v41"] = mod
@@ -65,6 +66,21 @@ def main():
         actual = tuple(t.reshape(m, k) for t in call())
         probe.check_topk(expected, lengths.flatten(), actual, k)
         probe.emit(case=args.case, variant=name, correctness="pass")
+    if args.compare_cann:
+        cann_keys = keys.unsqueeze(2)
+        meta = bench.c.lightning_indexer_metadata(
+            bench.H, 1, bench.D, k, batch_size=batch,
+            max_seqlen_q=rows, max_seqlen_k=n, layout_q="BSND", layout_k="BSND",
+            mask_mode=0, cmp_ratio=1,
+        )
+
+        def cann():
+            return bench.c.lightning_indexer(
+                q, cann_keys, weights, k, metadata=meta, max_seqlen_q=rows,
+                layout_q="BSND", layout_k="BSND", mask_mode=0, cmp_ratio=1, return_value=1,
+            )
+
+        calls["cann"] = cann
     probe.measure(args.case, calls, SimpleNamespace(warmup=5, samples=12, inner=20))
 
     if args.trace_dir is not None:
