@@ -22,8 +22,8 @@ def reference(q, k, weights):
     return logits.flatten(0, 1)
 
 
-def main(src, case):
-    names = ["B_fix", "C_offset"] if case in ("P2", "P3") else ["B_fix"]
+def main(src, case, *names):
+    names = names or (["B_fix", "C_offset"] if case in ("P2", "P3") else ["B_fix"])
     mods = {name: probe.load(src / f"{name}.py", name) for name in names}
     sys.modules["indexer_fwd_v41"] = mods["B_fix"]
     sys.path.insert(0, str(PROJECT / "bench"))
@@ -42,11 +42,17 @@ def main(src, case):
     pad = (-n) % 512
     single_keys = torch.cat((keys[0], keys.new_zeros(pad, spec.D))) if b == 1 and pad else keys[0]
     for name, mod in mods.items():
+        if name == "q_flat" and case in ("P1", "P2", "P3"):
+            dense = mod.indexer_fwd_v41_batched(q, keys, weights, lens, apply_mask=False)
+            dense = dense[..., :n].flatten(0, 1).cpu()
+            torch.testing.assert_close(dense, expected, atol=1e-4, rtol=1e-4)
+            probe.emit(case=case, variant=name, dense_correctness="pass",
+                       dense_max_abs=(dense - expected).abs().max().item())
         if b == 1:
             fn = lambda mod=mod: mod.indexer_fwd_v41_topk(q[0], single_keys, weights[0], lens[0], topk=k_count)
         else:
             fn = lambda mod=mod: mod.indexer_fwd_v41_topk_batched(q, keys, weights, lens, topk=k_count)
-        if name == "C_offset":
+        if case in ("P2", "P3") and name in ("C_offset", "m_split_gm"):
             packed = lens.reshape(-1, 1).expand(-1, 64).contiguous()
             scratch = torch.empty((b*s, n), device=q.device, dtype=torch.float32)
             idx = torch.empty((b*s, k_count), device=q.device, dtype=torch.int32)
@@ -68,4 +74,4 @@ def main(src, case):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), sys.argv[2])
+    main(Path(sys.argv[1]), sys.argv[2], *sys.argv[3:])

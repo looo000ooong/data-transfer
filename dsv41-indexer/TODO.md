@@ -3,12 +3,20 @@
 按收益/风险排序。当前交付：`delivery/indexer_fwd_v41.py`（p37，P1–P8 0.63–0.87x）。
 p38 已筛出可提升的候选，但交付尚未更新。
 
+## 当前轮 p41
+
+任务、候选生成和上板命令见 [p41 执行说明](todo/p41/README.md)。
+
+1. 先验证大 score kernel 的 Q 搬运和奇数行错误。P1 虽然逻辑宽度为 256，但 `rows >= QG`，实际走 `_score_kernel_big`。用独立 Torch 参考验 P1–P8。
+2. 以 p40 `B_fix` 为性能对照，在 P2/P3 上先验证 M-split 行归属与 GM 路径，再测去掉跨 AIV 交接和 GM 中转。最终复测 P1–P8。
+3. p40 的 offset 已生成不同 stage，P2/P3 墙钟基本持平。继续做显式 CV 双槽前，先收集 M-split 的 Fixpipe、AIV Vec 和整算子结果。
+
 ## 待做
 
-1. **提升 mixed 为交付（最高优先）**
+1. **评估修复后的 mixed**
    - mixed = score epilogue 的 `vaxpy` + topk `cap=min(CAP,n)`（n=2048 时 2048）
      + 逐 lane 最大值 + 跳过 `cl>K` 时的冗余尾部填充。
-   - 端到端 P2 −7.2%/−7.6%、P3 −5.9%/−6.6%（两卡复现）；P1–P8 正确性全过；
+   - 历史端到端 P2 −7.2%/−7.6%、P3 −5.9%/−6.6%（两卡复现）。旧参考共享奇数行错误，待独立参考重验。
      topk 组件边界（cl=0/1/63/64/65/511/512/513/2047/2048）全过；
      contract nonmonotone/unmasked pass，negative fail（与 p37 相同）。
    - 提升后需以 CANN 口径重跑 P1–P8，确认不是只在 p37 相对口径上变快。
@@ -31,7 +39,7 @@ p38 已筛出可提升的候选，但交付尚未更新。
    - 需先确认下一行 MTE2 与当前行 Vec 的实际重叠。
 
 5. **score + topk 融合（p39 已跑通 B/C，待收尾）**
-   - B/C 融合 kernel 正确且 P2 −23%、P3 −13%；但原始版本有 AIV0/AIV1 对 scratch 的
+   - B/C 相对旧对照的计时为 P2 −23%、P3 −13%，该对照存在奇数行错误。原始版本有 AIV0/AIV1 对 scratch 的
      读写竞态，已用 subblock 屏障修复（`B_fix.py`/`C_fix.py`，代价 ~1%）。
    - 待做：修 A 的 `_score_kernel_big` 奇数行 bug 或换独立参考，重跑 P1–P8；
      再决定是否把融合路径纳入交付。
@@ -48,7 +56,7 @@ p38 已筛出可提升的候选，但交付尚未更新。
    - `C_offset` 在本机 TileLang `f31c019d` 成功生成两 stage offset 代码：
      score stage 1、topk stage 2，slot 循环 4 次，索引 `slot-1`/`slot-2`。
    - P2/P3 正确（含 NaN 污染），但性能中性（+0.24% / −0.28%）。
-   - 原因：只有 `k_l1` 双缓冲，`a_ub`/`lg`/`ob` 仍单版本，AIV 顺序未变。
+   - 生成代码中只有 `k_l1` 双缓冲，`a_ub`/`lg`/`ob` 仍单版本，AIV 顺序保持组间串行。真实 CV 重叠量待测。
    - 若要继续：把这些缓冲纳入多缓冲，让 topk(g) 与 score(g+1) 的 epilogue 真正交错；
      并按 slot 轮转 mode-1 flag id（InsertSync 有 flag 复用告警）。
 
