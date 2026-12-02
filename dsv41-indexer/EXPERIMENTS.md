@@ -387,3 +387,18 @@
   复测 23.72 µs。
 - 结论：p1_identity 可用，但需把 lengths 打包移出算子调用。
 - 证据：`runs/p47-develop/`、`ROUND_p47.md`
+
+## E26（p48-develop，P1 删除 lengths 打包）
+
+- 来源：`todo/p48/README.md`；`build.py` 从 p47 `p1_identity` 生成
+  `p1_live_lengths`，删除 host 扩展打包，`T.dual_copy(cl[row:row+qg], length_pair)`
+  直接读实时 lengths。
+- P1：p50 14.82 µs（CANN 23.57，性能比 1.59）；设备 busy 13.54、span 13.54，
+  只剩 2 路 main_kernel（13.52/13.54），BroadcastTo 消失。
+- 边界：sweep 0–256、相邻行不同（0,256,1,255,63,64,…）、原地修改 64→200 后
+  重跑、两个独立 lengths tensor，全部 pass（值/升序索引/无效槽）。
+- P1–P8（p1_live_lengths）：P1 1.59、P2 0.912、P3 0.860、P4 0.906、P5 0.815、
+  P6 0.920、P7 0.909、P8 0.976（CANN/ours）。P4/P5/P6 首轮设备噪声
+  （31.85/57.79/31.10），复测 21.15/23.84/21.68。
+- P3 的 InstrTimeline/分阶段采集未做；p46 的 AIV Vec 65.6% 仍是依据。
+- 证据：`runs/p48-develop/`、`ROUND_p48.md`

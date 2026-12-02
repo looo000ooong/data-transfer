@@ -169,3 +169,10 @@ p38 已筛出可提升的候选，但交付尚未更新。
 - P3：用 InstrTimeline/分阶段标记把 epilogue 与 selector 对应到同一构建，
   优先优化实测关键段；p46 的 AIV Vec 65.6% 仍是主要依据。
 - P2/P4–P8：保持 hybrid 控制；P5 注意设备噪声，复测确认。
+
+## p48 之后
+
+- P1：`p1_live_lengths` 已兑现（14.82 µs，1.59x）；可合入交付并重跑 P1–P8。
+- P3：按 Harness ascend950-device-profiling 采 InstrTimeline/分阶段，把 epilogue
+  与 selector 对应到同一构建，优先优化实测关键段。
+- P4/P5/P6：注意设备噪声，复测确认；P4/P5 设备已优于 CANN，避免牺牲 K 分片并行。

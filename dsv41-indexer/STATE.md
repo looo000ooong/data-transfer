@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p47-develop 完成——P1 恒等融合上板
+- 当前阶段：p48-develop 完成——P1 实时 lengths，性能比 1.59
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -104,3 +104,13 @@
 - 把 vis/packed 缓存到调用外：24.98 µs（性能比 0.889），略快于 hybrid。
 - P2–P8 与 hybrid 同路径，精度全过；同轮性能比 0.85–0.96。
 - 结论：正式采用 p1_identity 需把 lengths 打包移出算子调用。
+
+## p48 追加
+
+- `p1_live_lengths` 删除 host 侧 lengths 打包，每个 AIV 直接读自己的 int32。
+- P1 p50 14.82 µs（CANN 23.57，性能比 1.59）；设备 busy 13.54、span 13.54，
+  只剩 2 路 main_kernel（13.52/13.54），BroadcastTo 消失。
+- 边界全过：sweep 0–256、相邻行不同、原地修改后重跑、两个独立 tensor。
+- P1–P8（p1_live_lengths）性能比：P1 1.59、P2 0.912、P3 0.860、P4 0.906、
+  P5 0.815、P6 0.920、P7 0.909、P8 0.976。P4/P5/P6 首轮为设备噪声，已复测。
+- P3 的 InstrTimeline/分阶段采集本轮未做；p46 的 AIV Vec 65.6% 仍是主要依据。

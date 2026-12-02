@@ -1,0 +1,23 @@
+{
+  "round": "p48",
+  "tilelang_commit": "f31c019d",
+  "device": "162 ASCEND_RT_VISIBLE_DEVICES=4",
+  "p1": {
+    "p1_live_lengths_us": 14.82, "cann_us": 23.57, "ratio": 1.59,
+    "device_busy_us": 13.54, "device_span_us": 13.54,
+    "kernels": {"main_kernel": [13.52, 13.54]},
+    "broadcastto": "gone", "edge_tests": "sweep/adjacent/inplace/two-tensors all pass"
+  },
+  "p1_p8": {
+    "P1": [14.82, 23.57, 1.59], "P2": [237.96, 216.98, 0.912],
+    "P3": [458.22, 394.18, 0.860], "P4": [21.15, 19.17, 0.906],
+    "P5": [23.84, 19.42, 0.815], "P6": [21.68, 19.96, 0.920],
+    "P7": [21.85, 19.85, 0.909], "P8": [21.84, 21.33, 0.976]
+  },
+  "p3_instr_timeline": "not collected this round",
+  "conclusions": [
+    "live lengths removes BroadcastTo and launch gap; P1 device 13.54us, wall 14.82us, ratio 1.59",
+    "P4/P5/P6 first run noisy; re-run values used",
+    "P3 vector-stage profiling still pending"
+  ]
+}
