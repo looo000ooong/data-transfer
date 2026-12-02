@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p60-develop 完成——P6–P8 快速分派 19.31/19.25/19.39 µs（比值 1.009/1.034/1.031）
+- 当前阶段：p61-develop 完成——组长度守卫提升无收益（P3 +0.49%），保留 p60 为最优
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -262,3 +262,14 @@
 - P6 span 87.74 → 32.42 µs，收益主要来自提交间隔。
 - P1–P5 回归正常；P4/P5 保留 p59 显式绑定。
 - **P6–P8 采用 p60 快速分派；默认公开入口为 p60。**
+
+## p61 追加
+
+- `p61_group_max`（融合 score 组长度守卫提升）P1–P8 精度全过；
+  P2/P3 的 initial、in_place_update 全过。
+- 无收益：P3 439.85 → **442.02 µs（+0.49%）**、P2 230.65 → 231.19（+0.23%）；
+  其余差异在噪声内。
+- P3 设备主核 AIC/AIV 435.32 → 437.33 µs，AIC cycles +0.49%、AIV cycles +0.49%；
+  守卫提升未减少活跃区间或等待。
+- ASC 确认 `group_max` 已提到 K tile 循环外，循环内仅 `kt*512 < group_max`。
+- **不晋升 p61；当前最优仍为 `p60_long_decode_fast`。**

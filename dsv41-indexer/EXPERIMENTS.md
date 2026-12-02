@@ -587,3 +587,17 @@
   candidate busy 16.72/span 32.42（topk 起点 21.78）；CANN 16.29。
 - 结论：收益主要来自提交间隔；P6–P8 采用 p60，P4/P5 保留 p59 显式绑定。
 - 证据：`runs/p60-develop/`、`ROUND_p60.md`
+
+## E39（p61-develop，融合 score 组长度守卫提升）
+
+- 来源：`todo/p61/README.md`；`build.py` 将四条 lengths 读取与求最大值
+  移到每组 K 迭代之前，循环内只比较 `kt*512 < group_max`；对照 p60。
+- 精度/语义：P1–P8 全过；P2/P3 initial、in_place_update 全过。
+- 计时：P3 439.85 → 442.02（+0.49%）、P2 230.65 → 231.19（+0.23%）；
+  P1 14.68/14.66、P4 20.10/20.08、P5 19.18/19.30、P6 19.16/19.41、
+  P7 20.57/20.15、P8 19.31/19.38 µs；其余在噪声内。
+- P3 trace：主核 AIC/AIV 435.32 → 437.33 µs，AIC cycles 19.29M → 19.39M，
+  AIV cycles 38.91M → 39.10M；无等待缩短。
+- ASC：候选 `group_max` 在循环前，循环内仅 `kt*512 < group_max`；改写生效。
+- 结论：无收益，不晋升；保留 p60_long_decode_fast。
+- 证据：`runs/p61-develop/`、`ROUND_p61.md`
