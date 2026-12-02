@@ -1,0 +1,22 @@
+{"label": "m_split_gm", "source": "/tmp/indexer-p41/sources/m_split_gm.py", "sha256": "45538cb7ffa9fcc6197f86fc7b4c5312828035d18675271e2038d707ae9aad26"}
+{"label": "m_split_gm_nosync", "source": "/tmp/indexer-p41/sources/m_split_gm_nosync.py", "sha256": "f12aa6d9e413c13cf91bc8db024837fcf588a9b4931f7d77fbcb6a52a816ca22"}
+{"label": "m_split_ub", "source": "/tmp/indexer-p41/sources/m_split_ub.py", "sha256": "1c990e569b0445df9d8d21f7ec0d249635e57fae864a471d95e383e9ce68c407"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P2", "variant": "m_split_gm", "correctness": "pass"}
+2026-12-02 14:31:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 14:32:16  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "m_split_gm_nosync", "correctness": "pass"}
+2026-12-02 14:32:18  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 14:32:31  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "m_split_ub", "correctness": "pass"}
+{"case": "P2", "variant": "m_split_gm", "p50_us": 258.76540457829833, "p90_us": 259.427004493773, "samples_us": [259.427004493773, 258.5906069725752, 258.1069013103843, 258.9402021840215, 259.3618119135499, 258.3863213658333], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "m_split_gm_nosync", "p50_us": 256.4530004747212, "p90_us": 256.92619383335114, "samples_us": [256.211101077497, 256.1260014772415, 256.8070078268647, 256.6948998719454, 256.92619383335114, 255.92159945517778], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "m_split_ub", "p50_us": 237.02130420133471, "p90_us": 237.77938913553953, "samples_us": [237.77938913553953, 236.10100615769625, 236.87011562287807, 236.72787938266993, 237.17249277979136, 237.38888558000326], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P2", "cann_amort_us": 218.0337905883789}

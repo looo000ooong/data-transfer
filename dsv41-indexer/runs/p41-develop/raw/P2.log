@@ -1,0 +1,22 @@
+{"label": "q_flat", "source": "/tmp/indexer-p41/sources/q_flat.py", "sha256": "a356bee47b8461a051830874f528f8da5f8d8ae6b22cbc498ac483789108209f"}
+{"label": "m_split_gm", "source": "/tmp/indexer-p41/sources/m_split_gm.py", "sha256": "45538cb7ffa9fcc6197f86fc7b4c5312828035d18675271e2038d707ae9aad26"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 14:26:34  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 14:26:38  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "q_flat", "dense_correctness": "pass", "dense_max_abs": 6.103515625e-05}
+2026-12-02 14:26:38  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 14:26:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "q_flat", "correctness": "pass"}
+2026-12-02 14:26:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 14:27:17  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "m_split_gm", "correctness": "pass"}
+{"case": "P2", "variant": "q_flat", "p50_us": 279.40034633502364, "p90_us": 280.04490304738283, "samples_us": [279.4588916003704, 279.3418010696769, 279.6561922878027, 280.04490304738283, 279.19658459722996, 279.2597049847245], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "m_split_gm", "p50_us": 260.3498403914273, "p90_us": 261.24059222638607, "samples_us": [261.24059222638607, 260.20510122179985, 260.22219099104404, 260.7169095426798, 260.4774897918105, 260.1379994302988], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P2", "cann_amort_us": 218.681781552732}

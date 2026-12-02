@@ -1,0 +1,18 @@
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"label": "original", "source": "/tmp/indexer-p41/sources/original.py", "sha256": "f4936eea3cde57e799a8f6fab99ebd4a7b9fc7162742793e2e815a9bdff7d784"}
+{"label": "q_flat", "source": "/tmp/indexer-p41/sources/q_flat.py", "sha256": "a356bee47b8461a051830874f528f8da5f8d8ae6b22cbc498ac483789108209f"}
+row vis | expected[0] | original[0] | q_flat[0] | maxdiff_vis original/q_flat
+  0   0 |    66.2729 |    66.2728 |    66.2728 | 0.00e+00 / 0.00e+00
+  1   1 |    38.6737 |     0.0000 |    38.6737 | 3.87e+01 / 3.81e-06
+  2   1 |   114.3729 |   114.3728 |   114.3728 | 7.63e-06 / 7.63e-06
+  3   2 |    53.4712 |     0.0000 |    53.4712 | 1.04e+02 / 3.81e-06
+  4   2 |    59.9108 |    59.9108 |    59.9108 | 1.14e-05 / 1.14e-05
+  5   3 |    94.6698 |     0.0000 |    94.6698 | 9.47e+01 / 7.63e-06
+  6   3 |    66.4707 |    66.4707 |    66.4707 | 7.63e-06 / 7.63e-06
+  7   4 |    65.0603 |     0.0000 |    65.0603 | 9.14e+01 / 7.63e-06

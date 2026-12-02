@@ -1,0 +1,21 @@
+{"label": "original", "source": "/tmp/indexer-p41/sources/original.py", "sha256": "f4936eea3cde57e799a8f6fab99ebd4a7b9fc7162742793e2e815a9bdff7d784"}
+{"label": "q_flat", "source": "/tmp/indexer-p41/sources/q_flat.py", "sha256": "a356bee47b8461a051830874f528f8da5f8d8ae6b22cbc498ac483789108209f"}
+{"label": "scatter_indices", "source": "/tmp/indexer-p41/sources/scatter_indices.py", "sha256": "f53245a2cdd3d6f1f3c8717a0b3a25d0ba275e3492e692e0c1225ac93aa7f296"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P7", "variant": "original", "correctness": "pass"}
+2026-12-02 14:30:12  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-02 14:30:12  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P7", "variant": "q_flat", "correctness": "pass"}
+2026-12-02 14:30:12  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P7", "variant": "scatter_indices", "correctness": "pass"}
+{"case": "P7", "variant": "original", "p50_us": 22.59890316054225, "p90_us": 23.80269579589367, "samples_us": [23.80269579589367, 22.60790206491947, 22.589904256165028, 23.052492178976536, 22.53779675811529, 22.46461808681488], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "variant": "q_flat", "p50_us": 22.411090321838856, "p90_us": 23.170793429017067, "samples_us": [23.170793429017067, 22.62401394546032, 22.31441903859377, 22.29341771453619, 22.453698329627514, 22.368482314050198], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "variant": "scatter_indices", "p50_us": 22.495747543871403, "p90_us": 22.735120728611946, "samples_us": [22.735120728611946, 22.486690431833267, 22.50480465590954, 22.715982049703598, 22.370601072907448, 22.384594194591045], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P7", "cann_amort_us": 22.829300723969936}
