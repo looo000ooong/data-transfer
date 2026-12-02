@@ -1,0 +1,10 @@
+{"label": "p54_epilogue_two_chains", "source": "/tmp/indexer-p54/sources/p54_epilogue_two_chains.py", "sha256": "5baa04a013b5085f815a0b10b83b5982f6f6fa6ed1e9ac3778d0072a0d48ff3a"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P2", "variant": "p54_epilogue_two_chains", "test": "initial", "correctness": "pass"}
+{"case": "P2", "variant": "p54_epilogue_two_chains", "test": "in_place_update", "correctness": "pass"}

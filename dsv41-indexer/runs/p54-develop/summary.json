@@ -1,0 +1,32 @@
+{
+  "round": "p54",
+  "tilelang": "f31c019d",
+  "device": "4",
+  "best": {
+    "name": "p50_hist_register",
+    "source": "runs/p50-develop/sources/p50_hist_register.py",
+    "note": "unroll4 regresses; two_chains neutral; p50 retained"
+  },
+  "correctness": {
+    "p54_epilogue_unroll4": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "edge": "pass"},
+    "p54_epilogue_two_chains": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "edge": "pass"}
+  },
+  "timing_us": {
+    "P1": {"control": 14.46, "unroll4": 14.67, "two_chains": 14.60, "cann": [17.03, 21.99]},
+    "P2": {"control": 231.15, "unroll4": 268.67, "two_chains": 231.30, "unroll4_delta_pct": 16.2, "two_chains_delta_pct": 0.10, "cann": [217.51, 216.94]},
+    "P3": {"control": 440.46, "unroll4": 514.51, "two_chains": 442.06, "unroll4_delta_pct": 16.8, "two_chains_delta_pct": 0.29, "cann": [396.34, 395.40]},
+    "P4": {"control": 21.55, "unroll4": 21.59, "two_chains": 21.13, "cann": [22.56, 19.30]},
+    "P5": {"control": 23.88, "unroll4": 24.05, "two_chains": 23.58, "cann": [19.26, 18.14]},
+    "P6": {"control": 22.18, "unroll4": 22.22, "two_chains": 21.60, "cann": [20.28, 19.80]},
+    "P7": {"control": 21.86, "unroll4": 21.90, "two_chains": 21.88, "cann": [19.37, 20.42]},
+    "P8": {"control": 21.78, "unroll4": 21.89, "two_chains": 22.06, "cann": [19.99, 19.56]}
+  },
+  "control_ratio": {"P1": 1.18, "P2": 0.941, "P3": 0.900, "P4": 1.05, "P5": 0.807, "P6": 0.914, "P7": 0.886, "P8": 0.918},
+  "p3_pipe_timeline": {
+    "kernel_us": 441.38, "blocks": 28, "mix_blocks": 56,
+    "aic_active_us": 426.2, "aiv_active_us": 429.9,
+    "aic": {"cube": 0.532, "fixpipe": 0.561, "mte1": 0.405, "mte2": 0.474},
+    "aiv": {"vec": 0.682, "scalar": 0.103, "mte2": 0.130, "mte3": 0.075},
+    "pc_sampling": "empty"
+  }
+}

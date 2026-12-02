@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p53-develop 完成——长 decode 分片 top-k 无收益，保留平面选择器
+- 当前阶段：p54-develop 完成——epilogue unroll4 回退、双链中性，保留 p50_hist_register
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -179,3 +179,15 @@
 - 控制组：P1 14.71、P2 230.41、P3 441.41、P4 28.45、P5 28.67、P6 22.27、
   P7 22.73、P8 22.67 µs；P4/P5 受设备争用。
 - **长 decode 保留平面选择器；交付仍为 `p50_hist_register`。**
+
+## p54 追加
+
+- `p54_epilogue_unroll4` / `p54_epilogue_two_chains` P1–P8 与 P2/P3 边界全过。
+- unroll4 回退：P2 268.67 vs 231.15（+16.2%）、P3 514.51 vs 440.46（+16.8%）。
+- two_chains 中性：P2 231.30 vs 231.07（+0.10%）、P3 442.06 vs 440.77（+0.29%）。
+- P3 PipeTimeline（p50 控制）：441.38 µs / 28 blocks / 56 mix；
+  AIC cube 0.532、Fixpipe 0.561、MTE1 0.405、MTE2 0.474；
+  AIV vec 0.682、scalar 0.103、MTE2 0.130、MTE3 0.075；
+  AIC/AIV 平均活跃 426.2/429.9 µs，几乎完全重叠。
+- `Source,PCSampling` 本轮为空（无 kernel 数据），阶段归因用 PipeTimeline。
+- **保留 `p50_hist_register` 为当前最优。**

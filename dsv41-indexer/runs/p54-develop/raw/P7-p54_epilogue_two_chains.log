@@ -1,0 +1,17 @@
+{"label": "p50_hist_register", "source": "/tmp/indexer-p54/sources/p50_hist_register.py", "sha256": "c295b7f0c99f6933fa7736808b85864899aaa03da33a8daa2a3c60bc518cf1a7"}
+{"label": "p54_epilogue_two_chains", "source": "/tmp/indexer-p54/sources/p54_epilogue_two_chains.py", "sha256": "5baa04a013b5085f815a0b10b83b5982f6f6fa6ed1e9ac3778d0072a0d48ff3a"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P7", "variant": "p50_hist_register", "correctness": "pass"}
+2026-12-02 21:05:06  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-02 21:05:06  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P7", "variant": "p54_epilogue_two_chains", "correctness": "pass"}
+{"case": "P7", "variant": "p50_hist_register", "p50_us": 21.882797591388226, "p90_us": 23.267907090485096, "samples_us": [23.267907090485096, 21.525309421122074, 21.846708841621876, 21.918886341154575, 21.723518148064613, 21.97690773755312], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "variant": "p54_epilogue_two_chains", "p50_us": 21.944905165582895, "p90_us": 22.288411855697632, "samples_us": [22.288411855697632, 21.810713224112988, 22.079097107052803, 21.5963926166296, 21.716486662626266, 22.13220577687025], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P7", "cann_amort_us": 20.418595522642136}

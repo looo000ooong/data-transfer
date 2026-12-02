@@ -486,3 +486,19 @@
 - 控制组：P1 14.71、P2 230.41、P3 441.41、P4 28.45、P5 28.67、P6 22.27、
   P7 22.73、P8 22.67 µs（P4/P5 争用）。
 - 证据：`runs/p53-develop/`、`ROUND_p53.md`
+
+## E32（p54-develop，score epilogue 调度）
+
+- 来源：`todo/p54/README.md`；从 `p50_hist_register` 生成
+  `p54_epilogue_unroll4`（32 头按 8 组 × 4 头展开）和
+  `p54_epilogue_two_chains`（两个 16 头累加链交错后合并）。
+- 精度：两变体 P1–P8 与 P2/P3 边界全过（双链改变相加顺序仍达标）。
+- 计时：unroll4 P2 +16.2%、P3 +16.8%；two_chains P2 +0.10%、P3 +0.29%；
+  P1/P4–P8 噪声内。
+- ASC：unroll4 为 `for jg 0..8` + `#pragma unroll` 4 头；two_chains 为
+  `accum0[8]`/`accum1[8]` + `for j 0..16` 双链 + 输出前 `vadd`。
+- P3 PipeTimeline：441.38 µs / 28 blocks / 56 mix；AIC cube 0.532、
+  Fixpipe 0.561；AIV vec 0.682；AIC/AIV 活跃 426.2/429.9 µs。
+  `Source,PCSampling` 为空（无 kernel 数据）。
+- 结论：p54 不采用，保留 p50_hist_register。
+- 证据：`runs/p54-develop/`、`ROUND_p54.md`
