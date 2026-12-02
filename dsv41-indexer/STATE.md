@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p41-develop 完成——Q 搬运修复与 M-split 验证
+- 当前阶段：p42-develop 完成——多缓冲与 CV 串行诊断（无新候选）
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -20,3 +20,17 @@
 - 设备：主跑 `ASCEND_RT_VISIBLE_DEVICES=3`；M-split 扩展用 4。
 - 下一步：`q_flat` 合入交付并重跑 P1–P8；`m_split_ub` 作为 P2/P3 融合路径候选，
   评估 UB 占用与更多 shape；decode 固定开销另开一轮。
+
+## p42 追加
+
+- 审计：`tl.manual_multi_buffer` 只有 `{k_l1.data: 2}`；AIC 有空 top-k 循环
+  （每 slot 5 条 `asc_sync()`）；Fixpipe 等 AIV 返还槽位。
+- 隔离 AIC 空循环的三种写法全部 lower 失败：`dup sid`（Vector 与 MixedKernel
+  各建一个 sid）、cross-core sync 的 T.Task 校验、Cube 标量任务跨 UB+L1。
+  显式帧要求 `TL_ENABLE_AUTO_SCHEDULE=False`，需手写全部跨核同步。
+- 结论：空循环不是瓶颈（p40 offset A/B 中性）；剩余成本是 AIV 向量工作量。
+  用 m_split_ub 对照 E14：P2 topk 仍暴露 70.1 µs（52%），P3 仍暴露 112.0 µs（43%）。
+- 2 个 C→V 槽受 L0C 预算限制：2 累加器 x 2 版本 x 128 KiB = 512 KiB > 256 KiB；
+  需先把结果 tile 缩到 64x256。
+- 本轮无新候选；最优仍是 p41 `m_split_ub`：P2 237.02（1.087x）、P3 457.97（1.166x）。
+- 下一步：直接压 AIV 向量工作量（topk 扫描 / score epilogue）。

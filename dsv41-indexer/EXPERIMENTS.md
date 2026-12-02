@@ -263,3 +263,30 @@
 - **scatter_indices（P4–P8）**：全部 pass；相对 original P4 +0.5%、P5 −0.9%、
   P6 −1.7%、P7 −0.5%、P8 0.0%，基本中性。
 - 证据：`runs/p41-develop/`（sources、raw、generated kernel.asc）、`ROUND_p41.md`
+
+## E20（p42-develop，多缓冲与 CV 串行诊断）
+
+- 来源：`todo/p42/README.md`；审计 `runs/p40-develop/lowering.tar.gz`。
+- 审计：B_fix / C_offset 的 `tl.manual_multi_buffer` 均只有 `{k_l1.data: 2}`；
+  `acc0/acc1`、`lg0/lg1` 是静态两份计算区，不是跨组 C→V 双槽。
+  C_offset AIC 分支每 slot 先跑 `rnd<2`，只有 5 条本核 `asc_sync()`；
+  Cube 在 GEMM 前等 `PIPE_FIX -> PIPE_M`，Fixpipe 写 UB 前等 AIV 返还槽位。
+- 隔离 AIC 空 top-k 循环：
+  - `C_offset_v.py`（仅 `T.Vector()` 包 topk）→ `dup sid`；
+  - `C_offset_mk.py`（`T.MixedKernel` + `T.Vector()`）→ 同样 `dup sid`；
+    根因 `src/ascend/ir.cc:458` 的 `Vector()` 无条件 `Var("sid")`，
+    与 `MixedKernelLaunch` 的 `sid` 冲突；
+  - `C_offset_explicit.py`（显式 `T.Cube()`/`T.Vector()`）→ flags 直接放 Vector
+    报 cross-core sync 必须在 T.Task；包 T.Task 报 Nested T.Task；移到 kernel 层
+    报 Cube 标量任务同时访问 UB 与 L1/L0（`T.dual_copy(acc, lg)` 的 `lg` 是 UB）。
+  - 显式帧要求 `TL_ENABLE_AUTO_SCHEDULE=False`，需手写全部跨核同步。
+- 结论：空循环不是瓶颈（p40 offset A/B P2 +0.24% / P3 −0.28%）。
+  用 p41 `m_split_ub` 对照 E14 组件计时：
+  P2 score-only 166.9 + topk-only 135.0 = 301.9，融合 237.02，
+  topk 仍暴露 70.1 µs（52%）；P3 346.0 + 258.8 = 604.8，融合 457.97，
+  仍暴露 112.0 µs（43%）。剩余成本是 AIV 向量工作量（与 E15 一致）。
+- 双槽容量：2 累加器各 128 KiB，2 版本即 512 KiB > 256 KiB L0C；
+  需先把结果 tile 缩到 64x256（2 x 2 x 64 KiB = 256 KiB）。
+- 本轮无新候选；最优仍为 p41 `m_split_ub`：P2 237.02（CANN 218.03，1.087x）、
+  P3 457.97（CANN 392.93，1.166x）。
+- 证据：`runs/p42-develop/`（sources、raw、lowering、RESULT、summary）、`ROUND_p42.md`

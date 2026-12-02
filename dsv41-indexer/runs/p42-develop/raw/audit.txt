@@ -1,0 +1,76 @@
+
+B_fix buffer versions: ['{k_l1.data: 2}']
+ 276  if ASC_IS_AIC {
+ 284  for (int32_t slot = 0; slot < 2; ++slot) {
+ 285  asc_sync();
+ 292  for (int32_t kt = 0; kt < 4; ++kt) {
+ 306  ascend_gemm_l1<64, 128, 512, 32, true, bfloat16_t>(((__cc__ float*)buf_dyn_l0c), ((__cbuf__ bfloat16_t*)buf_dyn_l1 + 131072), ((__cbuf__ bfloat16_t*)buf_dyn_l1 + ((k_l1_version_counter_1 & 1) * 65536)), (bool)1, 0, 0);
+ 309  ascend_gemm_l1<64, 128, 512, 32, true, bfloat16_t>(((__cc__ float*)buf_dyn_l0c + 32768), ((__cbuf__ bfloat16_t*)buf_dyn_l1 + 139264), ((__cbuf__ bfloat16_t*)buf_dyn_l1 + ((k_l1_version_counter_1 & 1) * 65536)), (bool)1, 0, 0);
+ 317  asc_sync_intra_wait(PIPE_FIX, 18);
+ 318  asc_sync_intra_wait(PIPE_FIX, 2);
+ 321  asc_copy_l0c2ub((&(((__ubuf__ float*)buf_dyn_shmem)[0])), ((__cc__ float*)buf_dyn_l0c), 512, 64, 256, 64, 0, static_cast<asc_dual_dst_mode>(2), static_cast<asc_unit_flag_mode>(0), static_cast<asc_quant_mode>(0), static_cast<asc_relu_pre_mode>(0), 0, 1, 0, 0);
+ 322  asc_sync_intra_arrive(PIPE_FIX, 4);
+ 323  asc_sync_intra_arrive(PIPE_FIX, 20);
+ 325  asc_sync_intra_wait(PIPE_FIX, 17);
+ 326  asc_sync_intra_wait(PIPE_FIX, 1);
+ 329  asc_copy_l0c2ub((&(((__ubuf__ float*)buf_dyn_shmem)[16384])), ((__cc__ float*)buf_dyn_l0c + 32768), 512, 64, 256, 64, 0, static_cast<asc_dual_dst_mode>(2), static_cast<asc_unit_flag_mode>(0), static_cast<asc_quant_mode>(0), static_cast<asc_relu_pre_mode>(0), 0, 1, 0, 0);
+ 330  asc_sync_intra_arrive(PIPE_FIX, 3);
+ 331  asc_sync_intra_arrive(PIPE_FIX, 19);
+ 336  for (int32_t rnd = 0; rnd < 2; ++rnd) {
+ 337  asc_sync();
+ 338  asc_sync();
+ 339  asc_sync();
+ 340  asc_sync();
+ 341  asc_sync();
+ 347  asc_sync_intra_wait(PIPE_FIX, 1);
+ 348  asc_sync_intra_wait(PIPE_FIX, 17);
+ 350  asc_sync_intra_wait(PIPE_FIX, 2);
+ 351  asc_sync_intra_wait(PIPE_FIX, 18);
+ 355  if ASC_IS_AIV {
+ 358  asc_sync_intra_arrive(PIPE_V, 1);
+ 360  asc_sync_intra_arrive(PIPE_V, 2);
+ 367  for (int32_t slot_1 = 0; slot_1 < 2; ++slot_1) {
+ 372  for (int32_t kt_1 = 0; kt_1 < 4; ++kt_1) {
+ 379  asc_sync_intra_wait(PIPE_V, 4);
+ 382  asc_sync_intra_arrive(PIPE_V, 2);
+ 394  asc_sync_intra_wait(PIPE_V, 3);
+ 397  asc_sync_intra_arrive(PIPE_V, 1);
+ 423  for (int32_t rnd_1 = 0; rnd_1 < 2; ++rnd_1) {
+
+C_offset buffer versions: ['{k_l1.data: 2}']
+ 276  if ASC_IS_AIC {
+ 284  for (int32_t slot = 0; slot < 4; ++slot) {
+ 286  for (int32_t rnd = 0; rnd < 2; ++rnd) {
+ 287  asc_sync();
+ 288  asc_sync();
+ 289  asc_sync();
+ 290  asc_sync();
+ 291  asc_sync();
+ 295  asc_sync();
+ 304  for (int32_t kt = 0; kt < 4; ++kt) {
+ 318  ascend_gemm_l1<64, 128, 512, 32, true, bfloat16_t>(((__cc__ float*)buf_dyn_l0c), ((__cbuf__ bfloat16_t*)buf_dyn_l1 + 131072), ((__cbuf__ bfloat16_t*)buf_dyn_l1 + ((k_l1_version_counter_1 & 1) * 65536)), (bool)1, 0, 0);
+ 321  ascend_gemm_l1<64, 128, 512, 32, true, bfloat16_t>(((__cc__ float*)buf_dyn_l0c + 32768), ((__cbuf__ bfloat16_t*)buf_dyn_l1 + 139264), ((__cbuf__ bfloat16_t*)buf_dyn_l1 + ((k_l1_version_counter_1 & 1) * 65536)), (bool)1, 0, 0);
+ 329  asc_sync_intra_wait(PIPE_FIX, 18);
+ 330  asc_sync_intra_wait(PIPE_FIX, 2);
+ 333  asc_copy_l0c2ub((&(((__ubuf__ float*)buf_dyn_shmem)[0])), ((__cc__ float*)buf_dyn_l0c), 512, 64, 256, 64, 0, static_cast<asc_dual_dst_mode>(2), static_cast<asc_unit_flag_mode>(0), static_cast<asc_quant_mode>(0), static_cast<asc_relu_pre_mode>(0), 0, 1, 0, 0);
+ 334  asc_sync_intra_arrive(PIPE_FIX, 4);
+ 335  asc_sync_intra_arrive(PIPE_FIX, 20);
+ 337  asc_sync_intra_wait(PIPE_FIX, 17);
+ 338  asc_sync_intra_wait(PIPE_FIX, 1);
+ 341  asc_copy_l0c2ub((&(((__ubuf__ float*)buf_dyn_shmem)[16384])), ((__cc__ float*)buf_dyn_l0c + 32768), 512, 64, 256, 64, 0, static_cast<asc_dual_dst_mode>(2), static_cast<asc_unit_flag_mode>(0), static_cast<asc_quant_mode>(0), static_cast<asc_relu_pre_mode>(0), 0, 1, 0, 0);
+ 342  asc_sync_intra_arrive(PIPE_FIX, 3);
+ 343  asc_sync_intra_arrive(PIPE_FIX, 19);
+ 353  asc_sync_intra_wait(PIPE_FIX, 1);
+ 354  asc_sync_intra_wait(PIPE_FIX, 17);
+ 356  asc_sync_intra_wait(PIPE_FIX, 2);
+ 357  asc_sync_intra_wait(PIPE_FIX, 18);
+ 361  if ASC_IS_AIV {
+ 367  asc_sync_intra_arrive(PIPE_V, 1);
+ 369  asc_sync_intra_arrive(PIPE_V, 2);
+ 374  for (int32_t slot_1 = 0; slot_1 < 4; ++slot_1) {
+ 376  for (int32_t rnd_1 = 0; rnd_1 < 2; ++rnd_1) {
+ 479  for (int32_t kt_1 = 0; kt_1 < 4; ++kt_1) {
+ 486  asc_sync_intra_wait(PIPE_V, 4);
+ 489  asc_sync_intra_arrive(PIPE_V, 2);
+ 511  asc_sync_intra_wait(PIPE_V, 3);
+ 514  asc_sync_intra_arrive(PIPE_V, 1);

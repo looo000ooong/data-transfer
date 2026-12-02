@@ -1,0 +1,21 @@
+{
+  "round": "p42",
+  "tilelang_commit": "f31c019d",
+  "device": "162 ASCEND_RT_VISIBLE_DEVICES=3",
+  "audit": {
+    "manual_multi_buffer": ["{k_l1.data: 2}"],
+    "aic_empty_topk_loop": true,
+    "fixpipe_waits_aiv_free": true
+  },
+  "isolation_attempts": [
+    {"name": "C_offset_v", "result": "fail", "error": "dup sid"},
+    {"name": "C_offset_mk", "result": "fail", "error": "dup sid"},
+    {"name": "C_offset_explicit", "result": "fail", "error": "scalar task touches UB and L1/L0"}
+  ],
+  "conclusion": "AIC empty topk loop is neutral; residual cost is AIV vector work; 2 C->V slots exceed L0C budget without shrinking result tile",
+  "best_candidate": "p41 m_split_ub",
+  "timing_us": {"P2": 237.02, "P3": 457.97},
+  "cann_us": {"P2": 218.03, "P3": 392.93},
+  "ratio": {"P2": 1.087, "P3": 1.166},
+  "overlap": {"P2_hidden_topk_pct": 48, "P3_hidden_topk_pct": 57}
+}

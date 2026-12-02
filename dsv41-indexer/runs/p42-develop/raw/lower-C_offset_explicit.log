@@ -1,0 +1,119 @@
+{"label": "C_offset_explicit", "source": "/tmp/indexer-p40/sources/C_offset_explicit.py", "sha256": "e469a071c6e179121ebb0ba20f5dd9e697e801cc31309c4efa72cea922aaa6e2"}
+[15:24:19] : Fatal: Cannot assign scalar task because it accesses incompatible core-local memories on both Vector (UB) and Cube (L1/L0) cores: with T.attr({"ii": T.int64(1), "latency": T.int64(1)}, "tl.ascend_task", 1):
+    with T.sblock("CUBE", no_realize=True):
+        T.reads()
+        T.writes()
+        acc = T.Buffer((64, 512), scope="shared.l0c")
+        acc_1 = T.Buffer((64, 512), scope="shared.l0c")
+        qb = T.Buffer((64, 128), "bfloat16", scope="shared.l1")
+        k_l1 = T.Buffer((512, 128), "bfloat16", scope="shared.l1")
+        qb_1 = T.Buffer((64, 128), "bfloat16", scope="shared.l1")
+        T.sblock_attr({"layout_map": {acc: metadata["tl.AscendFractalLayout"][0], acc_1: metadata["tl.AscendFractalLayout"][1], qb: metadata["tl.AscendFractalLayout"][2], k_l1: metadata["tl.AscendFractalLayout"][3], qb_1: metadata["tl.AscendFractalLayout"][4]}})
+        k_l1 = T.sblock_alloc_buffer((512, 128), "bfloat16", data=k_l1.data, scope="shared.l1")
+        q = T.Buffer((2048, 128), "bfloat16", strides=(128, 1))
+        w = T.int32()
+        bx = T.int32()
+        slot = T.int32()
+        T.ascend_copy(T.region(q[w * 1024 + bx * 256 + slot * 128, 0], 1, 64, 128), T.region(qb[0, 0], 2, 64, 128))
+        T.ascend_copy(T.region(q[w * 1024 + bx * 256 + slot * 128 + 64, 0], 1, 64, 128), T.region(qb_1[0, 0], 2, 64, 128))
+        for kt in T.serial(4, annotations={"num_stages": 2}):
+            cl = T.Buffer((64,), "int32", strides=(1,))
+            if kt * 512 < cl[w * 32 + bx * 8 + slot * 4] or kt * 512 < cl[w * 32 + bx * 8 + slot * 4 + 1] or kt * 512 < cl[w * 32 + bx * 8 + slot * 4 + 2] or kt * 512 < cl[w * 32 + bx * 8 + slot * 4 + 3]:
+                kk = T.Buffer((2048, 128), "bfloat16", strides=(128, 1))
+                T.ascend_copy(T.region(kk[kt * 512, 0], 1, 512, 128), T.region(k_l1[0, 0], 2, 512, 128))
+                T.gemm(T.region(qb[0, 0], 1, 64, 128), T.region(k_l1[0, 0], 1, 512, 128), T.region(acc_1[0, 0], 2, 64, 512), T.bool(False), T.bool(True), 64, 512, 128, 0, T.bool(True), 0, 0, 0)
+                lg = T.Buffer((64, 256), scope="shared.dyn")
+                T.ascend_copy(T.region(acc_1[0, 0], 1, 64, 512), T.region(lg[0, 0], 2, 64, 256), dual_dst_ctl=2, l2_cache_ctrl=0)
+                T.gemm(T.region(qb_1[0, 0], 1, 64, 128), T.region(k_l1[0, 0], 1, 512, 128), T.region(acc[0, 0], 2, 64, 512), T.bool(False), T.bool(True), 64, 512, 128, 0, T.bool(True), 0, 0, 0)
+                lg_1 = T.Buffer((64, 256), scope="shared.dyn")
+                T.ascend_copy(T.region(acc[0, 0], 1, 64, 512), T.region(lg_1[0, 0], 2, 64, 256), dual_dst_ctl=2, l2_cache_ctrl=0)
+# Metadata omitted. Use show_meta=True in script() method to show it.
+Traceback (most recent call last):
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p40/lower.py", line 40, in <module>
+    main()
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p40/lower.py", line 35, in main
+    artifact = tilelang.lower(prim, target="ascend")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/engine/lower.py", line 238, in lower
+    return lower_with_context(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/engine/lower.py", line 165, in lower_with_context
+    return _lower_with_context_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/engine/lower.py", line 184, in _lower_with_context_impl
+    host_mod, device_mod, params, target, target_host = lower_to_host_device_ir(
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/engine/lower.py", line 136, in lower_to_host_device_ir
+    mod = context.lower(mod)
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/backend/module.py", line 214, in lower
+    return self.module.lower(mod, self.target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/backend/module.py", line 115, in lower
+    return self.get_pipeline(target).lower(mod, target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/backend/pass_pipeline/pipeline.py", line 31, in lower
+    return self._lower(mod, target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/ascend/pipeline.py", line 110, in AscendPassPipelineBody
+    mod = ascend_transform.AssignCore()(mod)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/3rdparty/tvm/python/tvm/ir/transform.py", line 171, in __call__
+    return _ffi_transform_api.RunPass(self, mod)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python/tvm_ffi/cython/function.pxi", line 968, in tvm_ffi.core.Function.__call__
+  File "<unknown>", line 0, in tvm::transform::Pass::operator()(tvm::IRModule) const
+  File "<unknown>", line 0, in tvm::transform::Pass::operator()(tvm::IRModule, tvm::transform::PassContext const&) const
+  File "<unknown>", line 0, in tvm::tirx::transform::PrimFuncPassNode::operator()(tvm::IRModule, tvm::transform::PassContext const&) const
+  File "<unknown>", line 0, in tvm::tl::ascend::RewriteTilelangKernels(tvm::tirx::PrimFunc, char const*, std::function<tvm::tirx::SBlock (tvm::tl::ascend::TilelangKernelContext const&)> const&, bool)
+  File "<unknown>", line 0, in tvm::NodeFunctor<tvm::tirx::Stmt (tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)>::operator()(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*) const
+  File "<unknown>", line 0, in tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>::InitVTable()::{lambda(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)#13}::_FUN(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)
+  File "<unknown>", line 0, in tvm::tirx::StmtMutator::VisitStmt_(tvm::tirx::SBlockRealizeNode const*)
+  File "<unknown>", line 0, in tvm::tirx::StmtMutator::VisitStmt(tvm::tirx::Stmt const&)
+  File "<unknown>", line 0, in tvm::NodeFunctor<tvm::tirx::Stmt (tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)>::operator()(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*) const
+  File "<unknown>", line 0, in tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>::InitVTable()::{lambda(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)#12}::_FUN(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)
+  File "<unknown>", line 0, in tvm::tl::ascend::kernel_rewriter_detail::TilelangKernelRewriter::VisitStmt_(tvm::tirx::SBlockNode const*)
+  File "<unknown>", line 0, in tvm::tirx::StmtMutator::VisitStmt_(tvm::tirx::SBlockNode const*)
+  File "<unknown>", line 0, in tvm::tirx::StmtMutator::VisitStmt(tvm::tirx::Stmt const&)
+  File "<unknown>", line 0, in tvm::NodeFunctor<tvm::tirx::Stmt (tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)>::operator()(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*) const
+  File "<unknown>", line 0, in tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>::InitVTable()::{lambda(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)#2}::_FUN(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)
+  File "<unknown>", line 0, in tvm::tirx::StmtMutator::VisitStmt_(tvm::tirx::AttrStmtNode const*)
+  File "<unknown>", line 0, in tvm::tirx::StmtMutator::VisitStmt(tvm::tirx::Stmt const&)
+  File "<unknown>", line 0, in tvm::NodeFunctor<tvm::tirx::Stmt (tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)>::operator()(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*) const
+  File "<unknown>", line 0, in tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>::InitVTable()::{lambda(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)#13}::_FUN(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)
+  File "<unknown>", line 0, in tvm::tirx::StmtMutator::VisitStmt_(tvm::tirx::SBlockRealizeNode const*)
+  File "<unknown>", line 0, in tvm::tirx::StmtMutator::VisitStmt(tvm::tirx::Stmt const&)
+  File "<unknown>", line 0, in tvm::NodeFunctor<tvm::tirx::Stmt (tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)>::operator()(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*) const
+  File "<unknown>", line 0, in tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>::InitVTable()::{lambda(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)#12}::_FUN(tvm::ffi::ObjectRef const&, tvm::tirx::StmtFunctor<tvm::tirx::Stmt (tvm::tirx::Stmt const&)>*)
+  File "<unknown>", line 0, in tvm::tl::ascend::kernel_rewriter_detail::TilelangKernelRewriter::VisitStmt_(tvm::tirx::SBlockNode const*)
+  File "<unknown>", line 0, in tvm::runtime::detail::LogFatal::~LogFatal()
+tvm.error.InternalError: Cannot assign scalar task because it accesses incompatible core-local memories on both Vector (UB) and Cube (L1/L0) cores: with T.attr({"ii": T.int64(1), "latency": T.int64(1)}, "tl.ascend_task", 1):
+    with T.sblock("CUBE", no_realize=True):
+        T.reads()
+        T.writes()
+        acc = T.Buffer((64, 512), scope="shared.l0c")
+        acc_1 = T.Buffer((64, 512), scope="shared.l0c")
+        qb = T.Buffer((64, 128), "bfloat16", scope="shared.l1")
+        k_l1 = T.Buffer((512, 128), "bfloat16", scope="shared.l1")
+        qb_1 = T.Buffer((64, 128), "bfloat16", scope="shared.l1")
+        T.sblock_attr({"layout_map": {acc: metadata["tl.AscendFractalLayout"][0], acc_1: metadata["tl.AscendFractalLayout"][1], qb: metadata["tl.AscendFractalLayout"][2], k_l1: metadata["tl.AscendFractalLayout"][3], qb_1: metadata["tl.AscendFractalLayout"][4]}})
+        k_l1 = T.sblock_alloc_buffer((512, 128), "bfloat16", data=k_l1.data, scope="shared.l1")
+        q = T.Buffer((2048, 128), "bfloat16", strides=(128, 1))
+        w = T.int32()
+        bx = T.int32()
+        slot = T.int32()
+        T.ascend_copy(T.region(q[w * 1024 + bx * 256 + slot * 128, 0], 1, 64, 128), T.region(qb[0, 0], 2, 64, 128))
+        T.ascend_copy(T.region(q[w * 1024 + bx * 256 + slot * 128 + 64, 0], 1, 64, 128), T.region(qb_1[0, 0], 2, 64, 128))
+        for kt in T.serial(4, annotations={"num_stages": 2}):
+            cl = T.Buffer((64,), "int32", strides=(1,))
+            if kt * 512 < cl[w * 32 + bx * 8 + slot * 4] or kt * 512 < cl[w * 32 + bx * 8 + slot * 4 + 1] or kt * 512 < cl[w * 32 + bx * 8 + slot * 4 + 2] or kt * 512 < cl[w * 32 + bx * 8 + slot * 4 + 3]:
+                kk = T.Buffer((2048, 128), "bfloat16", strides=(128, 1))
+                T.ascend_copy(T.region(kk[kt * 512, 0], 1, 512, 128), T.region(k_l1[0, 0], 2, 512, 128))
+                T.gemm(T.region(qb[0, 0], 1, 64, 128), T.region(k_l1[0, 0], 1, 512, 128), T.region(acc_1[0, 0], 2, 64, 512), T.bool(False), T.bool(True), 64, 512, 128, 0, T.bool(True), 0, 0, 0)
+                lg = T.Buffer((64, 256), scope="shared.dyn")
+                T.ascend_copy(T.region(acc_1[0, 0], 1, 64, 512), T.region(lg[0, 0], 2, 64, 256), dual_dst_ctl=2, l2_cache_ctrl=0)
+                T.gemm(T.region(qb_1[0, 0], 1, 64, 128), T.region(k_l1[0, 0], 1, 512, 128), T.region(acc[0, 0], 2, 64, 512), T.bool(False), T.bool(True), 64, 512, 128, 0, T.bool(True), 0, 0, 0)
+                lg_1 = T.Buffer((64, 256), scope="shared.dyn")
+                T.ascend_copy(T.region(acc[0, 0], 1, 64, 512), T.region(lg_1[0, 0], 2, 64, 256), dual_dst_ctl=2, l2_cache_ctrl=0)
+# Metadata omitted. Use show_meta=True in script() method to show it.
+[ERROR] 2026-12-02-15:24:19 (PID:2241130, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception

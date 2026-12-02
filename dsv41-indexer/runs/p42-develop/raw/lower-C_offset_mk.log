@@ -1,0 +1,57 @@
+{"label": "C_offset_mk", "source": "/tmp/indexer-p40/sources/C_offset_mk.py", "sha256": "78533a3626b8a7d225bb1a7396bc6dcc145d69136450ebe4fa430bbe3fe9457e"}
+Traceback (most recent call last):
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p40/lower.py", line 40, in <module>
+    main()
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p40/lower.py", line 35, in main
+    artifact = tilelang.lower(prim, target="ascend")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/engine/lower.py", line 238, in lower
+    return lower_with_context(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/engine/lower.py", line 165, in lower_with_context
+    return _lower_with_context_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/engine/lower.py", line 190, in _lower_with_context_impl
+    codegen_mod = device_codegen(device_mod, context) if enable_device_compile else device_codegen_without_compile(device_mod, context)
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/engine/lower.py", line 106, in device_codegen_without_compile
+    return context.codegen_device(device_mod, compile_device=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/backend/module.py", line 221, in codegen_device
+    return self.module.codegen_device(mod, self.target, compile_device=compile_device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/backend/module.py", line 126, in codegen_device
+    return self.get_device_codegen(target).lower(mod, target, compile_device=compile_device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/backend/device_codegen.py", line 44, in lower
+    return build_func(mod, target)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/backend/device_codegen.py", line 21, in build
+    return run_codegen_with_instrumentation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/instrumentation/session.py", line 261, in run_codegen_with_instrumentation
+    return session.run_codegen(CodegenEvent(name=name, mod=mod, target=target), call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/instrumentation/session.py", line 110, in run_codegen
+    return wrapped()
+           ^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/backend/device_codegen.py", line 25, in <lambda>
+    lambda: tvm.ffi.get_global_func(global_func_name)(mod, target),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python/tvm_ffi/cython/function.pxi", line 968, in tvm_ffi.core.Function.__call__
+  File "<unknown>", line 0, in tvm::codegen::BuildTileLangAscendWithoutCompile(tvm::IRModule, tvm::Target)
+  File "<unknown>", line 0, in tvm::codegen::CodeGenTileLangAscend::AddFunction(tvm::tirx::PrimFunc const&)
+  File "<unknown>", line 0, in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::SeqStmtNode const*)
+  File "<unknown>", line 0, in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::SeqStmtNode const*)
+  File "<unknown>", line 0, in tvm::codegen::CodeGenTileLangAscend::VisitStmt_(tvm::tirx::SBlockNode const*)
+  File "<unknown>", line 0, in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::SeqStmtNode const*)
+  File "<unknown>", line 0, in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::ForNode const*)
+  File "<unknown>", line 0, in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::ForNode const*)
+  File "<unknown>", line 0, in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::SeqStmtNode const*)
+  File "<unknown>", line 0, in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::IfThenElseNode const*)
+  File "<unknown>", line 0, in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::SeqStmtNode const*)
+  File "<unknown>", line 0, in tvm::codegen::CodeGenTileLangAscend::VisitStmt_(tvm::tirx::SBlockNode const*)
+  File "<unknown>", line 0, in tvm::codegen::CodeGenTileLangAscend::VisitStmt_(tvm::tirx::AttrStmtNode const*)
+  File "/project/3rdparty/tvm/src/target/source/codegen_source_base.cc", line 55, in std::string tvm::codegen::CodeGenSourceBase::AllocVarID(const tvm::tirx::VarNode*)
+tvm.error.InternalError: Check failed: (!var_idmap_.count(v)) is false: Need input to be in SSA form dup sid
+[ERROR] 2026-12-02-14:51:42 (PID:2186020, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception

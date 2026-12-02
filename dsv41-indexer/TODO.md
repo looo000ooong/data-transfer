@@ -90,3 +90,7 @@ p38 已筛出可提升的候选，但交付尚未更新。
 - p41：`q_flat` 修复 P1 奇数行；`m_split_gm` P2 −7.4% / P3 −6.4%；
   AIV 对屏障可移除；`m_split_ub` P2 237.0 / P3 458.0 µs（对 q_flat −15%/−17%）；
   `scatter_indices` 在 P4–P8 中性。
+- p42：审计确认只有 `k_l1` 双缓冲、AIC 空 top-k 循环、Fixpipe 等 AIV 返槽；
+  隔离空循环被编译器挡住（`dup sid` / manual 模式）；用组件计时证明剩余成本是
+  AIV 向量工作量（P2 topk 暴露 52%、P3 43%）；2 个 C→V 槽超 L0C 预算。
+  本轮无新候选。
