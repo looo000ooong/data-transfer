@@ -502,3 +502,17 @@
   `Source,PCSampling` 为空（无 kernel 数据）。
 - 结论：p54 不采用，保留 p50_hist_register。
 - 证据：`runs/p54-develop/`、`ROUND_p54.md`
+
+## E33（p55-develop，独立选择器横向 max 规约）
+
+- 来源：`todo/p55/README.md`；把融合选择器的 lane-wise max 移植到独立 top-k
+  的 UB 常驻分支：扫描内 `vmax(macc, x)`，循环后一次 `vcmax(macc)`。
+- 精度：P1–P8 与 ties（并列 + 64 边界）全过。
+- 计时：P5 23.79 vs 23.58（+0.86%）、P7 21.75 vs 21.79（−0.22%）；
+  P1–P4/P6/P8 在噪声内。P5 首轮 51.7/51.4、P7 32.3/31.5 为设备争用。
+- ASC：`vmax` 在循环内、`vcmax` 在循环后；P7 横向规约 512→1 次。
+- 设备 trace：P5 busy 9.29/span 90.40（score 6.11/6.09 + topk 3.18）；
+  P7 busy 16.42/span 89.91（topk 10.27）。
+- 结论：横向规约不是 P5/P7 的瓶颈；P5 差距主要是 launch/host 间隔。
+  p55 不采用，保留 p50_hist_register。
+- 证据：`runs/p55-develop/`、`ROUND_p55.md`

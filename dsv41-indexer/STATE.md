@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p54-develop 完成——epilogue unroll4 回退、双链中性，保留 p50_hist_register
+- 当前阶段：p55-develop 完成——横向 max 规约中性，P5 差距在 launch 间隔；保留 p50_hist_register
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -190,4 +190,16 @@
   AIV vec 0.682、scalar 0.103、MTE2 0.130、MTE3 0.075；
   AIC/AIV 平均活跃 426.2/429.9 µs，几乎完全重叠。
 - `Source,PCSampling` 本轮为空（无 kernel 数据），阶段归因用 PipeTimeline。
+- **保留 `p50_hist_register` 为当前最优。**
+
+## p55 追加
+
+- `p55_decode_lane_max` P1–P8 与 ties 精度全过。
+- 性能中性：P5 23.79 vs 23.58（+0.86%）、P7 21.75 vs 21.79（−0.22%）；
+  P1–P4/P6/P8 在噪声内。
+- ASC 确认扫描内只有 `vmax(macc, x)`、循环后单次 `vcmax(macc)`；
+  P7 的 512 次横向规约降为 1 次，但设备段未变。
+- 设备 trace：P5 busy 9.29/span 90.40（score 6.11/6.09 + topk 3.18）；
+  P7 busy 16.42/span 89.91（topk 10.27）。
+- P5 的差距主要是 launch/host 间隔（span−busy ≈ 81 µs），不是 top-k 本体。
 - **保留 `p50_hist_register` 为当前最优。**

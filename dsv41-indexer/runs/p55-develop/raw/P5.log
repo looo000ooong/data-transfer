@@ -1,0 +1,22 @@
+{"label": "p50_hist_register", "source": "/tmp/indexer-p55/sources/p50_hist_register.py", "sha256": "c295b7f0c99f6933fa7736808b85864899aaa03da33a8daa2a3c60bc518cf1a7"}
+{"label": "p55_decode_lane_max", "source": "/tmp/indexer-p55/sources/p55_decode_lane_max.py", "sha256": "8d5c82107eafcdbebcc98381c531d1131df91efc222de45d185f6b1d537e4a84"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 21:30:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 21:30:27  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-02 21:30:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 21:30:38  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P5", "variant": "p50_hist_register", "correctness": "pass"}
+2026-12-02 21:30:38  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-02 21:30:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 21:30:49  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P5", "variant": "p55_decode_lane_max", "correctness": "pass"}
+{"case": "P5", "variant": "p50_hist_register", "p50_us": 59.440103359520435, "p90_us": 83.7245024740696, "samples_us": [83.7245024740696, 66.43361411988735, 62.17921618372202, 56.70099053531885, 55.30801136046648, 51.10260099172592], "calls_per_sample": 10, "warmup": 3}
+{"case": "P5", "variant": "p55_decode_lane_max", "p50_us": 59.91784855723381, "p90_us": 71.45409472286701, "samples_us": [71.45409472286701, 69.44509223103523, 61.810691840946674, 58.02500527352095, 53.189718164503574, 53.25479432940483], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P5", "cann_amort_us": 18.50880216807127}

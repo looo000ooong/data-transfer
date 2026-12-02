@@ -1,0 +1,28 @@
+{
+  "round": "p55",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p50_hist_register",
+    "source": "runs/p50-develop/sources/p50_hist_register.py",
+    "note": "lane-wise max is neutral; P5 gap is launch/host span"
+  },
+  "correctness": {
+    "p55_decode_lane_max": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "ties": "pass"}
+  },
+  "timing_us": {
+    "P1": {"control": 14.57, "candidate": 14.67, "cann": 21.62, "ratio": 1.48},
+    "P2": {"control": 230.53, "candidate": 230.15, "cann": 217.11, "ratio": 0.942},
+    "P3": {"control": 440.53, "candidate": 440.35, "cann": 394.83, "ratio": 0.896},
+    "P4": {"control": 37.43, "candidate": 36.94, "cann": 18.83, "ratio": 0.503, "contention": true},
+    "P5": {"control": 23.58, "candidate": 23.79, "cann": 18.82, "ratio": 0.798},
+    "P6": {"control": 21.59, "candidate": 21.60, "cann": 19.88, "ratio": 0.921},
+    "P7": {"control": 21.79, "candidate": 21.75, "cann": 19.88, "ratio": 0.912},
+    "P8": {"control": 21.93, "candidate": 21.76, "cann": 21.66, "ratio": 0.988}
+  },
+  "device_trace_us": {
+    "P5": {"busy": 9.29, "span": 90.40, "score": [6.11, 6.09], "topk": 3.18, "topk_start": 87.22},
+    "P7": {"busy": 16.42, "span": 89.91, "score": [6.16, 6.14], "topk": 10.27, "topk_start": 79.64}
+  },
+  "asc_evidence": "vmax in scan loop, single vcmax after loop; P5/P7"
+}

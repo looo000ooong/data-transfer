@@ -1,0 +1,7 @@
+{"label": "p55_decode_lane_max", "source": "/tmp/indexer-p55/sources/p55_decode_lane_max.py", "sha256": "8d5c82107eafcdbebcc98381c531d1131df91efc222de45d185f6b1d537e4a84"}
+2026-12-02 21:33:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 21:34:12  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"variant": "p55_decode_lane_max", "context": 2048, "rows": 112, "correctness": "pass"}
+2026-12-02 21:34:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 21:34:23  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"variant": "p55_decode_lane_max", "context": 32768, "rows": 8, "correctness": "pass"}
