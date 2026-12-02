@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p43-develop 完成——统一候选 hybrid 快速验证
+- 当前阶段：p44-develop 完成——分形状验证融合收益（P1 未落地、P4/P5 融合不可行）
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -53,3 +53,16 @@
 - P4/P5 的 3x 是 p41 变体集缺 decode 快路径造成的假象，已排除。
 - p42 的组件相减（topk 暴露 52%/43%）作废。
 - 待办：msprof 设备区间并集与逐 kernel 映射尚未采集。
+
+## p44 追加
+
+- P1 恒等输出未落地：torch 版 46.53 µs（比 hybrid 25.98 慢 79%）；
+  TileLang 恒等 kernel 撞 `ScalarDcacheBypass` 向量 store 与 SIMD_VF 禁 GM 访问；
+  in-kernel 写索引还需 `sid` 感知的列分片。
+- P4/P5 短 decode 融合不可行：P4 launch `argsSize 0`，P5 结果全错；
+  `_fused_kernel` 假设 `rows_per_tile=qg*gpt` 且 `rows_per_batch>1`。
+- P2/P3 保留 m_split_ub（237.62/459.81 µs）；P6–P8 保留长 decode 分片。
+- 设备时间未采完：msprof 可运行但 MSTX 未绑定、首 launch 命中 Cast kernel、
+  `--kernel-name=main_kernel` 未命中、10 launch 超时。
+- 统一候选仍是 p43 hybrid；性能比 P1 0.82、P2 0.91、P3 0.88、P4 0.91、
+  P5 1.00、P6 0.90、P7 0.95、P8 0.91。

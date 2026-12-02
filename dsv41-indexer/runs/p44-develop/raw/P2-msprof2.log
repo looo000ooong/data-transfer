@@ -1,0 +1,68 @@
+=================================================================
+                   >>>>>   MindStudio   <<<<<
+    THE END-TO-END TOOLCHAIN TO UNLEASH HUAWEI ASCEND COMPUTE
+=================================================================
+
+[W1202 16:41:50.000327303 FunctionLoader.cpp:44] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+ninja: no work to do.
+[WARN]  Currently, the root permission is used, which is unrecommended. Please ensure the security of the execution environment and programs.
+[INFO]  Op profiling analysis start.
+[INFO]  Running device task: DeviceProf
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+[2026-12-02 16:41:55] [2434357] [ProfDataCollect.cpp:1296] [INFO] Warm Up enabled. times:5
+[2026-12-02 16:41:58] [2434357] [ProfTask.cpp:788] [WARN] InstrProf channel 12 (core0.veccore0) has data loss
+[2026-12-02 16:42:03] [2434357] [ProfTask.cpp:788] [WARN] InstrProf channel 13 (core0.veccore1) has data loss
+[2026-12-02 16:42:11] [2434357] [ProfTask.cpp:788] [WARN] InstrProf channel 15 (core1.veccore0) has data loss
+[2026-12-02 16:42:14] [2434357] [ProfTask.cpp:788] [WARN] InstrProf channel 16 (core1.veccore1) has data loss
+[2026-12-02 16:42:32] [2434357] [ProfTask.cpp:788] [WARN] InstrProf channel 21 (core3.veccore0) has data loss
+[2026-12-02 16:42:36] [2434357] [ProfTask.cpp:788] [WARN] InstrProf channel 22 (core3.veccore1) has data loss
+[2026-12-02 16:42:43] [2434357] [ProfTask.cpp:788] [WARN] InstrProf channel 24 (core4.veccore0) has data loss
+[2026-12-02 16:42:46] [2434357] [ProfTask.cpp:788] [WARN] InstrProf channel 25 (core4.veccore1) has data loss
+[2026-12-02 16:42:49] [2434357] [ProfDataCollect.cpp:1259] [INFO] Start profiling on device 0, kernel: Cast_b2717900ea7de2d41ea9c63d23aa269b_high_performance_0
+[2026-12-02 16:42:49] [2434357] [ProfDataCollect.cpp:1296] [INFO] Warm Up enabled. times:5
+[2026-12-02 16:42:49] [2434357] [ProfConfig.cpp:83] [WARN] Some sub block may lose dynamic instrumentation data because sub blocks exceeding 108.
+{"case": "P2", "source": "/tmp/indexer-p43/sources/hybrid.py", "sha256": "b0992d459b296132c610314bfdedae08eb827481c0adb234399559ac1aa34938", "cann": false, "warmup": 3}
+{"case": "P2", "outputs": [[4096, 512], [4096, 512]]}
+[INFO]  Profiling running finished. All task success.
+[INFO]  Start analyze kernel on device: device0, kernel: Cast_b2717900ea7de2d41ea9c63d23aa269b_high_performance_0, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Save profiling data with metric [ArithmeticUtilization] success.
+[INFO]  Save profiling data with metric [L2Cache] success.
+[INFO]  Save profiling data with metric [Memory] success.
+[INFO]  Save profiling data with metric [ResourceConflictRatio] success.
+[INFO]  Save profiling data with metric [MemoryL0] success.
+[INFO]  Save profiling data with metric [MemoryUB] success.
+[INFO]  Occupancy Summary Report:
+
+	1) vector0, vector1 of core[6,10,14,15,19,20,21], vector0 of core[17,23], vector1 of core[0,3,5] take more time than other vector cores.
+	2) vector1 of core[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26] write/read more data than other vector cores.
+	3) vector0, vector1 of core[21,22], vector0 of core[2,4,6,7,12,19,24,26], vector1 of core[9,10,13,18,20,25] cache hit rate lower than other vector cores.
+
+[INFO]  RoofLine Summary Report:
+
+	latency bound:compute caused
+
+[INFO]  Performance Summary Report:
+
+	1) MTE2 bandwidth utilization lower than 80% when active.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: Cast_b2717900ea7de2d41ea9c63d23aa269b_high_performance_0
+	Op Type: vector
+	Task Duration(us): 27.757000
+	Block Dim: 56
+	Mix Block Dim: 
+	Device Id: 0
+	Pid: 2434357
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Profiling results saved in /tmp/indexer-p43/P2-diag2/OPPROF_20261202164150_EYEHEARNOCGLJQYP
+[INFO]  Profiling data parse finished.
+[INFO]  Op profiling finish. Welcome to next use.

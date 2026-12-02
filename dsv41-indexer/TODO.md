@@ -117,3 +117,12 @@ p38 已筛出可提升的候选，但交付尚未更新。
   的设备时间，确认 Python 摊销与设备时间的偏差。
 - P4/P5 若设备时间仍接近 1.0x，则不做 decode 专用融合；P1 若第二次 launch/
   物理补齐占主导，再做 `C<=K` 单 kernel。
+
+## p44 之后
+
+- P1 恒等输出：需要先在 `_score_kernel_big` 的 `dual_copy` 列分片里拿到 `sid`
+  （或改 MixedKernel），才能在 epilogue 直接写升序索引；torch 版更慢，不要用。
+- P4/P5：融合 kernel 不支持 `S=1`；若要 decode 融合，需要独立的 decode 特化，
+  不要靠放宽分派。
+- 设备时间：先用完整调用 trace 确认真实 kernel 名与 launch 序号，再用
+  `--kernel-name`/skip 精确选择；MSTX 在本机不可用。

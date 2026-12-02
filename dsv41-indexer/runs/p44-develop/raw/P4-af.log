@@ -1,0 +1,40 @@
+{"label": "hybrid_allfused", "source": "/tmp/indexer-p43/sources/hybrid_allfused.py", "sha256": "dc4174ac3ef654e51b46d53c711b9c5298c934512e3255d3f366d32f78d4a4b3"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 16:13:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 16:14:00  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+Traceback (most recent call last):
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p43/../p40/validate.py", line 77, in <module>
+    main(Path(sys.argv[1]), sys.argv[2], *sys.argv[3:])
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p43/../p40/validate.py", line 66, in main
+    idx, val = fn()
+               ^^^^
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p43/../p40/validate.py", line 52, in <lambda>
+    fn = lambda mod=mod: mod.indexer_fwd_v41_topk(q[0], single_keys, weights[0], lens[0], topk=k_count)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/indexer-p43/sources/hybrid_allfused.py", line 1215, in indexer_fwd_v41_topk
+    ix, val = _paired(q[None], k[None], weights[None], compress_lens)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/indexer-p43/sources/hybrid_allfused.py", line 1200, in _paired
+    _fused_kernel(m, n, 512, cap=2048, rows_per_batch=rows)(
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/jit/kernel.py", line 222, in __call__
+    return self.torch_function(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/jit/adapter/tvm_ffi.py", line 339, in func
+    executable(*tensor_list)
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/tilelang/3rdparty/tvm/python/tvm/runtime/executable.py", line 46, in __call__
+    return self.jit().main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python/tvm_ffi/cython/function.pxi", line 968, in tvm_ffi.core.Function.__call__
+  File "/project/src/ascend/runtime/ascend_module.cc", line 507, in void tvm::ascend::AscendWrappedFunc::operator()(tvm::ffi::PackedArgs, tvm::ffi::Any*, void*, size_t) const
+RuntimeError: aclrtLaunchKernelWithHostArgs failed for main_kernel with ACL error 107000, grid=28, dyn_ubuf_bytes=0: [PID: 2355424] 2026-12-02-16:14:00.802.578 Invalid_Argument(EE1003): Operator parameter verification failed because value 0 for parameter argsInfo->argsSize is invalid. Expected value: not equal to 0.
+        Solution: 1. Check the input parameter range of the function. 2. Check the function invocation relationship.
+TraceBack (most recent call last):
+        The argument is invalid. Reason: rtsLaunchKernelWithHostArgs execution failed.
+
+[ERROR] 2026-12-02-16:14:02 (PID:2355424, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception

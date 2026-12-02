@@ -307,3 +307,25 @@
   不同布局/工作分配不可相减。
 - 待办：msprof 设备区间并集、逐 kernel 映射、PipeTimeline 尚未采集。
 - 证据：`runs/p43-develop/`（sources、raw、RESULT、summary）、`ROUND_p43.md`
+
+## E22（p44-develop，分形状验证融合收益）
+
+- 来源：`todo/p44/README.md`。
+- P1 恒等输出（C=K=256）：
+  - torch `arange + where` 跳过 `topk_tl`：精度 pass，46.53 µs（hybrid 25.98，慢 79%）。
+  - TileLang 恒等 kernel：`T.Parallel` 向量 store 触发
+    `ScalarDcacheBypass: vector-valued buffer store not implemented`；
+    `SIMD_VF` 内读 GM `cl` 被拒；`cl` 搬 UB 后 `vsts` 到 UB 仍触发同一 pass。
+  - 根因：P1 走 `_score_kernel_big`，epilogue 用 `dual_copy` 按列分片给两个 AIV，
+    写索引需要 `sid` 感知的列基址，而 `T.Kernel` 没有 `sid`。
+- P4/P5 短 decode 融合（`hybrid_allfused.py`，n=2048/topk=512 全走 `_paired`）：
+  - P2/P3 pass（236.78/460.32 µs）；
+  - P4（B=1,S=1）launch 失败 `argsSize is invalid (0)`；
+  - P5（B=16,S=1）结果全错（512/512 mismatch，max abs 96.3）。
+  - 原因：`_fused_kernel` 行布局假设 `rows_per_tile=qg*gpt`、`rows_per_batch>1`。
+- 设备时间：`msprof op` 无 MSTX 可运行，但 `--launch-count=1` 命中预处理
+  `Cast` kernel（27.76 µs，56 blocks）；`--kernel-name=main_kernel` 未命中；
+  `--launch-count=10` 280 s 超时。设备区间并集尚未完成。
+- 统一候选仍为 p43 `hybrid`；性能比 P1 0.82、P2 0.91、P3 0.88、P4 0.91、
+  P5 1.00、P6 0.90、P7 0.95、P8 0.91。
+- 证据：`runs/p44-develop/`、`ROUND_p44.md`

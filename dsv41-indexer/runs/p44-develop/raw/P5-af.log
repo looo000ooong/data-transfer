@@ -1,0 +1,25 @@
+{"label": "hybrid_allfused", "source": "/tmp/indexer-p43/sources/hybrid_allfused.py", "sha256": "dc4174ac3ef654e51b46d53c711b9c5298c934512e3255d3f366d32f78d4a4b3"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 16:14:09  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 16:14:19  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+Traceback (most recent call last):
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p43/../p40/validate.py", line 77, in <module>
+    main(Path(sys.argv[1]), sys.argv[2], *sys.argv[3:])
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p43/../p40/validate.py", line 67, in main
+    probe.check_topk(expected, lengths.reshape(-1),
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p37/probe.py", line 64, in check_topk
+    torch.testing.assert_close(vals[row, :count], logits[row, actual], atol=1e-5, rtol=1e-5)
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/torch/testing/_comparison.py", line 1631, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 512 / 512 (100.0%)
+Greatest absolute difference: 96.29191589355469 at index (8,) (up to 1e-05 allowed)
+Greatest relative difference: 5.101253032684326 at index (251,) (up to 1e-05 allowed)
+[ERROR] 2026-12-02-16:14:21 (PID:2355800, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception

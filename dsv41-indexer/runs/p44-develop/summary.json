@@ -1,0 +1,11 @@
+{
+  "round": "p44",
+  "tilelang_commit": "f31c019d",
+  "device": "162 ASCEND_RT_VISIBLE_DEVICES=3",
+  "p1_identity": {"status": "not landed", "torch_p50_us": 46.53, "hybrid_p50_us": 25.98, "blocker": "ScalarDcacheBypass vector store / SIMD_VF GM access / missing sid in big kernel"},
+  "p4_p5_fusion": {"status": "infeasible", "P4": "launch argsSize 0", "P5": "wrong values 512/512"},
+  "p2_p3": {"status": "keep m_split_ub", "P2_us": 237.62, "P3_us": 459.81},
+  "p6_p8": {"status": "keep long decode sharding"},
+  "device_time": {"status": "not completed", "msprof_runs": true, "mstx": "not bound", "first_launch": "Cast kernel 27.76us", "kernel_name_filter": "main_kernel not matched", "launch_count_10": "timeout 280s"},
+  "performance_ratio_cann_over_ours": {"P1": 0.82, "P2": 0.91, "P3": 0.88, "P4": 0.91, "P5": 1.00, "P6": 0.90, "P7": 0.95, "P8": 0.91}
+}
