@@ -1,0 +1,40 @@
+score_fma score -> /tmp/indexer-p38-01/run-20261201-202856/score_fma-score.txt
+pass
+score_fma e2e -> /tmp/indexer-p38-01/run-20261201-202856/score_fma-e2e.txt
+pass
+score_unroll score -> /tmp/indexer-p38-01/run-20261201-202856/score_unroll-score.txt
+pass
+score_unroll e2e -> /tmp/indexer-p38-01/run-20261201-202856/score_unroll-e2e.txt
+pass
+topk_cap topk -> /tmp/indexer-p38-01/run-20261201-202856/topk_cap-topk.txt
+pass
+topk_cap e2e -> /tmp/indexer-p38-01/run-20261201-202856/topk_cap-e2e.txt
+pass
+topk_max topk -> /tmp/indexer-p38-01/run-20261201-202856/topk_max-topk.txt
+pass
+topk_max e2e -> /tmp/indexer-p38-01/run-20261201-202856/topk_max-e2e.txt
+pass
+topk_fill topk -> /tmp/indexer-p38-01/run-20261201-202856/topk_fill-topk.txt
+pass
+topk_fill e2e -> /tmp/indexer-p38-01/run-20261201-202856/topk_fill-e2e.txt
+pass
+topk_indices topk -> /tmp/indexer-p38-01/run-20261201-202856/topk_indices-topk.txt
+pass
+topk_indices e2e -> /tmp/indexer-p38-01/run-20261201-202856/topk_indices-e2e.txt
+exit 1
+topk_copy topk -> /tmp/indexer-p38-01/run-20261201-202856/topk_copy-topk.txt
+pass
+topk_copy e2e -> /tmp/indexer-p38-01/run-20261201-202856/topk_copy-e2e.txt
+pass
+topk_combined topk -> /tmp/indexer-p38-01/run-20261201-202856/topk_combined-topk.txt
+pass
+topk_combined e2e -> /tmp/indexer-p38-01/run-20261201-202856/topk_combined-e2e.txt
+pass
+mixed score -> /tmp/indexer-p38-01/run-20261201-202856/mixed-score.txt
+pass
+mixed e2e -> /tmp/indexer-p38-01/run-20261201-202856/mixed-e2e.txt
+pass
+signed_torch contract -> /tmp/indexer-p38-01/run-20261201-202856/signed_torch-contract.txt
+pass
+signed_tilelang contract -> /tmp/indexer-p38-01/run-20261201-202856/signed_tilelang-contract.txt
+pass

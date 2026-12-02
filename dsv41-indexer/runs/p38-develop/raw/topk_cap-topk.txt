@@ -1,0 +1,23 @@
+{"mode": "topk", "torch": "2.13.0+cpu", "torch_npu": "2.13.0.rc1", "seed": 37}
+{"label": "p36", "source": "/tmp/indexer-p38-01/sources/p37.py", "sha256": "00607cd69cbbe7cb50025fc80d5e85bff298497d07f21b13f43aca7385e40357"}
+{"label": "candidate", "source": "/tmp/indexer-p38-01/sources/topk_cap.py", "sha256": "880e5d0a071fcd1da8758f8a1ab2d04598aadf6a9cac84b07918b2624ecbc5bd"}
+2026-12-01 20:34:27  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:34:42  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-01 20:34:42  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:34:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "p36", "correctness": "pass"}
+2026-12-01 20:34:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:35:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-01 20:35:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:35:25  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "candidate", "correctness": "pass"}
+{"case": "P2", "variant": "p36", "p50_us": 123.83169960230589, "p90_us": 124.28939808160067, "samples_us": [126.7248997464776, 124.28939808160067, 123.78960382193327, 123.78559913486242, 124.26329776644707, 123.51919431239367, 123.39798267930746, 123.98490216583014, 123.87379538267851, 123.77561070024967], "calls_per_sample": 10, "warmup": 5}
+{"case": "P2", "variant": "candidate", "p50_us": 130.04495995119214, "p90_us": 130.50560373812914, "samples_us": [130.54069131612778, 130.26830274611712, 129.9818977713585, 130.1080221310258, 130.50560373812914, 130.2993856370449, 129.709392786026, 129.95481956750154, 129.77749574929476, 129.6493923291564], "calls_per_sample": 10, "warmup": 5}
+2026-12-01 20:35:26  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:35:41  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p36", "correctness": "pass"}
+2026-12-01 20:35:42  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:35:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "candidate", "correctness": "pass"}
+{"case": "P3", "variant": "p36", "p50_us": 244.94018871337175, "p90_us": 245.22359017282724, "samples_us": [245.91658730059862, 244.85508911311626, 245.22359017282724, 244.93718519806862, 244.90209762006998, 244.98030543327332, 244.32828649878502, 245.07639463990927, 244.9431922286749, 244.88011840730906], "calls_per_sample": 10, "warmup": 5}
+{"case": "P3", "variant": "candidate", "p50_us": 257.0988959632814, "p90_us": 257.3668025434017, "samples_us": [257.3668025434017, 257.151504047215, 257.1505028754473, 257.0573939010501, 257.4929967522621, 256.60269893705845, 257.116393186152, 257.07841850817204, 256.976205855608, 257.0813987404108], "calls_per_sample": 10, "warmup": 5}
