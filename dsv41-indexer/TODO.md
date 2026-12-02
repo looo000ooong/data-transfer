@@ -177,9 +177,15 @@ p38 已筛出可提升的候选，但交付尚未更新。
   与 selector 对应到同一构建，优先优化实测关键段。
 - P4/P5/P6：注意设备噪声，复测确认；P4/P5 设备已优于 CANN，避免牺牲 K 分片并行。
 
-## p49 待上板
+## p49 试验计划
 
 - [p49 实测说明](todo/p49/README.md) 保留 p48 的 P1 专用入口作为交付候选。
 - P2/P3 将 lengths 打包替换为原始 int32 的 M-split 短搬运，再隔离测试 UB 尾向量屏蔽条件。分别用干净 trace 量化调用和混合核开销。
 - P3 单独采集带 `-g` 的 InstrTimeline 或 Source/PCSampling，把 AIV 向量和等待映射到 epilogue 与 selector。
 - P4–P8 保留各自 decode 路径并全量回归。P4/P5/P6 慢样本需交错复测，若仍出现则采完整调用证据。
+
+## p49 回传与 p50 待上板
+
+- p49 的 P2/P3 4B lengths 路径精度失败，继续使用 P1–P8 全过的 `p48_control`。WSL 上两路 AIV 读取的行与写回行对应，工作机根因需要当次 ASC 才能判定。
+- [p50 实测说明](todo/p50/README.md) 用原打包路径隔离测试 P2/P3 尾向量条件，并测试直方图缩放因子在寄存器复用，后者覆盖 P2–P8。
+- P3 的 InstrTimeline 用正确的 packed 控制采集，独立取 C/V PipeTimeline；P6/P8 分别采独立 top-k 和完整调用，P1–P8 同轮精度与延迟回归。
