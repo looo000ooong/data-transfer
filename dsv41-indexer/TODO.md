@@ -195,3 +195,9 @@ p38 已筛出可提升的候选，但交付尚未更新。
 - p50 的 histogram register 版本全 8 例精度通过，P2 −2.76%、P3 −3.64%。P4 的墙钟与 P6 的比值遇到设备争用，保留原始样本并续测。
 - [p51 实测说明](todo/p51/README.md) 以该版本为同轮对照，逐项测试 refinement 的 VF 合并与缩放复用，覆盖 P1–P8。
 - P3 把截断的 InstrTimeline 用 PCSampling 和独立 PipeTimeline 补齐；P6–P8 同轮区分 top-k 设备时间与启动间隔。
+
+## p51 回传与 p52 待上板
+
+- p51 两条 refinement 合并候选全 8 例精度通过，P2/P3 无收益。继续用 p50 histogram register 作为同轮对照。
+- [p52 实测说明](todo/p52/README.md) 将候选值缓冲的全量清零改为尾向量掩码清零。覆盖融合与独立 top-k，验证并列、64 槽边界及全部 P1–P8。
+- P3 继续补采 C/V 归因。P6–P8 优先比较独立 top-k 时间，完整调用另报设备 busy 和 span。
