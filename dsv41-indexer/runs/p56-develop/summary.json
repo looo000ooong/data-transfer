@@ -23,5 +23,11 @@
   "device_trace_us": {
     "P4_control": {"busy": 5.44, "span": 77.59, "score": [2.73, 2.70], "topk": 2.72, "topk_start": 74.88},
     "P4_n128": {"busy": 5.80, "span": 82.27, "score": [2.96, 2.93], "topk": 2.84, "topk_start": 79.43}
+  },
+  "p5_launch": {
+    "wrapped_us": 23.31, "prepared_us": 10.12,
+    "wrapped_device_us": [6.105, 3.624], "prepared_device_us": [6.552, 3.581],
+    "device_total_us": [9.73, 10.13],
+    "conclusion": "P5 gap is host preparation/submission; reusable workspace could approach 10.1 us"
   }
 }

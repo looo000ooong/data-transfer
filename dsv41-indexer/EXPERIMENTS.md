@@ -527,3 +527,7 @@
   更多 block 的并行收益被 Q/weights 读取和固定开销抵消。
 - 结论：P4 保留 256 列 tile，不进入 64 列/28 核第二阶段。
 - 证据：`runs/p56-develop/`、`ROUND_p56.md`
+
+- P5 提交开销诊断：wrapped 23.31 µs vs prepared 10.12 µs；设备段
+  9.73 vs 10.13 µs，差距全在 host 准备/提交；正式路径复用 workspace
+  后有接近 10.1 µs（约 1.86×）的潜力。

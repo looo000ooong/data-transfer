@@ -1,0 +1,28 @@
+{"label": "p50_hist_register", "source": "/tmp/indexer-p56/sources/p50_hist_register.py", "sha256": "c295b7f0c99f6933fa7736808b85864899aaa03da33a8daa2a3c60bc518cf1a7"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P5", "variant": "wrapped", "correctness": "pass"}
+{"case": "P5", "variant": "prepared", "correctness": "pass"}
+{"case": "P5", "variant": "wrapped", "p50_us": 23.311172844842076, "p90_us": 23.566349409520626, "samples_us": [24.081591982394457, 23.503752890974283, 23.468653671443462, 23.389048874378204, 23.217801935970783, 23.566349409520626, 23.16276077181101, 23.23329681530595, 23.023993708193302, 23.12564756721258], "calls_per_sample": 20, "warmup": 5}
+{"case": "P5", "variant": "prepared", "p50_us": 10.12191642075777, "p90_us": 10.167749132961035, "samples_us": [10.067597031593323, 10.104640386998653, 10.225304868072271, 10.128191206604242, 10.155246127396822, 10.115641634911299, 10.167749132961035, 10.00699121505022, 10.155746713280678, 10.00755000859499], "calls_per_sample": 20, "warmup": 5}
+[2026-12-02 21:56:53] [WARNING] [2748752] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 21:56:53] [WARNING] [2748752] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 21:56:53] [WARNING] [2748752] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-02 21:56:54] [INFO] [2749057] profiler.py: Start parsing profiling data in sync mode at: /tmp/indexer-p56/P5-launch/wrapped/ubuntu162_2748752_20261202215653794_ascend_pt
+|/[2026-12-02 21:56:56] [ERROR] [2749057] profiler.py: Failed to get acl to npu flow events. For details, please check the logs at: /tmp/indexer-p56/P5-launch/wrapped/ubuntu162_2748752_20261202215653794_ascend_pt/logs
+-[2026-12-02 21:56:56] [INFO] [2749075] profiler.py: CANN profiling data parsed in a total time of 0:00:02.013626
+\[2026-12-02 21:56:57] [INFO] [2749057] profiler.py: All profiling data parsed in a total time of 0:00:03.286419
+[2026-12-02 21:56:58] [WARNING] [2748752] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 21:56:58] [WARNING] [2748752] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 21:56:58] [WARNING] [2748752] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-02 21:56:59] [INFO] [2749457] profiler.py: Start parsing profiling data in sync mode at: /tmp/indexer-p56/P5-launch/prepared/ubuntu162_2748752_20261202215658454_ascend_pt
+|/-[2026-12-02 21:57:01] [ERROR] [2749457] profiler.py: Failed to get acl to npu flow events. For details, please check the logs at: /tmp/indexer-p56/P5-launch/prepared/ubuntu162_2748752_20261202215658454_ascend_pt/logs
+\[2026-12-02 21:57:02] [INFO] [2749474] profiler.py: CANN profiling data parsed in a total time of 0:00:03.019279
+|[2026-12-02 21:57:03] [INFO] [2749457] profiler.py: All profiling data parsed in a total time of 0:00:04.300535
+[WARN]FormatFeatureList,feature_mgr.cpp:59:Do not support feature: AICORE_SHAPE, log is: It not support feature: AICORE_SHAPE!
+[WARN]FormatFeatureList,feature_mgr.cpp:59:Do not support feature: AICORE_SHAPE, log is: It not support feature: AICORE_SHAPE!
