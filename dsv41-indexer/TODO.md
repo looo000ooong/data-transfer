@@ -3,6 +3,10 @@
 按收益/风险排序。当前交付：`delivery/indexer_fwd_v41.py`（p37，P1–P8 0.63–0.87x）。
 p38 已筛出可提升的候选，但交付尚未更新。
 
+## 当前轮 p43
+
+[统一候选和实卡测量任务](todo/p43/README.md)。先用修复后的交付路径与 p41 M-split UB 组合，统一 P1–P8 的独立正确性和完整设备时间。再用 msprof 逐段确认短 prefill、长 prefill 与 decode 的关键路径。p42 跨轮组件相减得到的 top-k 暴露比例退出决策依据。
+
 ## 当前轮 p41
 
 任务、候选生成和上板命令见 [p41 执行说明](todo/p41/README.md)。

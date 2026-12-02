@@ -25,7 +25,7 @@ def reference(q, k, weights):
 def main(src, case, *names):
     names = names or (["B_fix", "C_offset"] if case in ("P2", "P3") else ["B_fix"])
     mods = {name: probe.load(src / f"{name}.py", name) for name in names}
-    sys.modules["indexer_fwd_v41"] = mods["B_fix"]
+    sys.modules["indexer_fwd_v41"] = mods[names[0]]
     sys.path.insert(0, str(PROJECT / "bench"))
     import bench_spec as spec
 
@@ -52,7 +52,7 @@ def main(src, case, *names):
             fn = lambda mod=mod: mod.indexer_fwd_v41_topk(q[0], single_keys, weights[0], lens[0], topk=k_count)
         else:
             fn = lambda mod=mod: mod.indexer_fwd_v41_topk_batched(q, keys, weights, lens, topk=k_count)
-        if case in ("P2", "P3") and name in ("C_offset", "m_split_gm"):
+        if case in ("P2", "P3") and name in ("C_offset", "m_split_gm", "hybrid"):
             packed = lens.reshape(-1, 1).expand(-1, 64).contiguous()
             scratch = torch.empty((b*s, n), device=q.device, dtype=torch.float32)
             idx = torch.empty((b*s, k_count), device=q.device, dtype=torch.int32)
