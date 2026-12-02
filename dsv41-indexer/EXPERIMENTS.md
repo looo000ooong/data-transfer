@@ -209,3 +209,31 @@
   `/home/w00933195/p39-sim.tar.gz`（sha256 `8f24dc6d…`），含 B/C/B_fix/C_fix、
   trace 驱动、解析脚本、README。
 - 证据：`runs/p39-develop/`（sources、raw 日志、validate_P2/P3）、`ROUND_p39.md`
+
+## E18（p40-develop，显式 offset 与 CV 流水）
+
+- 来源：`todo/p40/README.md` + `run.py` / `lower.py` / `validate.py`
+- 对照：`B_fix`（p39 融合 + AIV 对屏障）；`C_fix` = 外层 `T.Pipelined(2)`；
+  `C_offset` = `C_fix` + `annotations={"enable_offset": True}`
+- 构建：162，TileLang `f31c019d`（不是 WSL 的 `dceeb35e`）
+- Lowering：
+  - `C_offset` 成功生成设备代码；AutoSchedule 把 score(`kt`) 放 stage 1、
+    topk(`rnd`) 放 stage 2；`C_fix` 只有 `num_stages`、无 offset，未重排。
+  - LowerScheduledTIR：`for slot in T.serial(4, enable_offset=True)`；
+    `if slot-2>=0` 做 topk、`if slot<2` 为 prologue、`if 1<=slot<3` 做 score；
+    组索引 `(slot-1)`/`(slot-2)`。
+  - `tl.manual_multi_buffer = {k_l1.data: 2}`：只有 K 的 L1 双缓冲；
+    `a_ub`/`lg`/`ob`/`length_pair` 等均 1 版。
+  - InsertSync 未拒绝；告警 `flag MTE3->MTE2: reverse ordering too loose to bound
+    flag reuse`；显式 mode-1 AIV 对屏障保留在 score stage 末尾。
+- 正确性/计时（p50）：
+  P2 B_fix 279.12 / C_offset 279.77 µs（+0.24%）；P3 552.19 / 550.63 µs（−0.28%）；
+  两者 correctness pass，C_offset 额外 3 次 NaN 污染 scratch 仍 pass。
+  P4–P8（B_fix 回退路径）pass：35.0 / 28.4 / 22.8 / 22.6 / 22.8 µs。
+  CANN amort：P2 218.02、P3 402.06 µs（C_offset 1.28x / 1.37x）。
+- **P1 失败（既有 bug）**：P1 n=256 走 mixed 回退；CPU 参考显示所有奇数行
+  dense=0（row1 col0 0.0 vs 38.67），偶数行正确；p37 交付同样复现。
+  p38/p39 的自指参考掩盖了它。
+- 结论：offset 能正确 lowering 且不引入错误，但只平移下标、未增加 AIV 并发，
+  性能中性；要兑现重叠需把 score/topk 的 UB 缓冲也做多版本。
+- 证据：`runs/p40-develop/`（sources、raw、lowering.tar.gz）、`ROUND_p40.md`

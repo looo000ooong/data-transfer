@@ -1,0 +1,22 @@
+{
+  "round": "p40",
+  "tilelang_commit": "f31c019d",
+  "lowering": {
+    "C_offset": "ok",
+    "stages": {"score_kt": 1, "topk_rnd": 2},
+    "slot_loop": 4,
+    "index_offset": {"topk": "slot-2", "score": "slot-1"},
+    "multi_buffer": {"k_l1": 2},
+    "insert_sync_warning": "flag MTE3->MTE2: reverse ordering too loose to bound flag reuse"
+  },
+  "timing_us": {
+    "P2": {"B_fix": 279.12, "C_offset": 279.77, "delta_pct": 0.24, "cann": 218.02},
+    "P3": {"B_fix": 552.19, "C_offset": 550.63, "delta_pct": -0.28, "cann": 402.06},
+    "P4": 35.0, "P5": 28.4, "P6": 22.8, "P7": 22.6, "P8": 22.8
+  },
+  "correctness": {
+    "P1": "fail (pre-existing score odd-row bug; p37 reproduces)",
+    "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass",
+    "P6": "pass", "P7": "pass", "P8": "pass"
+  }
+}

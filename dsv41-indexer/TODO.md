@@ -38,10 +38,19 @@ p38 已筛出可提升的候选，但交付尚未更新。
    - 仿真未完成；手动包 `/home/w00933195/p39-sim.tar.gz`，按 README 采集
      组 g topk 与组 g+1 GEMM 的重叠。
 
-6. **修 `_score_kernel_big` 奇数行 bug（正确性，最高优先）**
-   - p37/p38 交付与 p38 mixed 的 2 行组第 2 行输出为 0；p38 的 e2e 用同一 buggy
-     dense 作参考，导致互相抵消、掩盖问题。
+6. **修 score kernel 奇数行 bug（正确性，最高优先）**
+   - p40 的 CPU 独立参考在 P1（n=256，mixed 回退）上暴露：所有奇数行 dense=0，
+     偶数行正确；p37 交付同样复现。p38/p39 的自指参考一直掩盖它。
    - p39 B 的 p24 row-outer score 是正确的参考实现，可对照定位。
+   - 修复后需用 p40 的 CPU 参考重跑 P1–P8。
+
+7. **offset 流水（p40，已 lowering，收益中性）**
+   - `C_offset` 在本机 TileLang `f31c019d` 成功生成两 stage offset 代码：
+     score stage 1、topk stage 2，slot 循环 4 次，索引 `slot-1`/`slot-2`。
+   - P2/P3 正确（含 NaN 污染），但性能中性（+0.24% / −0.28%）。
+   - 原因：只有 `k_l1` 双缓冲，`a_ub`/`lg`/`ob` 仍单版本，AIV 顺序未变。
+   - 若要继续：把这些缓冲纳入多缓冲，让 topk(g) 与 score(g+1) 的 epilogue 真正交错；
+     并按 slot 轮转 mode-1 flag id（InsertSync 有 flag 复用告警）。
 
 ## 已完成
 
@@ -56,3 +65,5 @@ p38 已筛出可提升的候选，但交付尚未更新。
 - p39：融合 score+topk 的 B/C 跑通（P2 −23%、P3 −13%）；发现并修复 AIV0/AIV1
   scratch 读写竞态；确认 C 的 `T.Pipelined(2)` 为 no-op；定位 p38 e2e 误判来自
   A 的奇数行 bug。
+- p40：`enable_offset` 成功 lowering（score stage 1 / topk stage 2，slot 4 次）；
+  正确性通过但性能中性；CPU 独立参考在 P1 暴露 score 奇数行 bug（p37 同样复现）。
