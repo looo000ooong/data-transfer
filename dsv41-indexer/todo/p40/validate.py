@@ -49,7 +49,7 @@ def main(src, case, *names):
             probe.emit(case=case, variant=name, dense_correctness="pass",
                        dense_max_abs=(dense - expected).abs().max().item())
         if b == 1:
-            key_input = keys[0] if case == "P1" and name == "p1_identity" else single_keys
+            key_input = keys[0] if case == "P1" and name in ("p1_identity", "p1_live_lengths") else single_keys
             fn = lambda mod=mod, key=key_input: mod.indexer_fwd_v41_topk(q[0], key, weights[0], lens[0], topk=k_count)
         else:
             fn = lambda mod=mod: mod.indexer_fwd_v41_topk_batched(q, keys, weights, lens, topk=k_count)
