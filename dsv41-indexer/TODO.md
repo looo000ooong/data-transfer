@@ -3,7 +3,11 @@
 按收益/风险排序。当前交付：`delivery/indexer_fwd_v41.py`（p37，P1–P8 0.63–0.87x）。
 p38 已筛出可提升的候选，但交付尚未更新。
 
-## 当前轮 p45
+## 当前轮 p46
+
+[p46 设备任务与融合验证](todo/p46/README.md)。P1 恒等输出优先，P3 吞吐优先，八例逐一验收。设备任务条数须按 correlation 核实，P2 的 BroadcastTo 与混合核 C/V 双路可以分开观察。
+
+## p45
 
 [p45 执行说明](todo/p45/README.md)。先修设备采集命中，再从已运行的 M-split 行布局构建 P1 恒等输出。短 decode 需要 S=1 专用布局，p44 放宽 prefill 分派的失败不作为专用融合的性能结论。
 
