@@ -1,0 +1,27 @@
+{
+  "round": "p56",
+  "tilelang": "f31c019d",
+  "device": "4",
+  "best": {
+    "name": "p50_hist_register",
+    "source": "runs/p50-develop/sources/p50_hist_register.py",
+    "note": "P4 N=128 is neutral/slightly slower; keep 256-col tile"
+  },
+  "correctness": {
+    "p56_p4_n128": {"dense_max_abs_error": 3.05e-05, "P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass"}
+  },
+  "timing_us": {
+    "P4": {"control": 21.39, "candidate": 21.42, "delta_pct": 0.15, "cann": 18.73, "ratio": 0.876},
+    "P5": {"control": 24.44, "candidate": 24.61, "cann": 25.94, "ratio": 1.054},
+    "P7": {"control": 21.84, "candidate": 21.84, "cann": 19.57, "ratio": 0.896},
+    "P1": {"control": 14.64, "candidate": 14.66, "cann": 21.99, "ratio": 1.50},
+    "P2": {"control": 231.27, "candidate": 230.67, "cann": 217.98, "ratio": 0.945},
+    "P3": {"control": 440.48, "candidate": 440.78, "cann": 396.03, "ratio": 0.899},
+    "P6": {"control": 21.94, "candidate": 22.05, "cann": 21.72, "ratio": 0.985},
+    "P8": {"control": 22.01, "candidate": 22.04, "cann": 19.58, "ratio": 0.889}
+  },
+  "device_trace_us": {
+    "P4_control": {"busy": 5.44, "span": 77.59, "score": [2.73, 2.70], "topk": 2.72, "topk_start": 74.88},
+    "P4_n128": {"busy": 5.80, "span": 82.27, "score": [2.96, 2.93], "topk": 2.84, "topk_start": 79.43}
+  }
+}

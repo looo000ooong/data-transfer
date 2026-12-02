@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p55-develop 完成——横向 max 规约中性，P5 差距在 launch 间隔；保留 p50_hist_register
+- 当前阶段：p56-develop 完成——P4 score N=128 中性，保留 256 列 tile
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -203,3 +203,12 @@
   P7 busy 16.42/span 89.91（topk 10.27）。
 - P5 的差距主要是 launch/host 间隔（span−busy ≈ 81 µs），不是 top-k 本体。
 - **保留 `p50_hist_register` 为当前最优。**
+
+## p56 追加
+
+- `p56_p4_n128`（P4 score tile 256→128）精度全过：dense score 2048 列
+  max_abs_error 3.05e-5；P1–P8 独立精度全过。
+- P4 端到端中性：21.42 vs 21.39 µs（+0.15%），CANN 18.73，性能比 0.876。
+- 设备 trace：候选 score 2.96/2.93 µs vs 对照 2.73/2.70；busy 5.8 vs 5.44。
+  16 个 Cube block 的并行收益被更多 Q/weights 读取与固定开销抵消。
+- **P4 保留 256 列 tile；不进入 64 列/28 核第二阶段。**

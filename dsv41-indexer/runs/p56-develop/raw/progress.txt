@@ -1,0 +1,15 @@
+dense p50_hist_register=0
+dense p56_p4_n128=0
+P4=0
+P5=0
+P7=0
+P1=0
+P2=0
+P3=0
+P6=0
+P8=0
+DONE
+trace P4 exit=0
+TRACE_DONE
+trace P4 exit=0
+TRACE_DONE

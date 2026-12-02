@@ -516,3 +516,14 @@
 - 结论：横向规约不是 P5/P7 的瓶颈；P5 差距主要是 launch/host 间隔。
   p55 不采用，保留 p50_hist_register。
 - 证据：`runs/p55-develop/`、`ROUND_p55.md`
+
+## E34（p56-develop，P4 score 列分片）
+
+- 来源：`todo/p56/README.md`；`p56_p4_n128` 只把 `bsz=1、rows=1、n=2048`
+  的 score tile 从 256 列改为 128 列（活跃 Cube block 8→16）。
+- 精度：P4 dense score 2048 列 max_abs_error 3.05e-5；P1–P8 全过。
+- 计时：P4 21.42 vs 21.39（+0.15%）；P1–P3/P5–P8 在噪声内。
+- 设备 trace：候选 score 2.96/2.93 vs 对照 2.73/2.70 µs，busy 5.8 vs 5.44；
+  更多 block 的并行收益被 Q/weights 读取和固定开销抵消。
+- 结论：P4 保留 256 列 tile，不进入 64 列/28 核第二阶段。
+- 证据：`runs/p56-develop/`、`ROUND_p56.md`
