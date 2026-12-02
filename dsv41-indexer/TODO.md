@@ -30,8 +30,18 @@ p38 已筛出可提升的候选，但交付尚未更新。
    - p35 探针 copy-only 占 topk 24–29%；topk_copy 已把 copy 缩到可见长度，剩余空间更小。
    - 需先确认下一行 MTE2 与当前行 Vec 的实际重叠。
 
-5. **score + topk 融合**
-   - 仍是唯一可能同时消掉 topk 一遍和 epilogue 暴露的方向；历史 p22–p32 已证伪多条路。
+5. **score + topk 融合（p39 已跑通 B/C，待收尾）**
+   - B/C 融合 kernel 正确且 P2 −23%、P3 −13%；但原始版本有 AIV0/AIV1 对 scratch 的
+     读写竞态，已用 subblock 屏障修复（`B_fix.py`/`C_fix.py`，代价 ~1%）。
+   - 待做：修 A 的 `_score_kernel_big` 奇数行 bug 或换独立参考，重跑 P1–P8；
+     再决定是否把融合路径纳入交付。
+   - 仿真未完成；手动包 `/home/w00933195/p39-sim.tar.gz`，按 README 采集
+     组 g topk 与组 g+1 GEMM 的重叠。
+
+6. **修 `_score_kernel_big` 奇数行 bug（正确性，最高优先）**
+   - p37/p38 交付与 p38 mixed 的 2 行组第 2 行输出为 0；p38 的 e2e 用同一 buggy
+     dense 作参考，导致互相抵消、掩盖问题。
+   - p39 B 的 p24 row-outer score 是正确的参考实现，可对照定位。
 
 ## 已完成
 
@@ -43,3 +53,6 @@ p38 已筛出可提升的候选，但交付尚未更新。
 - p37：A/B 组件验证（端到端不变，定位 AIV 瓶颈）；C1 逻辑宽度、C3 组最大值进交付。
 - p38：11 条候选筛选；mixed/topk_copy/topk_indices 端到端 −3%～−7%；signed_tilelang 解决
   ≤2048 负分数；score_unroll 证伪。
+- p39：融合 score+topk 的 B/C 跑通（P2 −23%、P3 −13%）；发现并修复 AIV0/AIV1
+  scratch 读写竞态；确认 C 的 `T.Pipelined(2)` 为 no-op；定位 p38 e2e 误判来自
+  A 的奇数行 bug。

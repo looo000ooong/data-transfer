@@ -182,3 +182,30 @@
 - 设备：首次 topk_indices 端到端在 P3 输入准备遇 507035 瞬时错误；换卡与重跑均全过，
   非确定性代码错误。
 - 证据：`runs/p38-develop/`（summary、raw 两轮日志、sources）、`ROUND_p38.md`
+
+## E17（p39-develop，融合 score+topk 的 B/C）
+
+- 来源：`todo/p39/README.md` + `build.py` / `run.py` / `wrapper.inc` / `trace_one.py`
+- A = p38 `mixed`（两次 launch 基准）；B = 每核两组、每组四条 query、融合
+  GEMM/epilogue/整行 top-k；C = B 的外层两组改 `T.Pipelined(2, num_stages=2)`
+- 正确性（独立 torch 参考 `relu(einsum(q,k))·w` + topk）：
+  P2 A 2048/4096 坏行、B/C 0/4096；P3 A 4096/8192、B/C 0/8192。
+  A 的坏行全是奇数行（`_score_kernel_big` bug）；p38 e2e 用 A 的 dense 作参考，
+  因此把 B/C 误判为失败。
+- 计时（p50，µs）：P2 A 356.1–356.7、B 274.3–275.3、C 274.1；
+  P3 A 625.1–625.6、B 544.0–544.7、C 544.2。B/C 相对 A：−23.0% / −13.0%。
+- **竞态**：epilogue 按列分写 `o`（每个 AIV 写每 512 列的 256 列），topk 按整行读；
+  `asc_sync()` = 本核 `pipe_barrier(PIPE_ALL)`，不跨 AIV。预填 NaN 的 scratch
+  连跑 6 次，原始 B 坏行 9/6/0/2/3/2。
+- **修复**：`T.ascend_cross_core_set_flag(1, "PIPE_MTE3", 0)` +
+  `T.ascend_cross_core_wait_flag(1, "PIPE_MTE2", 0)`，生成
+  `asc_sync_subblock_arrive/wait`；修复后 6/6 次 0 坏行；代价 P2 +1.0%、P3 +1.2%。
+- C 的 `T.Pipelined(2)` 未产生多缓冲：B/C 的 `device_kernel.asc` 逐字节相同。
+- 生成代码：AIC 循环 GEMM+fixpipe；AIV 循环 epilogue→写 `o`→读 `o`→topk；
+  跨组重叠只可能发生在 AIC(g+1 GEMM) 与 AIV(g epilogue+topk) 之间。
+  CANN `ProcessTopK` 的 `CrossCoreSetFlag` 归还 `resMm1Local_` 槽，我们的融合
+  kernel 没有等价握手，但 AIC 也不等 AIV，因此不是性能阻塞点。
+- 仿真未完成（全量 P2 单核 30 分钟以上）；手动包
+  `/home/w00933195/p39-sim.tar.gz`（sha256 `8f24dc6d…`），含 B/C/B_fix/C_fix、
+  trace 驱动、解析脚本、README。
+- 证据：`runs/p39-develop/`（sources、raw 日志、validate_P2/P3）、`ROUND_p39.md`

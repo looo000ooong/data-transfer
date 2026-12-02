@@ -1,0 +1,18 @@
+{
+  "round": "p39",
+  "cases": {
+    "P2": {"shape": [1, 4096, 2048], "A_us": 356.4, "B_us": 274.8, "C_us": 274.1, "B_fix_us": 278.0,
+           "bad_rows": {"A": 2048, "B": 0, "C": 0, "B_fix": 0}},
+    "P3": {"shape": [4, 2048, 2048], "A_us": 625.4, "B_us": 544.4, "C_us": 544.2, "B_fix_us": 550.4,
+           "bad_rows": {"A": 4096, "B": 0, "C": 0, "B_fix": 0}}
+  },
+  "race": {
+    "desc": "AIV0/AIV1 column-split write of o vs whole-row top-k read",
+    "poison_bad_rows_original_B": [9, 6, 0, 2, 3, 2],
+    "fix": "ascend_cross_core_set_flag(1, PIPE_MTE3, 0) / wait(1, PIPE_MTE2, 0)",
+    "poison_bad_rows_fixed": [0, 0, 0, 0, 0, 0]
+  },
+  "C_pipelined_is_noop": true,
+  "sim_package": "/home/w00933195/p39-sim.tar.gz",
+  "sim_sha256": "8f24dc6de0597d1b02a405060246ecb22a21f14fc132085bf87bbb9e39054d74"
+}
