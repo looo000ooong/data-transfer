@@ -3,7 +3,11 @@
 按收益/风险排序。当前交付：`delivery/indexer_fwd_v41.py`（p37，P1–P8 0.63–0.87x）。
 p38 已筛出可提升的候选，但交付尚未更新。
 
-## 当前轮 p46
+## 当前轮 p47
+
+[p47 任务](todo/p47/README.md)。p46 缩短 lengths 搬运仅约 0.5%，P3 的 AIV Vec 是最忙流水。优先实测 P1 的 M-split 恒等输出候选，并为 P3 区分归约与选取的实际向量成本。保留 P1–P8 全量验收。
+
+## p46
 
 [p46 设备任务与融合验证](todo/p46/README.md)。P1 恒等输出优先，P3 吞吐优先，八例逐一验收。设备任务条数须按 correlation 核实，P2 的 BroadcastTo 与混合核 C/V 双路可以分开观察。
 
