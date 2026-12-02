@@ -12,6 +12,10 @@ p38 已筛出可提升的候选，但交付尚未更新。
 3. p40 的 offset 已生成不同 stage，P2/P3 墙钟基本持平。继续做显式 CV 双槽前，先收集 M-split 的 Fixpipe、AIV Vec 和整算子结果。
 4. P1 测恒等 top-k 跳过前置 UB mask。P4–P8 同轮评估独立 top-k 的 int32 scatter 对照。八例分别记录正确性、P50/P90 与 CANN 耗时。
 
+## p42 多缓冲和 CV 同步诊断
+
+[p42 执行说明与 IR 审计](todo/p42/README.md)。p40 的 offset 只为 K 生成双版本，AIC 分支在下一组 GEMM 前还跑了仅含本核 barrier 的 top-k 空循环。先验证按核隔离屏障，再判断是否需要改 C→V 结果槽位。与 p41 一起保留 P1–P8 逐例验收。
+
 ## 待做
 
 1. **评估修复后的 mixed**
