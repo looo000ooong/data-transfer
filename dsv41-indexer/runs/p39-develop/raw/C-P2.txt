@@ -1,0 +1,35 @@
+{"label": "p37", "source": "/tmp/indexer-p39/sources/A.py", "sha256": "ddb5844d34bef98483f2deb541ad5cb65de403b90d8466b5ae752c9d00745004"}
+{"label": "candidate", "source": "/tmp/indexer-p39/sources/C.py", "sha256": "070c3f0fe67cca65a47cafd0c3653fd46aded224d3edf29af75e82dc05724ea6"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+{"case": "P2", "cann_amort_us": 217.89059974253178}
+2026-12-02 10:28:02  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 10:28:08  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-02 10:28:08  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 10:28:15  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-02 10:28:15  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 10:28:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "p37", "correctness": "pass"}
+2026-12-02 10:28:29  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 10:28:48  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+Traceback (most recent call last):
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p38/e2e.py", line 65, in <module>
+    run(parser.parse_args())
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p38/e2e.py", line 50, in run
+    probe.check_topk(dense, lens.reshape(-1).cpu(),
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p37/probe.py", line 64, in check_topk
+    torch.testing.assert_close(vals[row, :count], logits[row, actual], atol=1e-5, rtol=1e-5)
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/torch/testing/_comparison.py", line 1631, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 1 / 1 (100.0%)
+Greatest absolute difference: 49.679107666015625 at index (0,) (up to 1e-05 allowed)
+Greatest relative difference: inf at index (0,) (up to 1e-05 allowed)
+[ERROR] 2026-12-02-10:28:49 (PID:1676760, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception

@@ -1,0 +1,17 @@
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+case P2 shape q=(1, 4096, 32, 128) k=(1, 2048, 128) ref=(4096, 2048)
+{"label": "A", "source": "/tmp/indexer-p39/sources/A.py", "sha256": "ddb5844d34bef98483f2deb541ad5cb65de403b90d8466b5ae752c9d00745004"}
+  A: bad_rows=2048/4096
+{"label": "B", "source": "/tmp/indexer-p39/sources/B.py", "sha256": "56dc333b50c82a2644a6fb9ca897440b7e74bd6de9a189e99dc3005fe153ff60"}
+  B: bad_rows=0/4096
+{"label": "C", "source": "/tmp/indexer-p39/sources/C.py", "sha256": "070c3f0fe67cca65a47cafd0c3653fd46aded224d3edf29af75e82dc05724ea6"}
+  C: bad_rows=0/4096
+  A: p50=356.12 us
+  B: p50=274.25 us
+  C: p50=274.08 us

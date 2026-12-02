@@ -1,0 +1,114 @@
+[
+  {
+    "variant": "B",
+    "case": "P1",
+    "status": "pass",
+    "log": "B-P1.txt",
+    "path": "mixed"
+  },
+  {
+    "variant": "B",
+    "case": "P2",
+    "status": "exit 1",
+    "log": "B-P2.txt",
+    "path": "fused"
+  },
+  {
+    "variant": "B",
+    "case": "P3",
+    "status": "exit 1",
+    "log": "B-P3.txt",
+    "path": "fused"
+  },
+  {
+    "variant": "B",
+    "case": "P4",
+    "status": "pass",
+    "log": "B-P4.txt",
+    "path": "mixed"
+  },
+  {
+    "variant": "B",
+    "case": "P5",
+    "status": "pass",
+    "log": "B-P5.txt",
+    "path": "mixed"
+  },
+  {
+    "variant": "B",
+    "case": "P6",
+    "status": "pass",
+    "log": "B-P6.txt",
+    "path": "mixed"
+  },
+  {
+    "variant": "B",
+    "case": "P7",
+    "status": "pass",
+    "log": "B-P7.txt",
+    "path": "mixed"
+  },
+  {
+    "variant": "B",
+    "case": "P8",
+    "status": "pass",
+    "log": "B-P8.txt",
+    "path": "mixed"
+  },
+  {
+    "variant": "C",
+    "case": "P1",
+    "status": "exit 1",
+    "log": "C-P1.txt",
+    "path": "mixed"
+  },
+  {
+    "variant": "C",
+    "case": "P2",
+    "status": "exit 1",
+    "log": "C-P2.txt",
+    "path": "fused"
+  },
+  {
+    "variant": "C",
+    "case": "P3",
+    "status": "exit 1",
+    "log": "C-P3.txt",
+    "path": "fused"
+  },
+  {
+    "variant": "C",
+    "case": "P4",
+    "status": "pass",
+    "log": "C-P4.txt",
+    "path": "mixed"
+  },
+  {
+    "variant": "C",
+    "case": "P5",
+    "status": "pass",
+    "log": "C-P5.txt",
+    "path": "mixed"
+  },
+  {
+    "variant": "C",
+    "case": "P6",
+    "status": "pass",
+    "log": "C-P6.txt",
+    "path": "mixed"
+  },
+  {
+    "variant": "C",
+    "case": "P7",
+    "status": "pass",
+    "log": "C-P7.txt",
+    "path": "mixed"
+  },
+  {
+    "variant": "C",
+    "case": "P8",
+    "status": "pass",
+    "log": "C-P8.txt",
+    "path": "mixed"
+  }
+]

@@ -1,0 +1,19 @@
+{"label": "p37", "source": "/tmp/indexer-p39/sources/A.py", "sha256": "ddb5844d34bef98483f2deb541ad5cb65de403b90d8466b5ae752c9d00745004"}
+{"label": "candidate", "source": "/tmp/indexer-p39/sources/B.py", "sha256": "56dc333b50c82a2644a6fb9ca897440b7e74bd6de9a189e99dc3005fe153ff60"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+{"case": "P6", "cann_amort_us": 22.60790206491947}
+2026-12-02 10:27:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 10:27:32  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P6", "variant": "p37", "correctness": "pass"}
+2026-12-02 10:27:32  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-02 10:27:32  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P6", "variant": "candidate", "correctness": "pass"}
+{"case": "P6", "variant": "p37", "p50_us": 22.868800442665815, "p90_us": 24.16130155324936, "samples_us": [24.16130155324936, 22.84720540046692, 22.89039548486471, 22.696005180478096, 22.8402903303504, 22.961408831179142], "calls_per_sample": 10, "warmup": 3}
+{"case": "P6", "variant": "candidate", "p50_us": 23.28490372747183, "p90_us": 23.776618763804436, "samples_us": [23.776618763804436, 23.089698515832424, 23.045483976602554, 23.493217304348946, 23.344019427895546, 23.22578802704811], "calls_per_sample": 10, "warmup": 3}

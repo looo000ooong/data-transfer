@@ -1,0 +1,17 @@
+{"label": "p37", "source": "/tmp/indexer-p39/sources/A.py", "sha256": "ddb5844d34bef98483f2deb541ad5cb65de403b90d8466b5ae752c9d00745004"}
+{"label": "candidate", "source": "/tmp/indexer-p39/sources/C.py", "sha256": "070c3f0fe67cca65a47cafd0c3653fd46aded224d3edf29af75e82dc05724ea6"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+{"case": "P8", "cann_amort_us": 26.498688384890556}
+{"case": "P8", "variant": "p37", "correctness": "pass"}
+2026-12-02 10:30:22  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-02 10:30:23  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P8", "variant": "candidate", "correctness": "pass"}
+{"case": "P8", "variant": "p37", "p50_us": 22.86981325596571, "p90_us": 23.846817202866077, "samples_us": [23.846817202866077, 22.840197198092937, 22.883317433297634, 22.74909056723118, 23.799692280590534, 22.856309078633785], "calls_per_sample": 10, "warmup": 3}
+{"case": "P8", "variant": "candidate", "p50_us": 22.99100160598755, "p90_us": 23.58041238039732, "samples_us": [23.58041238039732, 22.877310402691364, 23.104692809283733, 22.74010330438614, 23.197801783680916, 22.748089395463467], "calls_per_sample": 10, "warmup": 3}
