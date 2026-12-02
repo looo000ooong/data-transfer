@@ -237,3 +237,29 @@
 - 结论：offset 能正确 lowering 且不引入错误，但只平移下标、未增加 AIV 并发，
   性能中性；要兑现重叠需把 score/topk 的 UB 缓冲也做多版本。
 - 证据：`runs/p40-develop/`（sources、raw、lowering.tar.gz）、`ROUND_p40.md`
+
+## E19（p41-develop，Q 搬运修复与 M-split）
+
+- 来源：`todo/p41/README.md` + `build.py`；从 p40 `B_fix` 生成 5 个模块
+- 构建：162，TileLang `f31c019d`，主跑设备 3，M-split 扩展设备 4
+- **验证器阻塞**：`p40/validate.py` 的 `mods["B_fix"]` 在 p41 变体集上
+  `KeyError: B_fix`；用 `mods[names[0]]` shim 后继续。
+- **q_flat（Q 搬运修复）**：
+  - P1 原版奇数行 dense=0（row1 col0 0.0 vs 38.67），q_flat 全部 ≤1.14e-5；
+    P1 dense 独立参考 max_abs 4.58e-5，topk pass。
+  - P1 计时 q_flat 25.73 / short_identity 25.79 µs，CANN 21.48。
+  - P2/P3 dense 独立参考 max_abs 6.10e-5，pass。
+- **m_split_gm**：
+  - Fixpipe `asc_copy_l0c2ub(..., dual_dst_mode=1)`（0b01），目标偏移 0/16384；
+    权重 `w[base + sid*32]`，score 写 `o[base + sid*2048 + kt*512]`，
+    topk 读 `o[base + rnd*4096 + sid*2048]` → 每个 AIV 读写自己的整行。
+  - P2 258.77 µs（−7.4% vs q_flat）、P3 518.17 µs（−6.4%）；污染检查 pass。
+- **去掉 AIV 对屏障（nosync）**：P2 256.45、P3 514.10 µs（−0.9% / −0.8%），
+  污染检查仍 pass。
+- **m_split_ub**：每 AIV 在 UB 暂存 2 条完整行（a_ub 8→16 KiB），epilogue 直接
+  vsts 到 a_ub，topk 直接读 a_ub，删除 o 的 GM 往返；生成代码已无 o 的
+  gm2ub/ub2gm。P2 237.02、P3 457.97 µs；对 gm −8.4% / −11.6%，
+  对 q_flat −15.2% / −17.3%，对 CANN 1.087x / 1.166x；污染检查 pass。
+- **scatter_indices（P4–P8）**：全部 pass；相对 original P4 +0.5%、P5 −0.9%、
+  P6 −1.7%、P7 −0.5%、P8 0.0%，基本中性。
+- 证据：`runs/p41-develop/`（sources、raw、generated kernel.asc）、`ROUND_p41.md`

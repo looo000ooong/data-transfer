@@ -1,0 +1,22 @@
+{
+  "round": "p41",
+  "tilelang_commit": "f31c019d",
+  "validator_blocker": "p40/validate.py mods[\"B_fix\"] KeyError; shim mods[names[0]]",
+  "timing_us": {
+    "P1": {"q_flat": 25.73, "short_identity": 25.79, "cann": 21.48, "original": "fail"},
+    "P2": {"q_flat": 279.40, "m_split_gm": 258.77, "nosync": 256.45, "m_split_ub": 237.02, "cann": 218.68},
+    "P3": {"q_flat": 553.93, "m_split_gm": 518.17, "nosync": 514.10, "m_split_ub": 457.97, "cann": 400.73},
+    "P4": {"original": 41.92, "q_flat": 41.84, "scatter": 42.14, "cann": 13.27},
+    "P5": {"original": 44.84, "q_flat": 43.92, "scatter": 44.43, "cann": 15.16},
+    "P6": {"original": 30.18, "q_flat": 30.38, "scatter": 29.66, "cann": 20.18},
+    "P7": {"original": 22.60, "q_flat": 22.41, "scatter": 22.50, "cann": 22.83},
+    "P8": {"original": 22.60, "q_flat": 22.58, "scatter": 22.60, "cann": 20.90}
+  },
+  "correctness": {
+    "P1_original": "fail (odd rows 0)",
+    "P1_q_flat": "pass (dense max_abs 4.58e-5)",
+    "P2_P3_dense": "pass (max_abs 6.10e-5)",
+    "m_split_gm_nosync_ub": "pass incl. 3x NaN poison",
+    "P4_P8": "pass"
+  }
+}

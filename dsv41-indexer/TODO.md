@@ -51,11 +51,12 @@ p38 已筛出可提升的候选，但交付尚未更新。
    - 仿真未完成；手动包 `/home/w00933195/p39-sim.tar.gz`，按 README 采集
      组 g topk 与组 g+1 GEMM 的重叠。
 
-6. **修 score kernel 奇数行 bug（正确性，最高优先）**
-   - p40 的 CPU 独立参考在 P1（n=256，mixed 回退）上暴露：所有奇数行 dense=0，
-     偶数行正确；p37 交付同样复现。p38/p39 的自指参考一直掩盖它。
-   - p39 B 的 p24 row-outer score 是正确的参考实现，可对照定位。
-   - 修复后需用 p40 的 CPU 参考重跑 P1–P8。
+6. **修 score kernel 奇数行 bug（正确性，最高优先）——p41 已定位修复**
+   - p40 的 CPU 独立参考在 P1（n=256）上暴露：所有奇数行 dense=0，偶数行正确；
+     p37 交付同样复现。
+   - **p41 `q_flat` 已修复**：大 score kernel 的 Q 参数改回二维连续搬运后，
+     P1 dense 独立参考 max_abs 4.6e-5、topk pass；P2/P3 dense 也 pass。
+   - 待做：把 `q_flat` 合入交付，并用 CPU 参考重跑 P1–P8 确认无回退。
 
 7. **offset 流水（p40，已 lowering，收益中性）**
    - `C_offset` 在本机 TileLang `f31c019d` 成功生成两 stage offset 代码：
@@ -64,6 +65,12 @@ p38 已筛出可提升的候选，但交付尚未更新。
    - 生成代码中只有 `k_l1` 双缓冲，`a_ub`/`lg`/`ob` 仍单版本，AIV 顺序保持组间串行。真实 CV 重叠量待测。
    - 若要继续：把这些缓冲纳入多缓冲，让 topk(g) 与 score(g+1) 的 epilogue 真正交错；
      并按 slot 轮转 mode-1 flag id（InsertSync 有 flag 复用告警）。
+
+8. **`m_split_ub` 作为 P2/P3 融合路径候选（p41）**
+   - M-split 后每个 AIV 读写自己的整行，AIV 对屏障可移除；UB 版本每 AIV 暂存
+     2 条完整行（16 KiB），去掉 GM 往返。
+   - P2 237.02 µs、P3 457.97 µs；对 q_flat −15.2% / −17.3%，对 CANN 1.087x / 1.166x。
+   - 待做：评估 UB 占用上限、更多 shape 适配、与交付接口整合。
 
 ## 已完成
 
@@ -80,3 +87,6 @@ p38 已筛出可提升的候选，但交付尚未更新。
   A 的奇数行 bug。
 - p40：`enable_offset` 成功 lowering（score stage 1 / topk stage 2，slot 4 次）；
   正确性通过但性能中性；CPU 独立参考在 P1 暴露 score 奇数行 bug（p37 同样复现）。
+- p41：`q_flat` 修复 P1 奇数行；`m_split_gm` P2 −7.4% / P3 −6.4%；
+  AIV 对屏障可移除；`m_split_ub` P2 237.0 / P3 458.0 µs（对 q_flat −15%/−17%）；
+  `scatter_indices` 在 P4–P8 中性。
