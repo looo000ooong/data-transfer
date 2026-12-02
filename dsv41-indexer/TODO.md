@@ -1,29 +1,33 @@
 # dsv41-indexer 优化 TODO
 
 按收益/风险排序。当前交付：`delivery/indexer_fwd_v41.py`（p37，P1–P8 0.63–0.87x）。
+p38 已筛出可提升的候选，但交付尚未更新。
 
 ## 待做
 
-1. **降 AIV 向量工作量（全流程真正瓶颈）**
-   - p37 证明：score 的 Cube/Fixpipe 重叠（B）和 topk 的 MTE2 收窄（A）都不改变端到端；
-     临界路径是 score epilogue（relu+weighted sum，h=32 归约）与 topk 扫描的 AIV 指令量。
-   - 方向：epilogue 换更省指令的归约形式；topk 的直方图/compaction 再减一遍；
-     或把部分 AIV 工作搬到 Cube/Fixpipe 空闲时。
-   - 验收：以 `bench_spec` 端到端为准，而不是组件 probe。
+1. **提升 mixed 为交付（最高优先）**
+   - mixed = score epilogue 的 `vaxpy` + topk `cap=min(CAP,n)`（n=2048 时 2048）
+     + 逐 lane 最大值 + 跳过 `cl>K` 时的冗余尾部填充。
+   - 端到端 P2 −7.2%/−7.6%、P3 −5.9%/−6.6%（两卡复现）；P1–P8 正确性全过；
+     topk 组件边界（cl=0/1/63/64/65/511/512/513/2047/2048）全过；
+     contract nonmonotone/unmasked pass，negative fail（与 p37 相同）。
+   - 提升后需以 CANN 口径重跑 P1–P8，确认不是只在 p37 相对口径上变快。
+   - 可选叠加 `topk_copy` 的短搬运（组件 −9%，端到端 −3%），但需确认与 mixed 的
+     UB 布局不冲突（topk_combined 证明简单叠加会互相抵消）。
 
-2. **C2 负分数行（正确性）**
-   - `max<0` 时 `s=127/max` 为负、直方图反序。
-   - 已试 `(x-min)*127/(max-min)`，bisheng 报 `Unsupported scalar instruction in AIV loop`
-     （min 归约在 AIV 循环内不被支持）。见 `runs/p37-develop/attempts/a3-contract/negative_min_variant.py`。
-   - 方向：单独一个 reduce kernel 求行 min；或 host 端分块；或换不依赖 min 的单调映射。
-   - 真实 harness 的 score=relu·正权重，不触发。
+2. **C2 负分数（正确性）**
+   - p38 的 `signed_tilelang` 已在宽度 ≤2048 解决：有序 FP32 位模式二分找第 K 大阈值，
+     再按索引输出并限制等值配额；contract 三条全过。
+   - 限制：标量扫描，仅适合驻 UB 的短行；更宽的行仍走原路径。
+   - 方向：把位模式阈值查找向量化，或对宽行用独立 reduce kernel 求阈值。
 
-3. **A 的 topk 搬运收窄是否进交付**
-   - 组件 −13%、端到端中性；减少 HBM/UB 流量。可在更大 n 或 AIV 更忙时兑现。
-   - 目前只作为候选保留在 `runs/p37-develop/attempts/a1-topk-copy/`。
+3. **解释 mixed 的非线性收益**
+   - 单项 topk_cap +5%、topk_max 0、topk_fill 0，组合后 topk 组件 −10%。
+   - 需要 msprof 的 UB 占用/带宽（Vec/MTE2）确认是布局/对齐还是少了 barrier。
+   - 若确认是 cap 缩小带来的 UB 布局收益，可单独调 cap 而不改算法。
 
 4. **topk 行间双缓冲**
-   - p35 探针 copy-only 占 topk 24–29%；但 A 已把 copy 缩到可见长度，剩余空间更小。
+   - p35 探针 copy-only 占 topk 24–29%；topk_copy 已把 copy 缩到可见长度，剩余空间更小。
    - 需先确认下一行 MTE2 与当前行 Vec 的实际重叠。
 
 5. **score + topk 融合**
@@ -37,3 +41,5 @@
 - p36：score 跳过不可见 causal tile（P2/P3 score −35%）；topk 扫描收窄到 ceil(cl/64)；
   修复 topk `cl<k` 的 uint16 回绕；修复 batched 补齐列 bug。
 - p37：A/B 组件验证（端到端不变，定位 AIV 瓶颈）；C1 逻辑宽度、C3 组最大值进交付。
+- p38：11 条候选筛选；mixed/topk_copy/topk_indices 端到端 −3%～−7%；signed_tilelang 解决
+  ≤2048 负分数；score_unroll 证伪。

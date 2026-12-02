@@ -154,3 +154,31 @@
   已试单独 min pass、max+min 合并、`-vmax(-x)`、去 vci/vsel、去运行时分支，均失败；最小变体与报错已存档
 - 结果（P1–P8 ratio）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、P5 0.64、P6 0.22（噪声）、P7 0.87、P8 0.80
 - 证据：`runs/p37-develop/`（attempts + raw JSONL）、`ROUND_p37.md`
+
+## E16（p38-develop，11 条候选筛选）
+
+- 来源：`todo/p38/README.md` + `run.py` / `variants.py` / `e2e.py` / `signed_select.inc`
+- 控制组：Git `487001e` 的 p37 交付；每候选独占 cache，P2/P3 组件 + P1–P8 端到端
+- 组件（候选/基线，P2/P3）：
+  score_fma 0.955/0.999；score_unroll 1.470/1.446；
+  topk_cap 1.050/1.050；topk_max 1.002/1.001；topk_fill 1.002/1.005；
+  topk_indices 0.971/0.968；topk_copy 0.914/0.911；topk_combined 1.014/1.013；
+  mixed score 0.953/1.000、topk 0.902/0.901
+- 端到端（候选/p37，P2/P3）：
+  score_fma 0.980/1.000；score_unroll 1.278/1.233；topk_cap 1.011/1.016；
+  topk_max 1.001/0.999；topk_fill 0.999/1.003；topk_indices 0.971/0.966；
+  topk_copy 0.972/0.966；topk_combined 1.003/1.003；mixed 0.928/0.941
+- mixed 复测（设备 4）：P2 0.924、P3 0.933；topk 组件单跑 P2 −9.8%、P3 −9.9%
+- 关键结论：
+  1. mixed 是唯一大幅兑现到端到端的组合；单项 topk_cap +5%、max/fill 中性，组合后
+     topk 组件 −10%，收益来自 UB 占用/布局的联合变化，不能线性外推。
+  2. topk_copy（短搬运 + 部分向量边界 mask）与 topk_indices（int32 scatter）各约 −3% 端到端。
+  3. score_unroll（`T.unroll(h=32)`）代码膨胀，组件 +47%、端到端 +28%，证伪。
+  4. `topk_combined` = copy + cap + max，端到端 +0.3%，说明简单叠加会互相抵消。
+- 契约：
+  p37 nonmonotone pass / unmasked pass / negative fail；
+  signed_torch 与 signed_tilelang 三条全过（负分数在 ≤2048 宽度解决）；
+  mixed 与 p37 相同（negative fail）。
+- 设备：首次 topk_indices 端到端在 P3 输入准备遇 507035 瞬时错误；换卡与重跑均全过，
+  非确定性代码错误。
+- 证据：`runs/p38-develop/`（summary、raw 两轮日志、sources）、`ROUND_p38.md`

@@ -1,0 +1,18 @@
+[
+  {
+    "variant": "topk_indices",
+    "stage": "topk",
+    "status": "pass",
+    "log": "topk_indices-topk.txt",
+    "baseline": "487001e00761c233f279001f635d9f241df27eda",
+    "sha256": "ac96a4da8c6904ab35185a1e87643aed0ca6d340f32ea0d3ef6d48f230886600"
+  },
+  {
+    "variant": "topk_indices",
+    "stage": "e2e",
+    "status": "pass",
+    "log": "topk_indices-e2e.txt",
+    "baseline": "487001e00761c233f279001f635d9f241df27eda",
+    "sha256": "ac96a4da8c6904ab35185a1e87643aed0ca6d340f32ea0d3ef6d48f230886600"
+  }
+]

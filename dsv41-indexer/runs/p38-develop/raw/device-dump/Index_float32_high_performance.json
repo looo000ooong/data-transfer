@@ -1,0 +1,254 @@
+{
+    "binFileName": "Index_float32_high_performance",
+    "binFileSuffix": ".o",
+    "blockDim": -1,
+    "coreType": "VectorCore",
+    "core_type": "AIV",
+    "intercoreSync": 0,
+    "kernelName": "Index_float32_high_performance",
+    "magic": "RT_DEV_BINARY_MAGIC_ELF_AIVEC",
+    "memoryStamping": [],
+    "opParaSize": 440,
+    "parameters": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+    ],
+    "sha256": "3e9e74742714d3f5f4c4cb729ba192dc98f3b31e868ba13e1605e91d0bf81d3c",
+    "workspace": {
+        "num": 1,
+        "size": [
+            -1
+        ],
+        "type": [
+            0
+        ]
+    },
+    "kernelList": [
+        {
+            "kernelName": "Index_float32_high_performance_1"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1048577"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_2"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1048578"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_4"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1048580"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_8"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1048584"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_16"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1048592"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_65537"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1114113"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_65538"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1114114"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_65540"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1114116"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_65544"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1114120"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_131072"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_257"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_513"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_769"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_258"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_514"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_770"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_260"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_516"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_772"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_264"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_520"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_776"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_262145"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1310721"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_327681"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1376257"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_262146"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1310722"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_327682"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1376258"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_262148"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1310724"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_327684"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1376260"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_262152"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1310728"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_327688"
+        },
+        {
+            "kernelName": "Index_float32_high_performance_1376264"
+        }
+    ],
+    "optionalInputMode": "gen_placeholder",
+    "optionalOutputMode": "gen_placeholder",
+    "supportSuperKernel": 1,
+    "platformInfo": {
+        "deterministicLevel": 0
+    },
+    "compileInfo": {},
+    "dynamicParamMode": "folded_with_desc",
+    "supportInfo": {
+        "implMode": "high_performance",
+        "int64Mode": false,
+        "simplifiedKeyMode": 0,
+        "simplifiedKey": [
+            "Index/d=0,p=1/0,2/9,2/9,2/9,2/0,2",
+            "Index/d=0,p=0/0,2/9,2/9,2/9,2/0,2",
+            "Index/d=1,p=1/0,2/9,2/9,2/9,2/0,2",
+            "Index/d=1,p=0/0,2/9,2/9,2/9,2/0,2"
+        ],
+        "dynamicParamMode": "folded_with_desc",
+        "optionalInputMode": "gen_placeholder",
+        "optionalOutputMode": "gen_placeholder",
+        "staticKey": "1140fcaf79653e67c0dfaa77c50fa8e758f54472a8124e456c62b376a2b135ac,d0dffe003952e117b63218c3965c99aa75527feeae06f462d543cbc7bcf03dc7",
+        "inputs": [
+            {
+                "name": "x",
+                "index": 0,
+                "dtype": "float32",
+                "format": "ND",
+                "paramType": "required",
+                "shape": [
+                    -2
+                ]
+            },
+            {
+                "name": "indexed_sizes",
+                "index": 1,
+                "dtype": "int64",
+                "format": "ND",
+                "paramType": "required",
+                "shape": [
+                    -2
+                ]
+            },
+            {
+                "name": "indexed_strides",
+                "index": 2,
+                "dtype": "int64",
+                "format": "ND",
+                "paramType": "required",
+                "shape": [
+                    -2
+                ]
+            },
+            [
+                {
+                    "name": "indices",
+                    "index": 3,
+                    "dtype": "int64",
+                    "format": "ND",
+                    "paramType": "dynamic",
+                    "shape": [
+                        -2
+                    ]
+                }
+            ]
+        ],
+        "outputs": [
+            {
+                "name": "y",
+                "index": 0,
+                "dtype": "float32",
+                "format": "ND",
+                "paramType": "required",
+                "shape": [
+                    -2
+                ]
+            }
+        ],
+        "opMode": "dynamic",
+        "deterministic": "ignore"
+    }
+}
