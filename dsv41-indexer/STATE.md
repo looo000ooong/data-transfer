@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p48-develop 完成——P1 实时 lengths，性能比 1.59
+- 当前阶段：p49-develop 完成——实时 lengths 移植 P2/P3 失败（奇数行），p48_control 全过
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
