@@ -57,7 +57,8 @@ def main(src, case, *names):
                           "p55_decode_lane_max", "p56_p4_n128", "p58_decode_fast",
                           "p59_prepared", "p60_long_decode_fast", "p61_group_max",
                           "p62_compact_lengths", "p63_no_hi_store", "p63_refine_mul_scale",
-                          "p64_pair_wave_reverse")
+                          "p64_pair_wave_reverse", "p66_gemm_pair_early",
+                          "p66_fixpipe_pair_early")
             key_input = keys[0] if case == "P1" and name in logical_p1 else single_keys
             fn = lambda mod=mod, key=key_input: mod.indexer_fwd_v41_topk(q[0], key, weights[0], lens[0], topk=k_count)
         else:

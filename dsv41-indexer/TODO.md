@@ -270,3 +270,8 @@ p38 已筛出可提升的候选，但交付尚未更新。
 
 - p64 的 P3 三轮为 0.909–0.912×，较 p60 平均提速 1.25%，八例精度全过，晋升为新对照。
 - [p65 实测说明](todo/p65/README.md) 比较 p60、p64、CANN 的 P3 per-core 时长、尾块与流水，补齐未回传的 Occupancy/PipeTimeline。八例同轮回归。
+
+## p65 回传与 p66 待上板
+
+- p65 同设备的 p64 最慢 AIC/AIV 短约 2.45 µs。对照 CANN 跨设备 PMU 只作阶段线索，下一轮优先区分 GEMM/Fixpipe/AIV 的交接和等待。
+- [p66 实测说明](todo/p66/README.md) 保持 p64 P3 任务映射，测试融合 score 中两条 GEMM 和两次 Fixpipe 的发射顺序。八例同轮回归。
