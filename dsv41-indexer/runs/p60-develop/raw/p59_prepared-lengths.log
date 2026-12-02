@@ -1,0 +1,9 @@
+{"label": "p59_prepared", "source": "/tmp/indexer-p60/sources/p59_prepared.py", "sha256": "9c513fe7f98e0990794f6ca77d36f174e1401e7f06c13eeb04cc7ce75bb25014"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"variant": "p59_prepared", "live_lengths": "pass", "output_ownership": "pass", "strided_input": "pass"}

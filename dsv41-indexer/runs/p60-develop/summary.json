@@ -1,0 +1,28 @@
+{
+  "round": "p60",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p60_long_decode_fast",
+    "source": "runs/p60-develop/sources/p60_long_decode_fast.py",
+    "note": "P6-P8 fast dispatch; P4/P5 may use p59 explicit binding"
+  },
+  "correctness": {
+    "p60_long_decode_fast": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "lengths": "pass", "ownership": "pass", "strided_fallback": "pass"}
+  },
+  "timing_us": {
+    "P1": {"control": 14.63, "candidate": 14.56, "cann": 17.55, "ratio": 1.205},
+    "P2": {"control": 231.23, "candidate": 231.34, "cann": 216.69, "ratio": 0.937},
+    "P3": {"control": 440.50, "candidate": 440.60, "cann": 395.38, "ratio": 0.898},
+    "P4": {"control": 19.81, "candidate": 20.10, "cann": 18.36, "ratio": 0.913},
+    "P5": {"control": 18.93, "candidate": 19.00, "cann": 24.02, "ratio": 1.264},
+    "P6": {"control": 22.62, "candidate": 19.31, "delta_pct": -14.6, "cann": 19.48, "ratio": 1.009},
+    "P7": {"control": 22.44, "candidate": 19.25, "delta_pct": -14.2, "cann": 19.91, "ratio": 1.034},
+    "P8": {"control": 22.36, "candidate": 19.39, "delta_pct": -13.3, "cann": 19.99, "ratio": 1.031}
+  },
+  "p6_trace_us": {
+    "base": {"busy": 17.22, "span": 87.74, "score": [6.53, 6.50], "topk": 10.70, "topk_start": 77.04},
+    "candidate": {"busy": 16.72, "span": 32.42, "score": [6.09, 6.07], "topk": 10.63, "topk_start": 21.78},
+    "cann": {"busy": 16.29, "span": 16.29, "kernel": "LightningIndexerV2"}
+  }
+}

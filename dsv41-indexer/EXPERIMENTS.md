@@ -574,3 +574,16 @@
   替换存储/shape/布局需重新绑定。
 - 本轮 CANN 分母波动大，交付判断用同脚本配对样本。
 - 证据：`runs/p59-develop/`、`ROUND_p59.md`
+
+## E38（p60-develop，长 decode 公开入口绑定）
+
+- 来源：`todo/p60/README.md`；`long_decode.inc` 追加到 p59 源，P6–P8
+  （单 query、32768 列、K=512、连续 bf16/fp32/int32、默认 mask/offset=0）
+  按设备缓存 score/selector JIT handle，每次仍分配新输出。
+- 精度/语义：P1–P8 全过；lengths 原地更新、旧输出保留、非连续 K 回退全过。
+- 计时：P6 22.62 → 19.31（−14.6%）、P7 22.44 → 19.25（−14.2%）、
+  P8 22.36 → 19.39 µs（−13.3%）；比值 1.009/1.034/1.031。
+- P6 trace：base busy 17.22/span 87.74（topk 起点 77.04）；
+  candidate busy 16.72/span 32.42（topk 起点 21.78）；CANN 16.29。
+- 结论：收益主要来自提交间隔；P6–P8 采用 p60，P4/P5 保留 p59 显式绑定。
+- 证据：`runs/p60-develop/`、`ROUND_p60.md`
