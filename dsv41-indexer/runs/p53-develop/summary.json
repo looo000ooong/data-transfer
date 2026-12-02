@@ -1,0 +1,36 @@
+{
+  "round": "p53",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p50_hist_register",
+    "source": "runs/p50-develop/sources/p50_hist_register.py",
+    "note": "sharded long-decode topk rejected; flat selector retained"
+  },
+  "correctness": {
+    "P6": {"shards": [2, 4, 8], "flat": "pass", "sharded": "pass", "ties": "pass"},
+    "P7": {"shards": [2, 4, 8], "flat": "pass", "sharded": "pass"},
+    "P8": {"shards": [2, 4, 8], "flat": "pass", "sharded": "pass"}
+  },
+  "sharded_timing_us": {
+    "P6": {"flat": 12.34, "sh2": 32.87, "sh4": 33.84, "sh8": 58.41},
+    "P7": {"flat": 12.37, "sh2": 42.62, "sh4": 37.75, "sh8": 47.67},
+    "P8": {"flat": 12.32, "sh2": 42.65, "sh4": 33.56, "sh8": 37.72}
+  },
+  "device_segments_us": {
+    "P6_flat": {"main_kernel": 11.39, "total": 11.39},
+    "P6_sh2": {"local": 7.03, "merge": 3.35, "add": 2.57, "cast": 1.33, "gather": 1.91, "total": 16.18},
+    "P8_flat": {"main_kernel": 11.46, "total": 11.46},
+    "P8_sh2": {"local": 7.02, "merge": 3.03, "add": 2.66, "cast": 1.20, "gather": 1.89, "total": 15.79}
+  },
+  "control_us": {
+    "P1": {"ours": 14.71, "cann": 17.06, "ratio": 1.16},
+    "P2": {"ours": 230.41, "cann": 217.17, "ratio": 0.943},
+    "P3": {"ours": 441.41, "cann": 394.33, "ratio": 0.893},
+    "P4": {"ours": 28.45, "cann": 20.30, "ratio": 0.713, "contention": true},
+    "P5": {"ours": 28.67, "cann": 24.33, "ratio": 0.849, "contention": true},
+    "P6": {"ours": 22.27, "cann": 20.79, "ratio": 0.934},
+    "P7": {"ours": 22.73, "cann": 18.93, "ratio": 0.833},
+    "P8": {"ours": 22.67, "cann": 20.93, "ratio": 0.923}
+  }
+}

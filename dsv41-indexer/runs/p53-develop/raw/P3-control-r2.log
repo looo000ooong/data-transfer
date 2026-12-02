@@ -1,0 +1,14 @@
+{"label": "p50_hist_register", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p52-develop/sources/p50_hist_register.py", "sha256": "c295b7f0c99f6933fa7736808b85864899aaa03da33a8daa2a3c60bc518cf1a7"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 20:37:12  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 20:37:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p50_hist_register", "correctness": "pass"}
+{"case": "P3", "variant": "p50_hist_register", "p50_us": 441.409763880074, "p90_us": 442.1448102220893, "samples_us": [441.56801886856556, 441.2515088915825, 441.7603136971593, 440.87888672947884, 442.1448102220893, 441.24049600213766], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P3", "cann_amort_us": 394.3260991945863}

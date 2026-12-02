@@ -1,0 +1,19 @@
+{"label": "p50_hist_register", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p52-develop/sources/p50_hist_register.py", "sha256": "c295b7f0c99f6933fa7736808b85864899aaa03da33a8daa2a3c60bc518cf1a7"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P6", "variant": "flat", "shards": 8, "fixture": "bench", "correctness": "pass"}
+2026-12-02 20:33:49  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 20:33:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-02 20:33:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 20:34:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P6", "variant": "sharded", "shards": 8, "fixture": "bench", "correctness": "pass"}
+{"case": "P6", "variant": "flat", "p50_us": 15.64699923619628, "p90_us": 19.021588377654552, "samples_us": [19.021588377654552, 15.86980652064085, 15.327008441090584, 15.562400221824646, 15.30300360172987, 15.731598250567913], "calls_per_sample": 10, "warmup": 3}
+{"case": "P6", "variant": "sharded", "p50_us": 58.40705707669258, "p90_us": 63.68549074977636, "samples_us": [63.68549074977636, 60.020992532372475, 57.70449060946703, 58.06600674986839, 58.74810740351677, 57.26180970668793], "calls_per_sample": 10, "warmup": 3}
+{"case": "P6", "variant": "local", "p50_us": 15.020009595900774, "p90_us": 16.14619977772236, "samples_us": [16.14619977772236, 15.023513697087765, 15.042605809867382, 15.016505494713783, 14.529703184962273, 14.112191274762154], "calls_per_sample": 10, "warmup": 3}
+{"case": "P6", "variant": "merge", "p50_us": 16.896799206733704, "p90_us": 17.50329975038767, "samples_us": [17.004413530230522, 17.103692516684532, 16.47369936108589, 17.50329975038767, 16.789184883236885, 16.73509832471609], "calls_per_sample": 10, "warmup": 3}
+{"case": "P6", "variant": "stitch", "p50_us": 25.275396183133125, "p90_us": 25.90389922261238, "samples_us": [25.17569810152054, 24.47068691253662, 25.90389922261238, 25.66850744187832, 25.375094264745712, 23.81480298936367], "calls_per_sample": 10, "warmup": 3}

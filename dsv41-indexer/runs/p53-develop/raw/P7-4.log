@@ -1,0 +1,15 @@
+{"label": "p50_hist_register", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p52-develop/sources/p50_hist_register.py", "sha256": "c295b7f0c99f6933fa7736808b85864899aaa03da33a8daa2a3c60bc518cf1a7"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P7", "variant": "flat", "shards": 4, "fixture": "bench", "correctness": "pass"}
+{"case": "P7", "variant": "sharded", "shards": 4, "fixture": "bench", "correctness": "pass"}
+{"case": "P7", "variant": "flat", "p50_us": 12.203806545585394, "p90_us": 12.986408546566963, "samples_us": [12.986408546566963, 12.527802027761936, 12.203305959701538, 12.20430713146925, 11.78770326077938, 11.994014494121075], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "variant": "sharded", "p50_us": 37.748587783426046, "p90_us": 38.147205486893654, "samples_us": [37.80268598347902, 37.93779760599136, 37.174695171415806, 37.69448958337307, 37.07059659063816, 38.147205486893654], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "variant": "local", "p50_us": 7.9188961535692215, "p90_us": 8.392613381147385, "samples_us": [8.392613381147385, 7.912889122962952, 7.924903184175491, 8.026091381907463, 7.796706631779671, 7.827812805771828], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "variant": "merge", "p50_us": 8.788157720118761, "p90_us": 8.885306306183338, "samples_us": [8.73710960149765, 8.854200132191181, 8.401600643992424, 8.839205838739872, 8.36860854178667, 8.885306306183338], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "variant": "stitch", "p50_us": 13.63289775326848, "p90_us": 14.460715465247631, "samples_us": [14.460715465247631, 13.57230357825756, 14.424603432416916, 13.595307245850563, 13.670488260686398, 13.356003910303116], "calls_per_sample": 10, "warmup": 3}

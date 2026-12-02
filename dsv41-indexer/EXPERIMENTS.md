@@ -469,3 +469,20 @@
   （topk 10.78）µs。
 - 结论：p52 不采用，保留 p50_hist_register。
 - 证据：`runs/p52-develop/`、`ROUND_p52.md`
+
+## E31（p53-develop，长 decode 分片 top-k）
+
+- 来源：`todo/p53/README.md`；`sharded_topk.py` 把 32768 列 score 行切成
+  2/4/8 个连续 shard，各做 K=512 局部选择，再对拼接候选做同一选择器，
+  用 add/cast/gather 恢复全局索引。
+- 精度：P6/P7/P8 × 2/4/8 的 flat 与 sharded 全过；P6 ties（并列 +
+  每片 513–521 候选）全过。
+- 计时：P6 flat 12.34 vs sharded 32.87/33.84/58.41；P7 12.37 vs
+  42.62/37.75/47.67；P8 12.32 vs 42.65/33.56/37.72。
+- 设备分段：P6 局部 7.03（flat 11.39）+ 归并 3.35 + add 2.57 + cast 1.33
+  + gather 1.91 = 16.18；P8 15.79 vs 11.46。
+- 结论：局部选择可并行，但归并与索引恢复的代价超过收益，不实现分片归并；
+  长 decode 保留平面选择器。
+- 控制组：P1 14.71、P2 230.41、P3 441.41、P4 28.45、P5 28.67、P6 22.27、
+  P7 22.73、P8 22.67 µs（P4/P5 争用）。
+- 证据：`runs/p53-develop/`、`ROUND_p53.md`

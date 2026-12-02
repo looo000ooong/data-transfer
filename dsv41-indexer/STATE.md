@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p52-develop 完成——尾向量按需清零中性，保留 p50_hist_register
+- 当前阶段：p53-develop 完成——长 decode 分片 top-k 无收益，保留平面选择器
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -167,3 +167,15 @@
 - 设备 trace：P6 busy 17.04/span 117.65（topk 10.85）、P8 16.93/63.19
   （topk 10.78）µs，与 p50/p51 一致。
 - **保留 `p50_hist_register` 为当前最优。**
+
+## p53 追加
+
+- 长 decode 分片 top-k 原型：P6/P7/P8 × 2/4/8 的 flat 与 sharded 精度全过，
+  P6 ties fixture（并列 + 每片 513–521 候选）全过。
+- 分片整体更慢：P6 32.87/33.84/58.41 vs flat 12.34；P7 42.62/37.75/47.67
+  vs 12.37；P8 42.65/33.56/37.72 vs 12.32。
+- 设备分段：P6 局部选择 7.03（flat 11.39），归并 3.35 + add 2.57 + cast 1.33
+  + gather 1.91 = 16.18；P8 15.79 vs 11.46。局部并行收益被归并/索引恢复抵消。
+- 控制组：P1 14.71、P2 230.41、P3 441.41、P4 28.45、P5 28.67、P6 22.27、
+  P7 22.73、P8 22.67 µs；P4/P5 受设备争用。
+- **长 decode 保留平面选择器；交付仍为 `p50_hist_register`。**
