@@ -1,0 +1,23 @@
+{
+  "round": "p47",
+  "tilelang_commit": "f31c019d",
+  "device": "162 ASCEND_RT_VISIBLE_DEVICES=4",
+  "p1": {
+    "hybrid_us": 25.61, "p1_identity_us": 30.85, "p1_identity_cached_us": 24.98,
+    "cann_us": 22.49, "device_busy_us": 15.38, "device_span_us": 168.14,
+    "kernels": {"BroadcastTo": 2.62, "main_kernel": [12.73, 12.76]},
+    "correctness": "pass"
+  },
+  "p1_p8": {
+    "P1": [30.85, 22.49, 0.729], "P2": [237.91, 217.75, 0.915],
+    "P3": [457.87, 397.31, 0.868], "P4": [21.77, 19.25, 0.884],
+    "P5": [23.72, 20.07, 0.846], "P6": [22.61, 19.42, 0.859],
+    "P7": [22.03, 21.05, 0.955], "P8": [21.67, 20.52, 0.947]
+  },
+  "conclusions": [
+    "p1_identity kernel device busy 15.38us beats CANN 15.94us",
+    "whole-call slower due to BroadcastTo lengths packing and launch gaps",
+    "caching vis/packed outside the call gives 24.98us, slightly better than hybrid",
+    "P2-P8 same path as hybrid, all correctness pass"
+  ]
+}

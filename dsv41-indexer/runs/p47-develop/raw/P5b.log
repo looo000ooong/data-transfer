@@ -1,0 +1,12 @@
+{"label": "p1_identity", "source": "/tmp/indexer-p47/sources/p1_identity.py", "sha256": "87a6da980fec8d08742705f4a1eb8b46b7d4621f59c2df00f2819d37553aa885"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P5", "variant": "p1_identity", "correctness": "pass"}
+{"case": "P5", "variant": "p1_identity", "p50_us": 23.71954033151269, "p90_us": 25.554397143423557, "samples_us": [25.554397143423557, 23.749610409140587, 23.735594004392624, 23.383996449410915, 23.34399614483118, 23.703486658632755], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P5", "cann_amort_us": 20.07409930229187}

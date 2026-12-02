@@ -369,3 +369,21 @@
 - P4–P8 沿用 E23 设备 busy：P4 5.70/9.77、P5 9.25/11.00、P6 17.39/16.84、
   P7 17.35/16.27、P8 17.13/15.74。
 - 证据：`runs/p46-develop/`、`ROUND_p46.md`
+
+## E25（p47-develop，P1 恒等融合上板）
+
+- 来源：`todo/p47/README.md`；`build.py` 从 p43 hybrid 的 M-split score 生成
+  `p1_identity`，固定物理 K=256，一次混合核写 FP32 values + 升序 indices。
+- P1 精度 pass（512 行覆盖 cl 0–256）。
+- P1 计时：hybrid 25.61、p1_identity 30.85、p1_identity_cached 24.98、
+  CANN 22.49 µs。性能比分别为 0.878 / 0.729 / 0.889。
+- 设备：`p1_identity` busy 15.38 µs（hybrid 23.38、CANN 15.94），
+  span 168.14 µs；任务 BroadcastTo 2.62 + main_kernel 12.73/12.76。
+  kernel 本体已达标，整次调用慢在 lengths 打包与 launch 间隔。
+- `p1_identity_cached` 按 `compress_lens.data_ptr()` 缓存 vis/packed，
+  重复调用不再触发 BroadcastTo，整次调用 24.98 µs。
+- P1–P8（p1_identity）：P1 0.729、P2 0.915、P3 0.868、P4 0.884、P5 0.846、
+  P6 0.859、P7 0.955、P8 0.947（CANN/ours）。P5 首次 61.54 µs 为噪声，
+  复测 23.72 µs。
+- 结论：p1_identity 可用，但需把 lengths 打包移出算子调用。
+- 证据：`runs/p47-develop/`、`ROUND_p47.md`

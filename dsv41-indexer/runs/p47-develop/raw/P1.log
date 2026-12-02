@@ -1,0 +1,21 @@
+{"label": "hybrid", "source": "/tmp/indexer-p47/sources/hybrid.py", "sha256": "b0992d459b296132c610314bfdedae08eb827481c0adb234399559ac1aa34938"}
+{"label": "p1_identity", "source": "/tmp/indexer-p47/sources/p1_identity.py", "sha256": "87a6da980fec8d08742705f4a1eb8b46b7d4621f59c2df00f2819d37553aa885"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 17:45:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 17:46:01  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-02 17:46:01  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 17:46:15  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P1", "variant": "hybrid", "correctness": "pass"}
+2026-12-02 17:46:15  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 17:46:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P1", "variant": "p1_identity", "correctness": "pass"}
+{"case": "P1", "variant": "hybrid", "p50_us": 25.610346347093582, "p90_us": 28.040003962814808, "samples_us": [28.040003962814808, 26.013003662228584, 25.257794186472893, 25.46908799558878, 24.933391250669956, 25.751604698598385], "calls_per_sample": 10, "warmup": 3}
+{"case": "P1", "variant": "p1_identity", "p50_us": 30.848244205117226, "p90_us": 32.01800864189863, "samples_us": [32.01800864189863, 30.734087340533733, 31.175720505416393, 30.84619529545307, 30.80919850617647, 30.85029311478138], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P1", "cann_amort_us": 22.486806847155094}

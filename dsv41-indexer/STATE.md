@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p46-develop 完成——compact_lengths 与 P3 流水
+- 当前阶段：p47-develop 完成——P1 恒等融合上板
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -93,3 +93,14 @@
   恒等 VF + UB→GM，物理宽度 256，需新写 P1 专用 kernel。
 - P4–P8 沿用 p45 设备 busy：P4 5.70/9.77、P5 9.25/11.00、P6 17.39/16.84、
   P7 17.35/16.27、P8 17.13/15.74（ours/CANN）。
+
+## p47 追加
+
+- `p1_identity`（从 p41 M-split score 生成，固定物理 K=256，一次混合核写
+  FP32 values + 升序 indices）P1 独立参考 pass。
+- 设备 busy 15.38 µs（hybrid 23.38、CANN 15.94），kernel 本体已达标。
+- 但整次调用 30.85 µs（hybrid 25.61）：多一次 BroadcastTo lengths 打包
+  （2.62 µs）与 launch 间隔（span 168.14 µs）。
+- 把 vis/packed 缓存到调用外：24.98 µs（性能比 0.889），略快于 hybrid。
+- P2–P8 与 hybrid 同路径，精度全过；同轮性能比 0.85–0.96。
+- 结论：正式采用 p1_identity 需把 lengths 打包移出算子调用。

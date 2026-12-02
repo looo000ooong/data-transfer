@@ -157,3 +157,11 @@ p38 已筛出可提升的候选，但交付尚未更新。
 - P2/P3：AIV Vec 65.6% 是最忙段，优先减少 top-k 扫描/epilogue 的向量指令；
   compact_lengths 可合入，但收益仅 −0.5%。
 - P4–P8：P4/P5 设备已优于 CANN，不要再融合；P6 的 top-k 单段 10.98 µs 单独采集。
+
+## p47 之后
+
+- P1：把 lengths 打包（vis/packed）移到算子外或做缓存，再按正式入口重测；
+  kernel 设备时间已优于 CANN（15.38 vs 15.94）。
+- P3：用 InstrTimeline/分阶段标记把 epilogue 与 selector 对应到同一构建，
+  优先优化实测关键段；p46 的 AIV Vec 65.6% 仍是主要依据。
+- P2/P4–P8：保持 hybrid 控制；P5 注意设备噪声，复测确认。
