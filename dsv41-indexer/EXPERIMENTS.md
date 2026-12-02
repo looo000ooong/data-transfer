@@ -352,3 +352,20 @@
   launch 间隔，不应再融合；P2/P3 设备比 0.91/0.80；P6–P8 已接近 CANN。
 - 证据：`runs/p45-develop/raw/device_summary.json`、`ROUND_p45.md`；
   原始 trace `/home/w00933195/p45-traces/`。
+
+## E24（p46-develop，按设备任务拆分候选）
+
+- 来源：`todo/p46/README.md`；控制组 p43 `hybrid`。
+- `compact_lengths`：`cl_pack`/`length_pair`/expand 从 64 个 int32 降到 8 个
+  （32B 对齐）。P2 237.28→236.13 µs（−0.49%）、P3 457.69→455.08 µs（−0.57%）；
+  两者独立参考精度 pass。仍调用 BroadcastTo。
+- P3 融合 kernel msprof（`--kernel-name=main_kernel`，设备 4）：
+  `main_kernel, mix, 472.195 µs, Block Dim 28, Mix Block Dim 56`。
+  PipeUtilization 均值：AIV Vec 0.656、AIC Fixpipe 0.538、Cube 0.499、
+  AIC MTE2 0.505、AIV scalar 0.102、AIV MTE2 0.121、AIV MTE3 0.075。
+  AIV 向量最忙，top-k 未完全隐藏（与 E15 一致）。
+- P1 恒等输出未落地；方案为 p41 M-split 整行所有权 + lengths GM→UB +
+  恒等 VF + UB→GM，物理宽度 256。
+- P4–P8 沿用 E23 设备 busy：P4 5.70/9.77、P5 9.25/11.00、P6 17.39/16.84、
+  P7 17.35/16.27、P8 17.13/15.74。
+- 证据：`runs/p46-develop/`、`ROUND_p46.md`

@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p45-develop 完成——设备调用链与融合收益核对
+- 当前阶段：p46-develop 完成——compact_lengths 与 P3 流水
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -81,3 +81,15 @@
 - P4/P5 设备时间已优于 CANN，墙钟差来自 launch 间隔（span−busy 50.6/63.4 µs）。
 - P6 的 top-k 单段 10.98 µs，是最大分段。
 - 设备 3 本轮出现 507035，改用设备 4。
+
+## p46 追加
+
+- `compact_lengths`（长度广播 64→8 个 int32，32B 对齐）通过 P2/P3 独立精度：
+  P2 237.28→236.13 µs（−0.49%）、P3 457.69→455.08 µs（−0.57%）。
+- P3 融合 kernel msprof：`main_kernel, mix, 472.195 µs, 28 blocks, 56 mix blocks`；
+  AIV Vec 65.6%、AIC Fixpipe 53.8%、Cube 49.9%、AIC MTE2 50.5%。
+  AIV 向量是最忙段，top-k 未完全隐藏。
+- P1 恒等输出仍未落地；方案为 p41 M-split 整行所有权 + lengths GM→UB +
+  恒等 VF + UB→GM，物理宽度 256，需新写 P1 专用 kernel。
+- P4–P8 沿用 p45 设备 busy：P4 5.70/9.77、P5 9.25/11.00、P6 17.39/16.84、
+  P7 17.35/16.27、P8 17.13/15.74（ours/CANN）。

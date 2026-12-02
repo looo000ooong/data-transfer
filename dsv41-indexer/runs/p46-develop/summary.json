@@ -1,0 +1,13 @@
+{
+  "round": "p46",
+  "tilelang_commit": "f31c019d",
+  "device": "162 ASCEND_RT_VISIBLE_DEVICES=4",
+  "control": "p43 hybrid",
+  "compact_lengths": {
+    "P2": {"hybrid_us": 237.28, "compact_us": 236.13, "delta_pct": -0.49, "cann_us": 216.97, "correctness": "pass"},
+    "P3": {"hybrid_us": 457.69, "compact_us": 455.08, "delta_pct": -0.57, "cann_us": 388.96, "correctness": "pass"}
+  },
+  "p3_pipe": {"op": "main_kernel", "type": "mix", "duration_us": 472.195, "block_dim": 28, "mix_block_dim": 56, "aiv_vec_ratio": 0.656, "aic_fixpipe_ratio": 0.538, "aic_cube_ratio": 0.499, "aic_mte2_ratio": 0.505},
+  "p1_identity": {"status": "not landed", "plan": "p41 M-split row ownership + lengths GM->UB + identity VF + UB->GM, physical width 256"},
+  "p4_p8_device_busy_us": {"P4": [5.70, 9.77], "P5": [9.25, 11.00], "P6": [17.39, 16.84], "P7": [17.35, 16.27], "P8": [17.13, 15.74]}
+}

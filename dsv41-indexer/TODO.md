@@ -145,3 +145,11 @@ p38 已筛出可提升的候选，但交付尚未更新。
 - P2/P3：保留 M-split UB，按设备数据压 top-k 与下一组 GEMM 的交叠。
 - P6–P8：保留长 K 分片；P6 的 top-k 单段 10.98 µs 是最大分段。
 - 原始 trace 在 `/home/w00933195/p45-traces/`（约 4.5 MB，未入仓）。
+
+## p46 之后
+
+- P1：新写 P1 专用 kernel，用 p41 M-split 整行所有权，把有效 score、顺序索引、
+  无效填尾写进同一 kernel；物理宽度 256；先离线核对行映射与 launch。
+- P2/P3：AIV Vec 65.6% 是最忙段，优先减少 top-k 扫描/epilogue 的向量指令；
+  compact_lengths 可合入，但收益仅 −0.5%。
+- P4–P8：P4/P5 设备已优于 CANN，不要再融合；P6 的 top-k 单段 10.98 µs 单独采集。
