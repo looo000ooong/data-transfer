@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p44-develop 完成——分形状验证融合收益（P1 未落地、P4/P5 融合不可行）
+- 当前阶段：p45-develop 完成——设备调用链与融合收益核对
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -66,3 +66,18 @@
   `--kernel-name=main_kernel` 未命中、10 launch 超时。
 - 统一候选仍是 p43 hybrid；性能比 P1 0.82、P2 0.91、P3 0.88、P4 0.91、
   P5 1.00、P6 0.90、P7 0.95、P8 0.91。
+
+## p45 追加
+
+- 用原生 torch_npu.profiler（Level1 + PipeUtilization）采到 8 例候选与 8 例 CANN
+  的设备区间并集与首尾 span；原始 trace 在 `/home/w00933195/p45-traces/`。
+- 我们的调用固定 3 个 `main_kernel` launch；CANN 是 1 个 LightningIndexerV2（2 stream）。
+- 设备 busy（µs，ours / CANN / 性能比）：P1 23.38/15.94/0.68、
+  P2 234.0/213.5/0.91、P3 452.7/362.4/0.80、P4 5.70/9.77/1.72、
+  P5 9.25/11.00/1.19、P6 17.39/16.84/0.97、P7 17.35/16.27/0.94、
+  P8 17.13/15.74/0.92。
+- P1 三个 kernel 15.86/15.88/7.49 µs，最后是 top-k；去掉它可回到 ~15.9，与 CANN 持平。
+- P2 融合 kernel 的 AIC/AIV 各约 230.6 µs，已完全重叠。
+- P4/P5 设备时间已优于 CANN，墙钟差来自 launch 间隔（span−busy 50.6/63.4 µs）。
+- P6 的 top-k 单段 10.98 µs，是最大分段。
+- 设备 3 本轮出现 507035，改用设备 4。

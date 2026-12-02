@@ -130,3 +130,14 @@ p38 已筛出可提升的候选，但交付尚未更新。
   不要靠放宽分派。
 - 设备时间：先用完整调用 trace 确认真实 kernel 名与 launch 序号，再用
   `--kernel-name`/skip 精确选择；MSTX 在本机不可用。
+
+## p45 之后
+
+- P1：从 p41 M-split epilogue 起步，两个 AIV 各写一条 query，lengths 先 GM→UB，
+  用 mode-1 M-split 输出映射确定各自行，恒等输出 VF + UB→GM copy，物理宽度 256；
+  目标 3 次 launch → 1 次，设备时间回到 ~15.9 µs。
+- P4/P5：设备时间已优于 CANN，不要再做融合；优先减少 launch（3→1/2）压缩
+  span−busy（50.6/63.4 µs）。
+- P2/P3：保留 M-split UB，按设备数据压 top-k 与下一组 GEMM 的交叠。
+- P6–P8：保留长 K 分片；P6 的 top-k 单段 10.98 µs 是最大分段。
+- 原始 trace 在 `/home/w00933195/p45-traces/`（约 4.5 MB，未入仓）。

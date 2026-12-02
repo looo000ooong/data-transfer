@@ -1,0 +1,302 @@
+{
+  "P1": {
+    "ours": {
+      "busy_us": 23.376,
+      "span_us": 41.951,
+      "kernel_us": 39.236,
+      "count": 3.0,
+      "kernels": {
+        "main_kernel": {
+          "count": 3,
+          "total_us": 39.236,
+          "each_us": [
+            15.86,
+            15.884,
+            7.492
+          ]
+        }
+      }
+    },
+    "cann": {
+      "busy_us": 15.943,
+      "span_us": 15.943,
+      "kernel_us": 31.862,
+      "count": 2.0,
+      "kernels": {
+        "LightningIndexerV2_c3b71fd02e040fb5a92f73c872e1da7d_203547": {
+          "count": 2,
+          "total_us": 31.862,
+          "each_us": [
+            15.919,
+            15.943
+          ]
+        }
+      }
+    },
+    "ratio_cann_over_ours": 0.682
+  },
+  "P2": {
+    "ours": {
+      "busy_us": 233.994,
+      "span_us": 328.868,
+      "kernel_us": 464.561,
+      "count": 3.0,
+      "kernels": {
+        "BroadcastTo_7538f6ca8b4e71ac38750eb26a539cca7_high_performance_11001": {
+          "count": 1,
+          "total_us": 3.402,
+          "each_us": [
+            3.402
+          ]
+        },
+        "main_kernel": {
+          "count": 2,
+          "total_us": 461.159,
+          "each_us": [
+            230.567,
+            230.592
+          ]
+        }
+      }
+    },
+    "cann": {
+      "busy_us": 213.545,
+      "span_us": 213.545,
+      "kernel_us": 427.065,
+      "count": 2.0,
+      "kernels": {
+        "LightningIndexerV2_c3b71fd02e040fb5a92f73c872e1da7d_203547": {
+          "count": 2,
+          "total_us": 427.065,
+          "each_us": [
+            213.52,
+            213.545
+          ]
+        }
+      }
+    },
+    "ratio_cann_over_ours": 0.9126
+  },
+  "P3": {
+    "ours": {
+      "busy_us": 452.655,
+      "span_us": 540.225,
+      "kernel_us": 901.283,
+      "count": 3.0,
+      "kernels": {
+        "BroadcastTo_7538f6ca8b4e71ac38750eb26a539cca7_high_performance_11001": {
+          "count": 1,
+          "total_us": 4.003,
+          "each_us": [
+            4.003
+          ]
+        },
+        "main_kernel": {
+          "count": 2,
+          "total_us": 897.28,
+          "each_us": [
+            448.628,
+            448.652
+          ]
+        }
+      }
+    },
+    "cann": {
+      "busy_us": 362.409,
+      "span_us": 362.409,
+      "kernel_us": 724.794,
+      "count": 2.0,
+      "kernels": {
+        "LightningIndexerV2_c3b71fd02e040fb5a92f73c872e1da7d_203547": {
+          "count": 2,
+          "total_us": 724.794,
+          "each_us": [
+            362.385,
+            362.409
+          ]
+        }
+      }
+    },
+    "ratio_cann_over_ours": 0.8006
+  },
+  "P4": {
+    "ours": {
+      "busy_us": 5.698,
+      "span_us": 56.251,
+      "kernel_us": 8.729,
+      "count": 3.0,
+      "kernels": {
+        "main_kernel": {
+          "count": 3,
+          "total_us": 8.729,
+          "each_us": [
+            3.031,
+            3.055,
+            2.643
+          ]
+        }
+      }
+    },
+    "cann": {
+      "busy_us": 9.772,
+      "span_us": 9.772,
+      "kernel_us": 19.52,
+      "count": 2.0,
+      "kernels": {
+        "LightningIndexerV2_c3b71fd02e040fb5a92f73c872e1da7d_203547": {
+          "count": 2,
+          "total_us": 19.52,
+          "each_us": [
+            9.748,
+            9.772
+          ]
+        }
+      }
+    },
+    "ratio_cann_over_ours": 1.715
+  },
+  "P5": {
+    "ours": {
+      "busy_us": 9.25,
+      "span_us": 72.562,
+      "kernel_us": 15.271,
+      "count": 3.0,
+      "kernels": {
+        "main_kernel": {
+          "count": 3,
+          "total_us": 15.271,
+          "each_us": [
+            6.021,
+            6.045,
+            3.205
+          ]
+        }
+      }
+    },
+    "cann": {
+      "busy_us": 10.996,
+      "span_us": 10.996,
+      "kernel_us": 21.968,
+      "count": 2.0,
+      "kernels": {
+        "LightningIndexerV2_c3b71fd02e040fb5a92f73c872e1da7d_203547": {
+          "count": 2,
+          "total_us": 21.968,
+          "each_us": [
+            10.972,
+            10.996
+          ]
+        }
+      }
+    },
+    "ratio_cann_over_ours": 1.1888
+  },
+  "P6": {
+    "ours": {
+      "busy_us": 17.39,
+      "span_us": 57.211,
+      "kernel_us": 23.772,
+      "count": 3.0,
+      "kernels": {
+        "main_kernel": {
+          "count": 3,
+          "total_us": 23.772,
+          "each_us": [
+            6.382,
+            6.406,
+            10.984
+          ]
+        }
+      }
+    },
+    "cann": {
+      "busy_us": 16.841,
+      "span_us": 16.841,
+      "kernel_us": 33.658,
+      "count": 2.0,
+      "kernels": {
+        "LightningIndexerV2_c3b71fd02e040fb5a92f73c872e1da7d_203547": {
+          "count": 2,
+          "total_us": 33.658,
+          "each_us": [
+            16.817,
+            16.841
+          ]
+        }
+      }
+    },
+    "ratio_cann_over_ours": 0.9684
+  },
+  "P7": {
+    "ours": {
+      "busy_us": 17.348,
+      "span_us": 61.524,
+      "kernel_us": 23.582,
+      "count": 3.0,
+      "kernels": {
+        "main_kernel": {
+          "count": 3,
+          "total_us": 23.582,
+          "each_us": [
+            6.234,
+            6.259,
+            11.089
+          ]
+        }
+      }
+    },
+    "cann": {
+      "busy_us": 16.266,
+      "span_us": 16.266,
+      "kernel_us": 32.508,
+      "count": 2.0,
+      "kernels": {
+        "LightningIndexerV2_c3b71fd02e040fb5a92f73c872e1da7d_203547": {
+          "count": 2,
+          "total_us": 32.508,
+          "each_us": [
+            16.242,
+            16.266
+          ]
+        }
+      }
+    },
+    "ratio_cann_over_ours": 0.9376
+  },
+  "P8": {
+    "ours": {
+      "busy_us": 17.13,
+      "span_us": 53.707,
+      "kernel_us": 22.942,
+      "count": 3.0,
+      "kernels": {
+        "main_kernel": {
+          "count": 3,
+          "total_us": 22.942,
+          "each_us": [
+            5.812,
+            5.837,
+            11.293
+          ]
+        }
+      }
+    },
+    "cann": {
+      "busy_us": 15.744,
+      "span_us": 15.744,
+      "kernel_us": 31.464,
+      "count": 2.0,
+      "kernels": {
+        "LightningIndexerV2_c3b71fd02e040fb5a92f73c872e1da7d_203547": {
+          "count": 2,
+          "total_us": 31.464,
+          "each_us": [
+            15.72,
+            15.744
+          ]
+        }
+      }
+    },
+    "ratio_cann_over_ours": 0.9191
+  }
+}

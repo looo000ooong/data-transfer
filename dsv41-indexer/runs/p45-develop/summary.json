@@ -1,0 +1,20 @@
+{
+  "round": "p45",
+  "tilelang_commit": "f31c019d",
+  "device": "162 ASCEND_RT_VISIBLE_DEVICES=4",
+  "candidate": "p43 hybrid",
+  "profiler": "torch_npu.profiler Level1 + PipeUtilization",
+  "device_us": {
+    "P1": {"ours_busy": 23.38, "ours_span": 42.0, "cann_busy": 15.94, "cann_span": 15.94, "ratio": 0.68},
+    "P2": {"ours_busy": 234.0, "ours_span": 328.9, "cann_busy": 213.5, "cann_span": 213.5, "ratio": 0.91},
+    "P3": {"ours_busy": 452.7, "ours_span": 540.2, "cann_busy": 362.4, "cann_span": 362.4, "ratio": 0.80},
+    "P4": {"ours_busy": 5.70, "ours_span": 56.3, "cann_busy": 9.77, "cann_span": 9.77, "ratio": 1.72},
+    "P5": {"ours_busy": 9.25, "ours_span": 72.6, "cann_busy": 11.00, "cann_span": 11.00, "ratio": 1.19},
+    "P6": {"ours_busy": 17.39, "ours_span": 57.2, "cann_busy": 16.84, "cann_span": 16.84, "ratio": 0.97},
+    "P7": {"ours_busy": 17.35, "ours_span": 61.5, "cann_busy": 16.27, "cann_span": 16.27, "ratio": 0.94},
+    "P8": {"ours_busy": 17.13, "ours_span": 53.7, "cann_busy": 15.74, "cann_span": 15.74, "ratio": 0.92}
+  },
+  "kernels": {"ours_launches": 3, "cann_launches": 1, "P1": [15.86, 15.88, 7.49], "P2_main_us": 230.58, "P6_topk_us": 10.98},
+  "conclusions": ["P1 gap is the second (top-k) launch", "P4/P5 device time already beats CANN; wall gap is launch interval", "P2/P3 device ratios 0.91/0.80", "P6-P8 near CANN"],
+  "raw_traces": "/home/w00933195/p45-traces"
+}

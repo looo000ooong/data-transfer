@@ -329,3 +329,26 @@
 - 统一候选仍为 p43 `hybrid`；性能比 P1 0.82、P2 0.91、P3 0.88、P4 0.91、
   P5 1.00、P6 0.90、P7 0.95、P8 0.91。
 - 证据：`runs/p44-develop/`、`ROUND_p44.md`
+
+## E23（p45-develop，设备调用链与融合收益核对）
+
+- 来源：`todo/p45/README.md`；候选冻结 p43 `hybrid`。
+- 采集：原生 `torch_npu.profiler`（Level1 + PipeUtilization，CPU+NPU），
+  一次完整调用，`analyse_flag=False`，用 harness `profile_parser._parse_ffts_profile`
+  解析设备区间并集与首尾 span。设备 4（设备 3 出现 507035）。
+- 设备 busy / span（µs，ours vs CANN）：
+  P1 23.38/42.0 vs 15.94/15.94；P2 234.0/328.9 vs 213.5/213.5；
+  P3 452.7/540.2 vs 362.4/362.4；P4 5.70/56.3 vs 9.77/9.77；
+  P5 9.25/72.6 vs 11.00/11.00；P6 17.39/57.2 vs 16.84/16.84；
+  P7 17.35/61.5 vs 16.27/16.27；P8 17.13/53.7 vs 15.74/15.74。
+- 性能比（CANN/ours busy）：P1 0.68、P2 0.91、P3 0.80、P4 1.72、P5 1.19、
+  P6 0.97、P7 0.94、P8 0.92。
+- 我们的调用固定 3 个 `main_kernel` launch；CANN 1 个 LightningIndexerV2（2 stream）。
+  span−busy 即 launch 间隔：P1 18.6、P2 94.9、P3 87.5、P4 50.6、P5 63.4、
+  P6 39.8、P7 44.2、P8 36.6 µs。
+- 逐 kernel：P1 15.86/15.88/7.49；P2 BroadcastTo 3.40 + main 230.58×2；
+  P4 main 2.91×3；P5 6.02/6.04/3.21；P6 6.38/6.41/10.98。
+- 结论：P1 的差距就是 top-k 第二次 launch；P4/P5 设备已优于 CANN，墙钟差在
+  launch 间隔，不应再融合；P2/P3 设备比 0.91/0.80；P6–P8 已接近 CANN。
+- 证据：`runs/p45-develop/raw/device_summary.json`、`ROUND_p45.md`；
+  原始 trace `/home/w00933195/p45-traces/`。
