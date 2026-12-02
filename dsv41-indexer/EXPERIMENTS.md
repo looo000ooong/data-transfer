@@ -290,3 +290,20 @@
 - 本轮无新候选；最优仍为 p41 `m_split_ub`：P2 237.02（CANN 218.03，1.087x）、
   P3 457.97（CANN 392.93，1.166x）。
 - 证据：`runs/p42-develop/`（sources、raw、lowering、RESULT、summary）、`ROUND_p42.md`
+
+## E21（p43-develop，统一候选快速验证）
+
+- 来源：`todo/p43/README.md`；`build.py` 生成 `q_flat` 与 `hybrid`。
+- `q_flat`：p41 的 Q 搬运修复作用于当前交付；`hybrid`：P2/P3 走 p41
+  `m_split_ub`，其余六例走修复后交付。
+- 精度：P1–P8 全过；P1–P3 dense 独立参考 max_abs 6.1035e-5。
+- 同轮计时（p50 µs，hybrid / CANN，性能比 = CANN/hybrid）：P1 25.98/21.23（0.82）、
+  P2 237.62/215.89（0.91）、P3 459.81/404.94（0.88）、
+  P4 21.31/19.35（0.91）、P5 23.88/23.94（1.00）、
+  P6 23.01/20.68（0.90）、P7 21.58/20.51（0.95）、P8 21.60/19.60（0.91）。
+- **修正**：p41 变体集的 P4/P5 3.18x/2.93x 是缺 decode 快路径的构建差异，
+  不是 launch/固定开销；修复后性能比 0.91/1.00。
+- **作废**：p42 用 p36 组件时间相减得到的 topk 暴露比例（52%/43%），
+  不同布局/工作分配不可相减。
+- 待办：msprof 设备区间并集、逐 kernel 映射、PipeTimeline 尚未采集。
+- 证据：`runs/p43-develop/`（sources、raw、RESULT、summary）、`ROUND_p43.md`

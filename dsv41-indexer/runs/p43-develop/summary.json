@@ -1,0 +1,23 @@
+{
+  "round": "p43",
+  "tilelang_commit": "f31c019d",
+  "device": "162 ASCEND_RT_VISIBLE_DEVICES=3",
+  "candidates": ["q_flat", "hybrid"],
+  "correctness": "P1-P8 pass; dense max_abs 6.1035e-5 for P1-P3",
+  "timing_us": {
+    "P1": {"q_flat": 25.80, "hybrid": 25.98, "cann": 21.23, "ratio": 0.82},
+    "P2": {"q_flat": 295.60, "hybrid": 237.62, "cann": 215.89, "ratio": 0.91},
+    "P3": {"q_flat": 634.37, "hybrid": 459.81, "cann": 404.94, "ratio": 0.88},
+    "P4": {"q_flat": 20.97, "hybrid": 21.31, "cann": 19.35, "ratio": 0.91},
+    "P5": {"q_flat": 23.31, "hybrid": 23.88, "cann": 23.94, "ratio": 1.00},
+    "P6": {"q_flat": 22.84, "hybrid": 23.01, "cann": 20.68, "ratio": 0.90},
+    "P7": {"q_flat": 21.54, "hybrid": 21.58, "cann": 20.51, "ratio": 0.95},
+    "P8": {"q_flat": 21.35, "hybrid": 21.60, "cann": 19.60, "ratio": 0.91}
+  },
+  "conclusions": [
+    "hybrid is the single-track candidate",
+    "P4/P5 3x in p41 was an artifact of the variant set lacking delivery decode fast path; now 1.10x/1.00x",
+    "p42 component subtraction invalidated",
+    "msprof device-time collection still pending"
+  ]
+}

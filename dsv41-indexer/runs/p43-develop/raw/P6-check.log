@@ -1,0 +1,19 @@
+{"label": "q_flat", "source": "/tmp/indexer-p43/sources/q_flat.py", "sha256": "00b6405d3a0acc22fde35442fbca9023efe3df529d34db2a574800bf2b79154f"}
+{"label": "hybrid", "source": "/tmp/indexer-p43/sources/hybrid.py", "sha256": "b0992d459b296132c610314bfdedae08eb827481c0adb234399559ac1aa34938"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 15:51:37  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 15:51:48  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P6", "variant": "q_flat", "correctness": "pass"}
+2026-12-02 15:51:48  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-02 15:51:48  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P6", "variant": "hybrid", "correctness": "pass"}
+{"case": "P6", "variant": "q_flat", "p50_us": 22.84119836986065, "p90_us": 24.131196551024914, "samples_us": [24.131196551024914, 22.7650860324502, 22.859196178615093, 22.560800425708294, 23.64339306950569, 22.823200561106205], "calls_per_sample": 10, "warmup": 3}
+{"case": "P6", "variant": "hybrid", "p50_us": 23.010943550616503, "p90_us": 23.37009645998478, "samples_us": [23.37009645998478, 22.81919587403536, 22.972398437559605, 22.7510929107666, 23.0494886636734, 23.240898735821247], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P6", "cann_amort_us": 20.677014254033566}

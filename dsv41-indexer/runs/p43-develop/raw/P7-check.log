@@ -1,0 +1,17 @@
+{"label": "q_flat", "source": "/tmp/indexer-p43/sources/q_flat.py", "sha256": "00b6405d3a0acc22fde35442fbca9023efe3df529d34db2a574800bf2b79154f"}
+{"label": "hybrid", "source": "/tmp/indexer-p43/sources/hybrid.py", "sha256": "b0992d459b296132c610314bfdedae08eb827481c0adb234399559ac1aa34938"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P7", "variant": "q_flat", "correctness": "pass"}
+2026-12-02 15:51:56  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-02 15:51:56  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P7", "variant": "hybrid", "correctness": "pass"}
+{"case": "P7", "variant": "q_flat", "p50_us": 21.537253633141518, "p90_us": 22.59791363030672, "samples_us": [22.573815658688545, 22.59791363030672, 21.485215984284878, 21.556299179792404, 21.51820808649063, 21.454202942550182], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "variant": "hybrid", "p50_us": 21.584355272352695, "p90_us": 22.143195383250713, "samples_us": [22.143195383250713, 21.52028027921915, 21.579395979642868, 21.502189338207245, 21.589314565062523, 21.931901574134827], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P7", "cann_amort_us": 20.504696294665337}

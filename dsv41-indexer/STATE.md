@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p42-develop 完成——多缓冲与 CV 串行诊断（无新候选）
+- 当前阶段：p43-develop 完成——统一候选 hybrid 快速验证
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -43,3 +43,13 @@
   P6 ~0.85、P7 0.87、P8 0.80。
 - 两套口径不能混用：融合变体集的 P1/P4–P8 路径没有 p37 交付的 decode 快路径；
   P1 交付的 0.70 因奇数行 bug 不可信。统一口径需把 q_flat 合入交付并重跑 P1–P8。
+
+## p43 追加
+
+- `hybrid` = `q_flat`（修复交付 Q 搬运）+ P2/P3 走 p41 `m_split_ub`，其余六例走修复后交付。
+- 精度：P1–P8 全过；P1–P3 dense 独立参考 max_abs 6.10e-5。
+- 同轮性能比（CANN/hybrid，越大越好）：P1 0.82、P2 0.91、P3 0.88、P4 0.91、
+  P5 1.00、P6 0.90、P7 0.95、P8 0.91。
+- P4/P5 的 3x 是 p41 变体集缺 decode 快路径造成的假象，已排除。
+- p42 的组件相减（topk 暴露 52%/43%）作废。
+- 待办：msprof 设备区间并集与逐 kernel 映射尚未采集。
