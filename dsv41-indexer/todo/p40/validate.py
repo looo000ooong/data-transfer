@@ -1,0 +1,71 @@
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+from run import PROJECT
+
+sys.path.insert(0, str(PROJECT / "todo/p37"))
+import probe
+import torch
+
+
+def reference(q, k, weights):
+    batch, rows, heads, dim = q.shape
+    q, k, weights = (x.cpu().float() for x in (q, k, weights))
+    logits = torch.empty(batch, rows, k.shape[1], dtype=torch.float32)
+    for b in range(batch):
+        for r in range(0, rows, 16):
+            q_tile = q[b, r:r+16]
+            dot = q_tile.reshape(-1, dim) @ k[b].T
+            dot = dot.reshape(-1, heads, k.shape[1])
+            logits[b, r:r+16] = (dot.relu_() * weights[b, r:r+16, :, None]).sum(dim=1)
+    return logits.flatten(0, 1)
+
+
+def main(src, case):
+    names = ["B_fix", "C_offset"] if case in ("P2", "P3") else ["B_fix"]
+    mods = {name: probe.load(src / f"{name}.py", name) for name in names}
+    sys.modules["indexer_fwd_v41"] = mods["B_fix"]
+    sys.path.insert(0, str(PROJECT / "bench"))
+    import bench_spec as spec
+
+    _, b, s, length, ratio, _ = next(row for row in spec.CASES if row[0] == case)
+    n = length // ratio
+    k_count = min(512, n)
+    q, keys, weights = spec.make_inputs(b, s, n, ratio)
+    q = spec.fp4_fake_quant(q)
+    keys = spec.fp4_fake_quant(keys[:, :, 0, :])
+    lengths = spec.visible_lens(s, n, ratio).repeat(b, 1)
+    lens = lengths.npu()
+    expected = reference(q, keys, weights)
+    calls = {}
+    pad = (-n) % 512
+    single_keys = torch.cat((keys[0], keys.new_zeros(pad, spec.D))) if b == 1 and pad else keys[0]
+    for name, mod in mods.items():
+        if b == 1:
+            fn = lambda mod=mod: mod.indexer_fwd_v41_topk(q[0], single_keys, weights[0], lens[0], topk=k_count)
+        else:
+            fn = lambda mod=mod: mod.indexer_fwd_v41_topk_batched(q, keys, weights, lens, topk=k_count)
+        if name == "C_offset":
+            packed = lens.reshape(-1, 1).expand(-1, 64).contiguous()
+            scratch = torch.empty((b*s, n), device=q.device, dtype=torch.float32)
+            idx = torch.empty((b*s, k_count), device=q.device, dtype=torch.int32)
+            val = torch.empty_like(idx, dtype=torch.float32)
+            kernel = mod._fused_kernel(b*s, n, k_count, cap=2048, rows_per_batch=s)
+            for _ in range(3):
+                scratch.fill_(float("nan"))
+                kernel(q.reshape(-1, spec.D), keys.reshape(-1, spec.D),
+                       weights.reshape(-1, spec.H), lens.reshape(-1), packed, scratch, idx, val)
+                probe.check_topk(expected, lengths.reshape(-1), (idx, val), k_count)
+        idx, val = fn()
+        probe.check_topk(expected, lengths.reshape(-1),
+                         (idx.reshape(-1, k_count), val.reshape(-1, k_count)), k_count)
+        probe.emit(case=case, variant=name, correctness="pass")
+        calls[name] = fn
+    probe.measure(case, calls, SimpleNamespace(warmup=3, samples=6, inner=10))
+    _, _, cann = spec.run_baseline(q, keys.unsqueeze(2), weights, b, s, n, k_count, ratio, s > 1)
+    probe.emit(case=case, cann_amort_us=cann)
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]), sys.argv[2])
