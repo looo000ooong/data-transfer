@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p50-develop 完成——hist_register P2 -2.76%、P3 -3.64%
+- 当前阶段：p51-develop 完成——refinement VF 融合无收益，保留 p50_hist_register
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -143,3 +143,15 @@
   P8 16.5/91.8；长 decode topk 单段 10.6–10.7 µs。
 - 本轮设备争用明显：P4 墙钟 34–48 µs（p49 21.3），CANN 也升至 19.96–30.75；
   P4 比值不可用，P6 首轮 42 µs 复测回到 23.9。
+
+## p51 追加
+
+- `p51_refine_fused` / `p51_refine_operands` P1–P8 与 P2/P3 边界全过。
+- 两者都没有收益：P2 fused 241.51 vs 231.62（+4.27%）、operands 231.72 vs
+  230.89（+0.36%）；P3 fused 462.37 vs 441.50（+4.72%）、operands 444.39 vs
+  440.27（+0.94%）。P1/P7/P8 在噪声内。
+- ASC 确认 `chistv2` 与 `vcmps_le` 同 VF，operands 扫描直接使用 `iv`；
+  回退来自调度/寄存器压力，不是融合未生效。
+- 设备 trace：P4 busy 5.28/span 78.64、P6 16.93/84.05 µs，topk 单段 10.81；
+  融合核本体与 p50 一致。
+- **保留 `p50_hist_register` 为当前最优。**

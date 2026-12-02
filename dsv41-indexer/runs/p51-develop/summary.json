@@ -1,0 +1,29 @@
+{
+  "round": "p51",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p50_hist_register",
+    "source": "runs/p50-develop/sources/p50_hist_register.py",
+    "note": "p51 candidates regress; p50 retained"
+  },
+  "correctness": {
+    "p51_refine_fused": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "edge": "pass"},
+    "p51_refine_operands": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "edge": "pass"}
+  },
+  "timing_us": {
+    "P1": {"control": [14.69, 14.50], "fused": 14.63, "operands": 14.58, "cann": [22.62, 21.92]},
+    "P2": {"control": [231.62, 230.89], "fused": 241.51, "operands": 231.72, "fused_delta_pct": 4.27, "operands_delta_pct": 0.36, "cann": [217.33, 218.30]},
+    "P3": {"control": [441.50, 440.27], "fused": 462.37, "operands": 444.39, "fused_delta_pct": 4.72, "operands_delta_pct": 0.94, "cann": [394.86, 395.59]},
+    "P4": {"control": [62.49, 21.79], "fused": 62.90, "operands": 21.98, "cann": [22.74, 17.18], "note": "contention"},
+    "P5": {"control": [60.10, 34.33], "fused": 59.37, "operands": 34.14, "cann": [20.24, 18.16]},
+    "P6": {"control": [60.59, 25.69], "fused": 60.08, "operands": 25.52, "cann": [25.67, 19.64]},
+    "P7": {"control": [21.69, 21.98], "fused": 21.75, "operands": 21.84, "cann": [20.25, 20.96]},
+    "P8": {"control": [21.62, 21.82], "fused": 21.47, "operands": 21.88, "cann": [19.98, 19.14]}
+  },
+  "device_trace_us": {
+    "P4": {"busy": 5.28, "span": 78.64, "fused": [2.68, 2.65], "topk": 2.60, "topk_start": 76.03},
+    "P6": {"busy": 16.93, "span": 84.05, "fused": [6.11, 6.09], "topk": 10.81, "topk_start": 73.24}
+  },
+  "asc_evidence": "chistv2 + vcmps_le in same VF; scan uses iv; P6 same"
+}

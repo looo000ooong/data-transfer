@@ -437,3 +437,18 @@
 - 设备 trace：P4 5.0/75.0、P5 9.0/74.0、P6 16.9/127.8、P8 16.5/91.8 µs；
   长 decode topk 单段 10.6–10.7 µs。
 - 证据：`runs/p50-develop/`、`ROUND_p50.md`
+
+## E29（p51-develop，refinement 在 VF 内融合）
+
+- 来源：`todo/p51/README.md`；从 p50 `p50_hist_register` 生成
+  `p51_refine_fused`（每层 refinement 的直方图与 bin search 同 VF，去掉
+  `cum` 的 UB 写回/回读与 PIPE_ALL）和 `p51_refine_operands`（再把 `lo`、`inv`
+  留在寄存器，扫描复用 `iv`）。
+- 精度：两变体 P1–P8 与 P2/P3 边界全过（首轮 507035，换设备复测）。
+- 计时：P2 fused +4.27%、operands +0.36%；P3 fused +4.72%、operands +0.94%
+  （相对同轮 `p50_hist_register`）。P1/P7/P8 在噪声内。
+- ASC：`chistv2` 与 `vcmps_le(cum, …)` 同 VF，扫描用 `vmul(..., iv)`，
+  `lon = vadd(lovb, …)`；P6 同样。融合确实生效，变慢来自调度/寄存器压力。
+- 设备 trace：P4 busy 5.28/span 78.64、P6 16.93/84.05 µs，topk 10.81 µs。
+- 结论：p51 不采用，保留 p50_hist_register。
+- 证据：`runs/p51-develop/`、`ROUND_p51.md`
