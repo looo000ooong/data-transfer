@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p58-develop 完成——P4/P5 快速分派 19.94/19.00 µs（-9.7%/-21.1%）
+- 当前阶段：p59-develop 完成——显式绑定 P4/P5 13.99/14.22 µs（配对 1.158/1.151）
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -238,3 +238,15 @@
 - 仍有 host 余量：p58 19.68/17.72，bound 12.53/12.60，reused 7.28/9.97 µs。
 - 配对 CANN 比值：P4 0.846、P5 0.914；validate 的 P5 CANN 分母本轮偏低。
 - **建议正式入口采用 shape 专用快速分派；其余 shape 仍用 p50 路径。**
+
+## p59 追加
+
+- `p59_prepared`（`prepare_short_decode` 显式复用输入绑定）P1–P8 精度全过；
+  P4/P5 输出所有权与 lengths 原地更新全过。
+- 显式绑定收益（同脚本配对）：P4 public 16.37 → prepared **13.99 µs**
+  （CANN 16.20，比值 1.158）；P5 17.77 → **14.22 µs**（CANN 16.37，1.151）。
+- 公开入口仍为 p58；validate 中 p59 与 p58 一致（噪声内）。
+- 设备调度不变（score + 独立 top-k），只把视图/JIT 绑定移出调用。
+- 适用条件：输入存储稳定、连续 bf16/fp32/int32、默认 mask/offset=0；
+  替换存储/shape/布局需重新绑定。
+- 本轮 CANN 分母波动大（P4 13.09、P5 23.67），交付判断用同脚本配对。

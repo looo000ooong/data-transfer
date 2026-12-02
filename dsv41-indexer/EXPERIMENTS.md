@@ -560,3 +560,17 @@
 - 设备：P4 6.2–7.1、P5 10.4–10.9 µs；CANN 9.28/11.51 µs。
 - 结论：正式入口采用 shape 专用分派；剩余约 5–7 µs 在分派/视图/分配。
 - 证据：`runs/p58-develop/`、`ROUND_p58.md`
+
+## E37（p59-develop，显式可复用 decode 绑定）
+
+- 来源：`todo/p59/README.md`；`prepared.inc` 追加
+  `prepare_short_decode(q, keys, weights, lengths)`，一次性绑定 P4/P5 的
+  输入视图与 p58 JIT handle，返回可重复调用的函数；每次仍分配新输出。
+- 精度/语义：P1–P8 全过；P4/P5 输出所有权与 lengths 原地更新全过。
+- 计时（同脚本）：P4 public 16.37 → prepared 13.99（CANN 16.20，1.158）；
+  P5 17.77 → 14.22（CANN 16.37，1.151）。
+- 公开入口回归：p59 与 p58 一致（噪声内）；设备仍为 score + 独立 top-k。
+- 适用条件：输入存储稳定、连续 bf16/fp32/int32、默认 mask/offset=0；
+  替换存储/shape/布局需重新绑定。
+- 本轮 CANN 分母波动大，交付判断用同脚本配对样本。
+- 证据：`runs/p59-develop/`、`ROUND_p59.md`

@@ -1,0 +1,19 @@
+{"label": "p58_decode_fast", "source": "/tmp/indexer-p59/sources/p58_decode_fast.py", "sha256": "57040821dd82a3ae6357b99d3ebbb61894604fb6df49c3f1fb0df1a4cdf6b153"}
+{"label": "p59_prepared", "source": "/tmp/indexer-p59/sources/p59_prepared.py", "sha256": "9c513fe7f98e0990794f6ca77d36f174e1401e7f06c13eeb04cc7ce75bb25014"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 22:43:02  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 22:43:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P6", "variant": "p58_decode_fast", "correctness": "pass"}
+2026-12-02 22:43:13  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-02 22:43:13  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P6", "variant": "p59_prepared", "correctness": "pass"}
+{"case": "P6", "variant": "p58_decode_fast", "p50_us": 22.52629492431879, "p90_us": 23.789703845977783, "samples_us": [23.789703845977783, 22.295513190329075, 22.567901760339737, 22.510788403451443, 22.230413742363453, 22.541801445186138], "calls_per_sample": 10, "warmup": 3}
+{"case": "P6", "variant": "p59_prepared", "p50_us": 22.60589972138405, "p90_us": 23.44811800867319, "samples_us": [23.44811800867319, 22.773188538849354, 22.49469980597496, 22.32647966593504, 22.304407320916653, 22.717099636793137], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P6", "cann_amort_us": 18.967408686876297}

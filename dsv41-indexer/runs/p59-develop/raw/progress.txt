@@ -1,0 +1,11 @@
+P4=0
+P5=0
+P1=0
+P2=0
+P3=0
+P6=0
+P7=0
+P8=0
+P4 prepared=0
+P5 prepared=0
+DONE

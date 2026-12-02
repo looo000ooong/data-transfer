@@ -1,0 +1,13 @@
+{"label": "p59_prepared", "source": "/tmp/indexer-p59/sources/p59_prepared.py", "sha256": "9c513fe7f98e0990794f6ca77d36f174e1401e7f06c13eeb04cc7ce75bb25014"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P4", "variant": "prepared", "correctness": "pass", "output_ownership": "pass", "live_lengths": "pass"}
+ninja: no work to do.
+{"case": "P4", "variant": "public", "p50_us": 16.370799858123064, "p90_us": 17.188244964927435, "samples_us": [26.124692521989346, 16.963400412350893, 17.188244964927435, 16.48069592192769, 16.365048941224813, 16.47520111873746, 16.293954104185104, 16.34749351069331, 16.363547183573246, 16.322999726980925, 16.317504923790693, 16.376550775021315], "calls_per_sample": 20, "warmup": 5}
+{"case": "P4", "variant": "prepared", "p50_us": 13.989722356200218, "p90_us": 14.340993948280811, "samples_us": [14.340993948280811, 14.765153173357248, 13.915856834501028, 14.130701310932636, 13.909849803894758, 13.987941201776266, 13.99150351062417, 13.969955034554005, 13.746100012212992, 14.143704902380705, 13.775157276540995, 14.006998389959335], "calls_per_sample": 20, "warmup": 5}
+{"case": "P4", "variant": "cann", "p50_us": 16.201025573536754, "p90_us": 16.629952006042004, "samples_us": [18.19579629227519, 16.22179988771677, 16.456644516438246, 16.27539750188589, 16.60940470173955, 16.06460427865386, 16.180251259356737, 15.950901433825493, 16.111647710204124, 16.02704869583249, 16.629952006042004, 16.02150732651353], "calls_per_sample": 20, "warmup": 5}

@@ -1,0 +1,18 @@
+{"label": "p58_decode_fast", "source": "/tmp/indexer-p59/sources/p58_decode_fast.py", "sha256": "57040821dd82a3ae6357b99d3ebbb61894604fb6df49c3f1fb0df1a4cdf6b153"}
+{"label": "p59_prepared", "source": "/tmp/indexer-p59/sources/p59_prepared.py", "sha256": "9c513fe7f98e0990794f6ca77d36f174e1401e7f06c13eeb04cc7ce75bb25014"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 22:42:09  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 22:42:26  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "p58_decode_fast", "correctness": "pass"}
+2026-12-02 22:42:26  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P2", "variant": "p59_prepared", "correctness": "pass"}
+{"case": "P2", "variant": "p58_decode_fast", "p50_us": 230.98380770534277, "p90_us": 232.39839356392622, "samples_us": [232.39839356392622, 230.4445020854473, 230.01381196081638, 230.3563989698887, 231.52311332523823, 231.53710644692183], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "p59_prepared", "p50_us": 230.44198751449585, "p90_us": 230.9983130544424, "samples_us": [230.55868223309517, 230.9983130544424, 230.61169777065516, 229.98680360615253, 230.32529279589653, 230.26729468256235], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P2", "cann_amort_us": 217.35180635005236}

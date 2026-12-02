@@ -1,0 +1,28 @@
+{
+  "round": "p59",
+  "tilelang": "f31c019d",
+  "device": "4",
+  "best": {
+    "name": "p59_prepared",
+    "source": "runs/p59-develop/sources/p59_prepared.py",
+    "note": "explicit reusable binding when input storage is stable; default public entry stays p58"
+  },
+  "correctness": {
+    "p59_prepared": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P4_contract": "pass", "P5_contract": "pass"}
+  },
+  "prepared_timing_us": {
+    "P4": {"public": 16.37, "prepared": 13.99, "cann": 16.20, "ratio": 1.158},
+    "P5": {"public": 17.77, "prepared": 14.22, "cann": 16.37, "ratio": 1.151}
+  },
+  "public_regression_us": {
+    "P1": {"p58": 14.50, "p59": 14.64, "cann": 24.20, "ratio": 1.669},
+    "P2": {"p58": 230.98, "p59": 230.44, "cann": 217.35, "ratio": 0.941},
+    "P3": {"p58": 440.66, "p59": 440.96, "cann": 395.82, "ratio": 0.898},
+    "P4": {"p58": 19.76, "p59": 19.93, "cann": 13.09, "ratio": 0.662},
+    "P5": {"p58": 19.09, "p59": 19.19, "cann": 23.67, "ratio": 1.240},
+    "P6": {"p58": 22.53, "p59": 22.61, "cann": 18.97, "ratio": 0.842},
+    "P7": {"p58": 22.49, "p59": 22.44, "cann": 21.88, "ratio": 0.973},
+    "P8": {"p58": 22.46, "p59": 22.44, "cann": 22.03, "ratio": 0.981}
+  },
+  "note": "CANN denominators unstable this round; use same-script pairs"
+}
