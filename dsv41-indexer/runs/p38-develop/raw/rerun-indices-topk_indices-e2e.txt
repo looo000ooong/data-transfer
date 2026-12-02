@@ -1,0 +1,75 @@
+{"label": "p37", "source": "/tmp/indexer-p38-01/sources/p37.py", "sha256": "00607cd69cbbe7cb50025fc80d5e85bff298497d07f21b13f43aca7385e40357"}
+{"label": "candidate", "source": "/tmp/indexer-p38-01/sources/topk_indices.py", "sha256": "ac96a4da8c6904ab35185a1e87643aed0ca6d340f32ea0d3ef6d48f230886600"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+{"case": "P1", "cann_amort_us": 18.34551803767681}
+{"case": "P1", "variant": "p37", "correctness": "pass"}
+2026-12-01 21:03:20  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P1", "variant": "candidate", "correctness": "pass"}
+{"case": "P1", "variant": "p37", "p50_us": 25.473698042333126, "p90_us": 26.773102581501007, "samples_us": [26.773102581501007, 25.49220807850361, 25.579403154551983, 25.372114032506943, 25.24489536881447, 25.455188006162643], "calls_per_sample": 10, "warmup": 3}
+{"case": "P1", "variant": "candidate", "p50_us": 25.167257990688086, "p90_us": 26.02210734039545, "samples_us": [26.02210734039545, 25.126710534095764, 25.207805447280407, 25.023496709764004, 25.357003323733807, 25.028502568602562], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "cann_amort_us": 218.72990764677525}
+{"case": "P2", "variant": "p37", "correctness": "pass"}
+2026-12-01 21:03:21  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P2", "variant": "candidate", "correctness": "pass"}
+{"case": "P2", "variant": "p37", "p50_us": 382.96064594760537, "p90_us": 383.3818016573787, "samples_us": [383.00720043480396, 383.1994952633977, 382.9140914604068, 383.3818016573787, 382.5746010988951, 382.6376050710678], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "candidate", "p50_us": 371.8178952112794, "p90_us": 372.1499117091298, "samples_us": [371.8774998560548, 371.758290566504, 372.1499117091298, 371.70720752328634, 371.8785010278225, 371.6381033882499], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "cann_amort_us": 399.2465091869235}
+2026-12-01 21:03:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 21:03:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-01 21:03:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 21:03:35  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p37", "correctness": "pass"}
+2026-12-01 21:03:36  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P3", "variant": "candidate", "correctness": "pass"}
+{"case": "P3", "variant": "p37", "p50_us": 664.0800507739186, "p90_us": 665.4305849224329, "samples_us": [665.4305849224329, 664.110598154366, 664.0495033934712, 663.7810962274671, 664.5823130384088, 663.8813065364957], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "candidate", "p50_us": 641.3535098545253, "p90_us": 641.6518939659, "samples_us": [641.6518939659, 641.6168995201588, 641.2784103304148, 641.2422982975841, 640.8727960661054, 641.4286093786359], "calls_per_sample": 10, "warmup": 3}
+{"case": "P4", "cann_amort_us": 20.25640569627285}
+2026-12-01 21:03:37  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 21:03:42  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-01 21:03:42  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 21:03:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P4", "variant": "p37", "correctness": "pass"}
+2026-12-01 21:03:55  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-01 21:03:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 21:04:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P4", "variant": "candidate", "correctness": "pass"}
+{"case": "P4", "variant": "p37", "p50_us": 24.1487636230886, "p90_us": 27.391104958951473, "samples_us": [27.391104958951473, 24.763098917901516, 24.4086142629385, 23.888912983238697, 23.67848064750433, 23.728609085083008], "calls_per_sample": 10, "warmup": 3}
+{"case": "P4", "variant": "candidate", "p50_us": 24.720607325434685, "p90_us": 25.43809823691845, "samples_us": [25.43809823691845, 25.256886146962643, 25.046616792678833, 24.394597858190536, 24.19929951429367, 23.853708989918232], "calls_per_sample": 10, "warmup": 3}
+{"case": "P5", "cann_amort_us": 14.696014113724232}
+2026-12-01 21:04:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 21:04:14  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-01 21:04:14  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 21:04:27  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P5", "variant": "p37", "correctness": "pass"}
+2026-12-01 21:04:27  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-01 21:04:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 21:04:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P5", "variant": "candidate", "correctness": "pass"}
+{"case": "P5", "variant": "p37", "p50_us": 59.21679548919201, "p90_us": 79.65038530528545, "samples_us": [79.65038530528545, 64.6759057417512, 62.19828501343727, 56.23530596494675, 56.024990044534206, 51.84072069823742], "calls_per_sample": 10, "warmup": 3}
+{"case": "P5", "variant": "candidate", "p50_us": 59.51570346951485, "p90_us": 74.06608201563358, "samples_us": [74.06608201563358, 68.92930250614882, 60.23829337209463, 58.79311356693506, 53.52720618247986, 53.07861138135195], "calls_per_sample": 10, "warmup": 3}
+{"case": "P6", "cann_amort_us": 20.290398970246315}
+2026-12-01 21:04:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 21:04:50  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P6", "variant": "p37", "correctness": "pass"}
+2026-12-01 21:04:50  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 21:05:00  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P6", "variant": "candidate", "correctness": "pass"}
+{"case": "P6", "variant": "p37", "p50_us": 25.094603188335896, "p90_us": 27.404003776609898, "samples_us": [27.404003776609898, 25.20470879971981, 25.26789903640747, 24.96240194886923, 24.98449757695198, 24.428591132164], "calls_per_sample": 10, "warmup": 3}
+{"case": "P6", "variant": "candidate", "p50_us": 25.201262906193733, "p90_us": 26.66099462658167, "samples_us": [26.66099462658167, 25.79260617494583, 25.212811306118965, 25.10270569473505, 25.00650007277727, 25.1897145062685], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "cann_amort_us": 31.008501537144184}
+{"case": "P7", "variant": "p37", "correctness": "pass"}
+{"case": "P7", "variant": "candidate", "correctness": "pass"}
+{"case": "P7", "variant": "p37", "p50_us": 23.015495389699936, "p90_us": 23.72360322624445, "samples_us": [23.72360322624445, 22.956402972340584, 22.984505631029606, 23.046485148370266, 23.134704679250717, 22.80520275235176], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "variant": "candidate", "p50_us": 23.15174788236618, "p90_us": 24.089100770652294, "samples_us": [23.231888189911842, 23.00548367202282, 23.34399614483118, 24.089100770652294, 23.07160757482052, 22.94238656759262], "calls_per_sample": 10, "warmup": 3}
+{"case": "P8", "cann_amort_us": 21.903798915445805}
+{"case": "P8", "variant": "p37", "correctness": "pass"}
+{"case": "P8", "variant": "candidate", "correctness": "pass"}
+{"case": "P8", "variant": "p37", "p50_us": 23.25786044821143, "p90_us": 24.231290444731712, "samples_us": [23.536314256489277, 23.161713033914566, 24.231290444731712, 23.06660171598196, 22.99048937857151, 23.354007862508297], "calls_per_sample": 10, "warmup": 3}
+{"case": "P8", "variant": "candidate", "p50_us": 23.27889669686556, "p90_us": 23.538293316960335, "samples_us": [23.232796229422092, 23.41012004762888, 23.324997164309025, 23.046601563692093, 22.829300723969936, 23.538293316960335], "calls_per_sample": 10, "warmup": 3}

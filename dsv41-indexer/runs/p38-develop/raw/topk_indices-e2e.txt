@@ -1,0 +1,46 @@
+{"label": "p37", "source": "/tmp/indexer-p38-01/sources/p37.py", "sha256": "00607cd69cbbe7cb50025fc80d5e85bff298497d07f21b13f43aca7385e40357"}
+{"label": "candidate", "source": "/tmp/indexer-p38-01/sources/topk_indices.py", "sha256": "ac96a4da8c6904ab35185a1e87643aed0ca6d340f32ea0d3ef6d48f230886600"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+{"case": "P1", "cann_amort_us": 19.212812185287476}
+2026-12-01 20:47:18  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:47:23  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-01 20:47:23  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:47:37  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P1", "variant": "p37", "correctness": "pass"}
+2026-12-01 20:47:37  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-01 20:47:37  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:47:50  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P1", "variant": "candidate", "correctness": "pass"}
+{"case": "P1", "variant": "p37", "p50_us": 25.68800700828433, "p90_us": 28.20428926497698, "samples_us": [28.20428926497698, 25.87679773569107, 26.01000014692545, 25.425083003938198, 25.14570951461792, 25.49921628087759], "calls_per_sample": 10, "warmup": 3}
+{"case": "P1", "variant": "candidate", "p50_us": 25.52074147388339, "p90_us": 26.41261089593172, "samples_us": [26.10811498016119, 26.41261089593172, 25.766598992049694, 24.921400472521782, 25.274883955717087, 25.103590451180935], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "cann_amort_us": 220.30728869140148}
+2026-12-01 20:47:51  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:47:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-01 20:47:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-01 20:48:03  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "p37", "correctness": "pass"}
+2026-12-01 20:48:04  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P2", "variant": "candidate", "correctness": "pass"}
+{"case": "P2", "variant": "p37", "p50_us": 383.03619949147105, "p90_us": 383.56101140379906, "samples_us": [383.2635935395956, 382.84389302134514, 383.05618800222874, 383.56101140379906, 382.4532963335514, 383.01621098071337], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "candidate", "p50_us": 371.6777078807354, "p90_us": 372.3002038896084, "samples_us": [371.68620619922876, 371.6261126101017, 372.3002038896084, 371.95258773863316, 371.24650552868843, 371.66920956224203], "calls_per_sample": 10, "warmup": 3}
+Traceback (most recent call last):
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p38/e2e.py", line 65, in <module>
+    run(parser.parse_args())
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p38/e2e.py", line 27, in run
+    q = spec.fp4_fake_quant(q)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/dt_push2/dsv41-indexer/bench/bench_spec.py", line 34, in fp4_fake_quant
+    q = torch.sign(q) * levels[idx]; torch.npu.synchronize()
+                                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/torch_npu/npu/utils.py", line 72, in synchronize
+    return torch_npu._C._npu_synchronize()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: npuSynchronizeDevice:../torch_npu/csrc/core/npu/NPUStream.cpp:798 NPU function error: device error type 3, error code is 507035
+[ERROR] 2026-12-01-20:48:05 (PID:1036976, Device:0, RankID:-1) ERR00100 PTA call acl api failed
