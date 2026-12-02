@@ -1,0 +1,33 @@
+{
+  "round": "p57",
+  "tilelang": "f31c019d",
+  "device": "4",
+  "best": {
+    "name": "p50_hist_register",
+    "source": "runs/p50-develop/sources/p50_hist_register.py",
+    "note": "P4/P5 gap is host setup/allocation/submission; bound/reused quantify it"
+  },
+  "correctness": {
+    "P4": {"wrapped": "pass", "bound": "pass", "reused": "pass"},
+    "P5": {"wrapped": "pass", "bound": "pass", "reused": "pass"},
+    "P1_P8_control": "pass"
+  },
+  "submit_timing_us": {
+    "P4": {"wrapped": 21.57, "bound": 12.83, "reused": 7.47},
+    "P5": {"wrapped": 22.99, "bound": 12.99, "reused": 10.00}
+  },
+  "device_kernels_us": {
+    "P4": {"wrapped": [3.66, 3.20], "bound": [3.11, 3.13], "reused": [3.65, 3.15]},
+    "P5": {"wrapped": [7.32, 3.54], "bound": [6.34, 3.71], "reused": [6.93, 3.57]}
+  },
+  "control_us": {
+    "P1": {"ours": 14.59, "cann": 20.05, "ratio": 1.374},
+    "P2": {"ours": 231.38, "cann": 218.02, "ratio": 0.942},
+    "P3": {"ours": 441.41, "cann": 394.90, "ratio": 0.895},
+    "P4": {"ours": 20.90, "cann": 21.12, "ratio": 1.011},
+    "P5": {"ours": 23.97, "cann": 20.04, "ratio": 0.836},
+    "P6": {"ours": 31.74, "cann": 22.97, "ratio": 0.724, "contention": true},
+    "P7": {"ours": 21.78, "cann": 21.97, "ratio": 1.009},
+    "P8": {"ours": 21.58, "cann": 19.59, "ratio": 0.908}
+  }
+}

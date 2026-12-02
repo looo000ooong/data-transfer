@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p56-develop 完成——P4 score N=128 中性，保留 256 列 tile
+- 当前阶段：p57-develop 完成——P4/P5 差距在封装/分配/提交；bound 12.8/13.0、reused 7.5/10.0 µs
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -216,3 +216,13 @@
 - P5 提交开销诊断：wrapped 23.31 µs vs prepared（预分配 + 两次直调）10.12 µs；
   设备段 9.73 vs 10.13 µs，差距全在 host 准备/提交。P5 的 0.798× 主要是
   可省开销，正式路径复用 workspace 后有接近 10.1 µs（约 1.86×）的潜力。
+
+## p57 追加
+
+- P4/P5 的 `wrapped` / `bound` / `reused` 三路径精度全过；P1–P8 控制组全过。
+- 开销分层（µs，p50）：P4 21.57 → 12.83 → **7.47**；
+  P5 22.99 → 12.99 → **10.00**。
+- 设备核三条路径一致（P4 6.3–6.9、P5 10.0–10.5 µs），差异全在 host
+  封装/分配/提交。
+- 建议：优先 shape 专用绑定（`bound`）；调用方可持有 workspace 时用 `reused`。
+- 交付仍为 `p50_hist_register`，本轮不改正式入口。

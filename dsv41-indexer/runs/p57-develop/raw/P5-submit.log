@@ -1,0 +1,42 @@
+{"label": "p50_hist_register", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p56-develop/sources/p50_hist_register.py", "sha256": "c295b7f0c99f6933fa7736808b85864899aaa03da33a8daa2a3c60bc518cf1a7"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-02 22:06:14  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 22:06:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-02 22:06:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-02 22:06:31  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P5", "variant": "wrapped", "correctness": "pass"}
+{"case": "P5", "variant": "bound", "correctness": "pass"}
+{"case": "P5", "variant": "reused", "correctness": "pass"}
+{"case": "P5", "variant": "wrapped", "p50_us": 22.98970357514918, "p90_us": 24.098146241158247, "samples_us": [24.098146241158247, 23.446150589734316, 23.00695050507784, 22.972456645220518, 22.727553732693195, 24.177751038223505, 22.80269982293248, 23.54730386286974, 22.755598183721304, 23.335497826337814, 22.876798175275326, 22.837251890450716], "calls_per_sample": 20, "warmup": 5}
+{"case": "P5", "variant": "bound", "p50_us": 12.988975504413247, "p90_us": 13.186258729547262, "samples_us": [13.15020490437746, 13.698555994778872, 13.012008275836706, 13.186258729547262, 13.021496124565601, 13.05554760619998, 12.909353245049715, 12.905849143862724, 12.935895938426256, 12.93340465053916, 12.965942732989788, 12.941902969032526], "calls_per_sample": 20, "warmup": 5}
+{"case": "P5", "variant": "reused", "p50_us": 10.0024975836277, "p90_us": 10.053091682493687, "samples_us": [9.982951451092958, 10.043056681752205, 10.109704453498125, 10.039540939033031, 10.008492972701788, 9.873800445348024, 9.994953870773315, 10.016548912972212, 10.053091682493687, 9.72510315477848, 9.996502194553614, 9.966443758457899], "calls_per_sample": 20, "warmup": 5}
+[2026-12-02 22:06:32] [WARNING] [2758107] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:06:32] [WARNING] [2758107] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:06:32] [WARNING] [2758107] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-02 22:06:32] [INFO] [2758744] profiler.py: Start parsing profiling data in sync mode at: /tmp/indexer-p57/P5-trace/wrapped/ubuntu162_2758107_20261202220632325_ascend_pt
+|/[2026-12-02 22:06:34] [ERROR] [2758744] profiler.py: Failed to get acl to npu flow events. For details, please check the logs at: /tmp/indexer-p57/P5-trace/wrapped/ubuntu162_2758107_20261202220632325_ascend_pt/logs
+-[2026-12-02 22:06:34] [INFO] [2758760] profiler.py: CANN profiling data parsed in a total time of 0:00:02.014023
+\[2026-12-02 22:06:36] [INFO] [2758744] profiler.py: All profiling data parsed in a total time of 0:00:03.451195
+[2026-12-02 22:06:36] [WARNING] [2758107] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:06:36] [WARNING] [2758107] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:06:37] [WARNING] [2758107] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-02 22:06:37] [INFO] [2759131] profiler.py: Start parsing profiling data in sync mode at: /tmp/indexer-p57/P5-trace/bound/ubuntu162_2758107_20261202220636974_ascend_pt
+|/-[2026-12-02 22:06:40] [ERROR] [2759131] profiler.py: Failed to get acl to npu flow events. For details, please check the logs at: /tmp/indexer-p57/P5-trace/bound/ubuntu162_2758107_20261202220636974_ascend_pt/logs
+\[2026-12-02 22:06:40] [INFO] [2759145] profiler.py: CANN profiling data parsed in a total time of 0:00:03.022422
+|[2026-12-02 22:06:42] [INFO] [2759131] profiler.py: All profiling data parsed in a total time of 0:00:04.473149
+[2026-12-02 22:06:42] [WARNING] [2758107] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:06:42] [WARNING] [2758107] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-02 22:06:42] [WARNING] [2758107] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-02 22:06:43] [INFO] [2759522] profiler.py: Start parsing profiling data in sync mode at: /tmp/indexer-p57/P5-trace/reused/ubuntu162_2758107_20261202220642721_ascend_pt
+|/-[2026-12-02 22:06:46] [ERROR] [2759522] profiler.py: Failed to get acl to npu flow events. For details, please check the logs at: /tmp/indexer-p57/P5-trace/reused/ubuntu162_2758107_20261202220642721_ascend_pt/logs
+\[2026-12-02 22:06:46] [INFO] [2759537] profiler.py: CANN profiling data parsed in a total time of 0:00:03.023660
+|[2026-12-02 22:06:47] [INFO] [2759522] profiler.py: All profiling data parsed in a total time of 0:00:04.463677
+[WARN]FormatFeatureList,feature_mgr.cpp:59:Do not support feature: AICORE_SHAPE, log is: It not support feature: AICORE_SHAPE!
+[WARN]FormatFeatureList,feature_mgr.cpp:59:Do not support feature: AICORE_SHAPE, log is: It not support feature: AICORE_SHAPE!
+[WARN]FormatFeatureList,feature_mgr.cpp:59:Do not support feature: AICORE_SHAPE, log is: It not support feature: AICORE_SHAPE!

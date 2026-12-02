@@ -531,3 +531,16 @@
 - P5 提交开销诊断：wrapped 23.31 µs vs prepared 10.12 µs；设备段
   9.73 vs 10.13 µs，差距全在 host 准备/提交；正式路径复用 workspace
   后有接近 10.1 µs（约 1.86×）的潜力。
+
+## E35（p57-develop，P4/P5 封装、分配与提交开销）
+
+- 来源：`todo/p57/README.md`；`decode_submit.py` 用同一 p50 源比较
+  `wrapped`（公开入口）、`bound`（预绑定视图/JIT，仍分配输出）、
+  `reused`（再复用调用者 workspace）。
+- 精度：P4/P5 三路径与 P1–P8 控制组全过。
+- 计时（p50）：P4 21.57 / 12.83 / 7.47；P5 22.99 / 12.99 / 10.00 µs。
+  `bound` 省 8.6–10.0 µs，`reused` 再省 3.0–5.4 µs。
+- 设备：P4 两段 6.3–6.9、P5 10.0–10.5 µs，三路径一致；差异全在 host。
+- 结论：P4/P5 的差距主要是封装/分配/提交开销；优先 shape 专用绑定，
+  调用方可持有 workspace 时用 reused。本轮不改正式入口。
+- 证据：`runs/p57-develop/`、`ROUND_p57.md`
