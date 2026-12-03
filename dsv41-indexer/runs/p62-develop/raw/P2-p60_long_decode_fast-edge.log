@@ -1,0 +1,10 @@
+{"label": "p60_long_decode_fast", "source": "/tmp/indexer-p62/sources/p60_long_decode_fast.py", "sha256": "0d2127b2a6abf6b8b516839d2a953bcc7572e28bf64e86e5abac71cf2a6b59e8"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P2", "variant": "p60_long_decode_fast", "test": "initial", "correctness": "pass"}
+{"case": "P2", "variant": "p60_long_decode_fast", "test": "in_place_update", "correctness": "pass"}

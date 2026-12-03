@@ -1,0 +1,15 @@
+{"label": "p60_long_decode_fast", "source": "/tmp/indexer-p62/sources/p60_long_decode_fast.py", "sha256": "0d2127b2a6abf6b8b516839d2a953bcc7572e28bf64e86e5abac71cf2a6b59e8"}
+{"label": "p62_compact_lengths", "source": "/tmp/indexer-p62/sources/p62_compact_lengths.py", "sha256": "8768fb70d4ac5b1c70ec05a2d1bebeb23839fd299a16e07843999cca122f669e"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P2", "variant": "p60_long_decode_fast", "correctness": "pass"}
+{"case": "P2", "variant": "p62_compact_lengths", "correctness": "pass"}
+{"case": "P2", "variant": "p60_long_decode_fast", "p50_us": 230.88459856808186, "p90_us": 231.39091208577156, "samples_us": [231.39091208577156, 229.22169882804155, 231.07139859348536, 230.8481140062213, 229.89469580352306, 230.92108312994242], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "p62_compact_lengths", "p50_us": 232.16509725898504, "p90_us": 232.7790018171072, "samples_us": [232.70288947969675, 232.7790018171072, 232.51560050994158, 231.64330050349236, 231.8145940080285, 231.70330096036196], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P2", "cann_amort_us": 215.94271529465914}

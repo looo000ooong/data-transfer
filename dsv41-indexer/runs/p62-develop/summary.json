@@ -1,0 +1,29 @@
+{
+  "round": "p62",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p60_long_decode_fast",
+    "source": "runs/p60-develop/sources/p60_long_decode_fast.py",
+    "note": "p62 not promoted; compact 8-int32 lengths packing is slower"
+  },
+  "correctness": {
+    "p60_long_decode_fast": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass"},
+    "p62_compact_lengths": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass"}
+  },
+  "timing_us": {
+    "P1": {"control": 14.64, "candidate": 14.66, "delta_pct": 0.13, "cann": 22.62, "ratio": 1.543, "note": "cann denominator anomalous"},
+    "P2": {"control": 231.07, "candidate": 232.38, "delta_pct": 0.57, "cann": 216.73, "ratio": 0.933},
+    "P3": {"control": 440.06, "candidate": 446.29, "delta_pct": 1.43, "cann": 396.11, "ratio": 0.888},
+    "P4": {"control": 19.71, "candidate": 19.77, "delta_pct": 0.27, "cann": 19.67, "ratio": 0.995},
+    "P5": {"control": 18.97, "candidate": 19.02, "delta_pct": 0.27, "cann": 19.04, "ratio": 1.001},
+    "P6": {"control": 19.26, "candidate": 19.28, "delta_pct": 0.15, "cann": 19.52, "ratio": 1.012},
+    "P7": {"control": 19.14, "candidate": 19.25, "delta_pct": 0.59, "cann": 20.06, "ratio": 1.042},
+    "P8": {"control": 19.33, "candidate": 19.32, "delta_pct": -0.04, "cann": 19.82, "ratio": 1.026}
+  },
+  "p3_trace_us": {
+    "p60_long_decode_fast": {"broadcast_to": 3.84, "main_aic": 433.06, "main_aiv": 433.09, "aic_cycles": 19243536, "aiv_cycles": 39081537},
+    "p62_compact_lengths": {"broadcast_to": 3.64, "main_aic": 438.18, "main_aiv": 438.20, "aic_cycles": 19429945, "aiv_cycles": 39425527},
+    "cann": {"main_aic": 360.65, "main_aiv": 360.67, "aic_cycles": 14671194, "aiv_cycles": 33078266}
+  }
+}

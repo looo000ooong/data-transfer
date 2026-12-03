@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p61-develop 完成——组长度守卫提升无收益（P3 +0.49%），保留 p60 为最优
+- 当前阶段：p62-develop 完成——紧凑 lengths 打包无收益（P3 +1.43%），保留 p60 为最优
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -273,3 +273,14 @@
   守卫提升未减少活跃区间或等待。
 - ASC 确认 `group_max` 已提到 K tile 循环外，循环内仅 `kt*512 < group_max`。
 - **不晋升 p61；当前最优仍为 `p60_long_decode_fast`。**
+
+## p62 追加
+
+- `p62_compact_lengths`（每行 lengths 64→8 个 int32）P1–P8 精度全过；
+  P2/P3 initial、in_place_update 全过。
+- 无收益且更慢：P3 440.06 → **446.29 µs（+1.43%，三轮）**、P2 231.07 → 232.38
+  （+0.57%，三轮）；其余在噪声内。
+- P3 trace：BroadcastTo 3.84 → 3.64 µs，但主核 433.09 → 438.20 µs
+  （+5.11），AIC/AIV cycles 各 +0.97%。
+- ASC 确认每行 `cl_pack` 搬运 256B → 32B；更小搬运未缩短主核。
+- **不晋升 p62；当前最优仍为 `p60_long_decode_fast`。**

@@ -601,3 +601,19 @@
 - ASC：候选 `group_max` 在循环前，循环内仅 `kt*512 < group_max`；改写生效。
 - 结论：无收益，不晋升；保留 p60_long_decode_fast。
 - 证据：`runs/p61-develop/`、`ROUND_p61.md`
+
+## E40（p62-develop，32B 对齐 prefill lengths 紧凑打包）
+
+- 来源：`todo/p62/README.md`；把 p46 的紧凑打包移植到 p60：每行 lengths
+  64→8 个 int32，保留每行独立 32B 段、host 打包、原始 `cl`、同一 AIV 行映射。
+- 精度/语义：P1–P8 全过；P2/P3 initial、in_place_update 全过。
+- 计时（P2/P3 三轮）：P3 对照 439.83/440.06/440.28 vs 候选
+  446.22/446.17/446.49（+1.43%）；P2 230.68/231.65/230.88 vs
+  232.57/232.40/232.17（+0.57%）；P1 14.64/14.66、P4 19.71/19.77、
+  P5 18.97/19.02、P6 19.26/19.28、P7 19.14/19.25、P8 19.33/19.32 µs。
+- P3 trace：BroadcastTo 3.84 → 3.64 µs；主核 AIC/AIV 433.06/433.09 →
+  438.18/438.20 µs，AIC cycles 19.24M → 19.43M、AIV 38.82M → 39.20M。
+- ASC：`cl_pack` 行步长 64 → 8 int32，单行搬运 256B → 32B；改写生效。
+- 结论：更小的 lengths 搬运省下约 0.2 µs BroadcastTo，但主核多约 5.1 µs；
+  不晋升，保留 p60_long_decode_fast。
+- 证据：`runs/p62-develop/`、`ROUND_p62.md`
