@@ -1,0 +1,17 @@
+{"label": "p60_long_decode_fast", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p64-develop/sources/p60_long_decode_fast.py", "sha256": "0d2127b2a6abf6b8b516839d2a953bcc7572e28bf64e86e5abac71cf2a6b59e8"}
+{"label": "p64_pair_wave_reverse", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p64-develop/sources/p64_pair_wave_reverse.py", "sha256": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P7", "variant": "p60_long_decode_fast", "correctness": "pass"}
+2026-12-03 01:03:07  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-03 01:03:07  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P7", "variant": "p64_pair_wave_reverse", "correctness": "pass"}
+{"case": "P7", "variant": "p60_long_decode_fast", "p50_us": 19.183754920959473, "p90_us": 19.68259457498789, "samples_us": [19.68259457498789, 19.082590006291866, 19.229808822274208, 18.95851455628872, 19.137701019644737, 19.527296535670757], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "variant": "p64_pair_wave_reverse", "p50_us": 19.227841403335333, "p90_us": 19.56331543624401, "samples_us": [19.56331543624401, 19.402080215513706, 19.18179914355278, 18.976395949721336, 19.009504467248917, 19.273883663117886], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P7", "cann_amort_us": 19.901804625988007}

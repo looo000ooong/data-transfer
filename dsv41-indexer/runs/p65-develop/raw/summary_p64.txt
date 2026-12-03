@@ -1,0 +1,17 @@
+/tmp/indexer-p65/diag3/p64/OPPROF_20261203011104_YKAHSWRUXEXTYRRF/PipeUtilization.csv
+aic: 28 rows; total us min/median/max 417.28/423.67/435.23
+  3:cube0 435.23 us
+  1:cube0 435.20 us
+  5:cube0 435.18 us
+  cube: 28/28 rows; us min/median/max 223.42/223.42/233.35
+  fixpipe: 28/28 rows; us min/median/max 233.26/237.13/247.14
+  scalar: 28/28 rows; us min/median/max 21.81/22.97/29.18
+  mte2: 28/28 rows; us min/median/max 193.61/202.14/213.13
+aiv: 56 rows; total us min/median/max 420.76/427.31/438.80
+  3:vector1 438.80 us
+  3:vector0 438.80 us
+  1:vector0 438.78 us
+  vec: 56/56 rows; us min/median/max 287.73/288.91/300.65
+  scalar: 56/56 rows; us min/median/max 42.96/44.19/45.67
+  mte2: 56/56 rows; us min/median/max 52.90/55.86/57.81
+  mte3: 56/56 rows; us min/median/max 31.41/32.59/33.33

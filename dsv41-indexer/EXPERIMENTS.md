@@ -655,3 +655,22 @@
   ASC 比对照大约 2KB。
 - 结论：晋升 p64_pair_wave_reverse；其他 shape 与 p60 一致。
 - 证据：`runs/p64-develop/`、`ROUND_p64.md`
+
+## E43（p65-develop，P3 最慢块与流水诊断）
+
+- 来源：`todo/p65/README.md`；诊断轮，使用 p60/p64 现有构建，无新算子。
+- 采集：p60 设备 4 `Default,PipeTimeline,Occupancy,Memory`；
+  p64 设备 4 仅 `Default,PipeTimeline`（组合指标两次 507035）；
+  CANN 设备 5，`--kernel-name="*LightningIndexer*"`。
+- 每块总时长（µs，min/median/max）：
+  p60 AIC 412.23/427.90/437.68、AIV 415.83/431.53/441.26；
+  p64 AIC 417.28/423.67/435.23、AIV 420.76/427.31/438.80；
+  CANN AIC 302.94/328.42/409.98、AIV 410.58/415.31/416.18。
+- pipe 中位数（µs）：p60 cube 228.38/fixpipe 241.54/vec 293.01；
+  p64 223.42/237.13/288.91；CANN 192.70/120.46/219.12。
+- 结论：p64 只把尾部 max 缩短约 2.5 µs、median 约 4.2 µs，pipe 工作量不变；
+  与 CANN 的约 70 µs 差距在每块 fixpipe（约 2×）和 AIV vec（+32%），
+  不在任务分布。下一步应针对 fixpipe/vec 每块工作量。
+- 八例：P3 440.68→435.17（−1.25%，0.910）、第二轮 439.41→434.06（0.910）；
+  其余噪声内。
+- 证据：`runs/p65-develop/`、`ROUND_p65.md`

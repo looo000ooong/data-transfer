@@ -1,0 +1,19 @@
+{"label": "p60_long_decode_fast", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p64-develop/sources/p60_long_decode_fast.py", "sha256": "0d2127b2a6abf6b8b516839d2a953bcc7572e28bf64e86e5abac71cf2a6b59e8"}
+{"label": "p64_pair_wave_reverse", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p64-develop/sources/p64_pair_wave_reverse.py", "sha256": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-03 01:02:48  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 01:02:59  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P6", "variant": "p60_long_decode_fast", "correctness": "pass"}
+2026-12-03 01:02:59  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-03 01:02:59  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P6", "variant": "p64_pair_wave_reverse", "correctness": "pass"}
+{"case": "P6", "variant": "p60_long_decode_fast", "p50_us": 19.37304623425007, "p90_us": 21.06749452650547, "samples_us": [19.99400556087494, 19.207783043384552, 19.450183026492596, 19.29590944200754, 19.141705706715584, 21.06749452650547], "calls_per_sample": 10, "warmup": 3}
+{"case": "P6", "variant": "p64_pair_wave_reverse", "p50_us": 19.30744620040059, "p90_us": 19.34599131345749, "samples_us": [19.29888967424631, 19.335001707077026, 19.185710698366165, 19.31600272655487, 19.114697352051735, 19.34599131345749], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P6", "cann_amort_us": 20.64600121229887}

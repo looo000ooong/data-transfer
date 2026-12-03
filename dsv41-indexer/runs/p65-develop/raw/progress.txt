@@ -1,0 +1,9 @@
+P3 exit=0
+P2 exit=0
+P1 exit=0
+P4 exit=0
+P5 exit=0
+P6 exit=0
+P7 exit=0
+P8 exit=0
+VALDONE

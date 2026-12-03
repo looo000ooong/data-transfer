@@ -1,0 +1,32 @@
+{
+  "round": "p65",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p64_pair_wave_reverse",
+    "source": "runs/p64-develop/sources/p64_pair_wave_reverse.py",
+    "note": "diagnostic round; no new operator"
+  },
+  "timing_us": {
+    "P1": {"control": 14.66, "candidate": 14.64, "delta_pct": -0.10, "cann": 21.50, "ratio": 1.468, "note": "cann denominator high"},
+    "P2": {"control": 230.71, "candidate": 230.24, "delta_pct": -0.20, "cann": 217.38, "ratio": 0.944},
+    "P3": {"control": 440.68, "candidate": 435.17, "delta_pct": -1.25, "cann": 396.13, "ratio": 0.910, "round2": {"control": 439.41, "candidate": 434.06, "cann": 394.98, "ratio": 0.910}},
+    "P4": {"control": 20.47, "candidate": 20.42, "delta_pct": -0.24, "cann": 22.92, "ratio": 1.122, "note": "cann denominator high"},
+    "P5": {"control": 20.28, "candidate": 20.40, "delta_pct": 0.58, "cann": 23.23, "ratio": 1.139, "note": "cann denominator high"},
+    "P6": {"control": 19.37, "candidate": 19.31, "delta_pct": -0.34, "cann": 20.65, "ratio": 1.069},
+    "P7": {"control": 19.18, "candidate": 19.23, "delta_pct": 0.23, "cann": 19.90, "ratio": 1.035},
+    "P8": {"control": 19.20, "candidate": 19.06, "delta_pct": -0.72, "cann": 19.64, "ratio": 1.030}
+  },
+  "p3_pipe_median_us": {
+    "p60": {"aic_total": 427.90, "aic_cube": 228.38, "aic_fixpipe": 241.54, "aic_scalar": 23.39, "aic_mte2": 201.61, "aiv_total": 431.53, "aiv_vec": 293.01, "aiv_scalar": 44.24, "aiv_mte2": 55.67, "aiv_mte3": 32.38},
+    "p64": {"aic_total": 423.67, "aic_cube": 223.42, "aic_fixpipe": 237.13, "aic_scalar": 22.97, "aic_mte2": 202.14, "aiv_total": 427.31, "aiv_vec": 288.91, "aiv_scalar": 44.19, "aiv_mte2": 55.86, "aiv_mte3": 32.59},
+    "cann": {"aic_total": 328.42, "aic_cube": 192.70, "aic_fixpipe": 120.46, "aic_scalar": 79.04, "aic_mte2": 203.86, "aiv_total": 415.31, "aiv_vec": 219.12, "aiv_scalar": 90.31, "aiv_mte2": 87.80, "aiv_mte3": 82.17}
+  },
+  "p3_block_total_us": {
+    "p60": {"aic_min_med_max": [412.23, 427.90, 437.68], "aiv_min_med_max": [415.83, 431.53, 441.26]},
+    "p64": {"aic_min_med_max": [417.28, 423.67, 435.23], "aiv_min_med_max": [420.76, 427.31, 438.80]},
+    "cann": {"aic_min_med_max": [302.94, 328.42, 409.98], "aiv_min_med_max": [410.58, 415.31, 416.18]}
+  },
+  "op_basic_info_us": {"p60": 442.02, "p64": 439.58, "cann": 417.12},
+  "sources_sha256": {"p60_long_decode_fast": "0d2127b2a6abf6b8b516839d2a953bcc7572e28bf64e86e5abac71cf2a6b59e8", "p64_pair_wave_reverse": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db"}
+}

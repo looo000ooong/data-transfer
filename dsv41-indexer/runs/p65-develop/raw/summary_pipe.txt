@@ -1,0 +1,27 @@
+/tmp/indexer-p65/diag/p60/OPPROF_20261203010415_MTFRNFENNVRESDTS/PipeUtilization.csv
+aic: 28 rows; total us min/median/max 412.23/427.90/437.68
+  1:cube0 437.68 us
+  3:cube0 436.88 us
+  0:cube0 436.15 us
+  cube: 28/28 rows; us min/median/max 218.45/228.38/235.83
+  fixpipe: 28/28 rows; us min/median/max 229.68/241.54/248.35
+  scalar: 28/28 rows; us min/median/max 21.98/23.39/29.24
+  mte2: 28/28 rows; us min/median/max 190.84/201.61/208.45
+aiv: 56 rows; total us min/median/max 415.83/431.53/441.26
+  1:vector0 441.26 us
+  1:vector1 441.24 us
+  3:vector0 440.47 us
+  vec: 56/56 rows; us min/median/max 283.92/293.01/302.89
+  scalar: 56/56 rows; us min/median/max 43.37/44.24/45.41
+  mte2: 56/56 rows; us min/median/max 53.56/55.67/57.36
+  mte3: 56/56 rows; us min/median/max 31.30/32.38/33.35
+Traceback (most recent call last):
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p65/summarize_pipe.py", line 52, in <module>
+    summarize(export)
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p65/summarize_pipe.py", line 14, in summarize
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/x00933219/tongze/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/indexer-p65/diag2/p64/OPPROF_*/PipeUtilization.csv'
