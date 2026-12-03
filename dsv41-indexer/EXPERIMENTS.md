@@ -674,3 +674,21 @@
 - 八例：P3 440.68→435.17（−1.25%，0.910）、第二轮 439.41→434.06（0.910）；
   其余噪声内。
 - 证据：`runs/p65-develop/`、`ROUND_p65.md`
+
+## E44（p66-develop，融合 score 的 GEMM/Fixpipe 发射次序）
+
+- 来源：`todo/p66/README.md`；两候选从 p64 出发，只改两条独立 GEMM 与两条
+  Fixpipe 的先后：`p66_gemm_pair_early` 先两条 GEMM；`p66_fixpipe_pair_early`
+  先两条 GEMM、再两条 L0C→UB，最后两段 epilogue。
+- 精度/语义：P1–P8 全过；P2/P3 initial、in_place_update 全过。
+- 计时：gemm P3 435.89→436.51（+0.14%），复测 434.44→435.05、434.96→435.44；
+  fixpipe P3 434.81→434.85（+0.01%），复测 434.78→434.75；P2 均持平；
+  其余 ±1.5% 内且方向不稳定。
+- ASC：p64 对照已是 gemm(acc1)→gemm(acc0)→fixpipe(acc1)→fixpipe(acc0)；
+  fixpipe 版只移动一条 `asc_sync_wait(PIPE_FIX, PIPE_M, 0)`；
+  gemm 版交换两组 L0C/UB 角色与同步顺序，未产生新重叠。
+- P3 trace：主核 428.76/428.79 → 429.68/429.70 µs（gemm），
+  AIC cycles 19.228M → 19.311M；CANN 361.17/361.20 µs。
+- Fixpipe 版 trace 两次 507035，未取得；按 ASC 判定同一调度。
+- 结论：两候选都中性，不晋升；保留 p64_pair_wave_reverse。
+- 证据：`runs/p66-develop/`、`ROUND_p66.md`

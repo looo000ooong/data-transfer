@@ -1,0 +1,13 @@
+P3-p66_gemm_pair_early-r2 exit=0
+P2-p66_gemm_pair_early-r2 exit=0
+P3-p66_fixpipe_pair_early-r2 exit=1
+P2-p66_fixpipe_pair_early-r2 exit=0
+P3-p66_gemm_pair_early-r3 exit=0
+P2-p66_gemm_pair_early-r3 exit=1
+P3-p66_fixpipe_pair_early-r3 exit=1
+P2-p66_fixpipe_pair_early-r3 exit=0
+trace-p64_pair_wave_reverse exit=0
+trace-p66_gemm_pair_early exit=0
+trace-p66_fixpipe_pair_early exit=1
+trace-cann exit=0
+ALLDONE

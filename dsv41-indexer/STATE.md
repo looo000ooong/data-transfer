@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p65-develop 完成——P3 诊断显示 p64 收益来自尾部均衡，剩余差距在 fixpipe/vec 每块工作量
+- 当前阶段：p66-develop 完成——GEMM/Fixpipe 发射次序两候选均中性，保留 p64 为最优
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -323,3 +323,16 @@
 - 八例回归正常：P3 440.68→435.17（−1.25%，0.910）、第二轮 439.41→434.06（0.910）。
 - 采集限制：p60 设备 4 全量；p64 设备 4 仅 PipeTimeline（组合指标两次 507035）；
   CANN 设备 5（`*LightningIndexer*`）。
+
+## p66 追加
+
+- `p66_gemm_pair_early` 与 `p66_fixpipe_pair_early` P1–P8 精度全过；
+  P2/P3 initial、in_place_update 全过。
+- 两候选都中性：gemm P3 435.89→436.51（+0.14%），复测 +0.14%/+0.11%；
+  fixpipe P3 434.81→434.85（+0.01%），复测 −0.01%；P2 均持平。
+- ASC：p64 对照已是先两条 GEMM、再两条 Fixpipe；Fixpipe 提前版只移动一条
+  `asc_sync_wait`，GEMM 提前版交换两组角色与同步顺序，未产生新重叠。
+- P3 trace：主核 428.76/428.79 → 429.68/429.70 µs（gemm，+0.21%）；
+  AIC cycles 19.228M → 19.311M；CANN 361.17/361.20 µs。
+- Fixpipe 提前版两次 trace 均 507035，未取得；按 ASC 判定为同一调度。
+- **不晋升；当前最优仍为 `p64_pair_wave_reverse`。**

@@ -1,0 +1,21 @@
+{"label": "p64_pair_wave_reverse", "source": "/tmp/indexer-p66/sources/p64_pair_wave_reverse.py", "sha256": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db"}
+{"label": "p66_gemm_pair_early", "source": "/tmp/indexer-p66/sources/p66_gemm_pair_early.py", "sha256": "9056ad5dfc6d911a0e4386b425d86bbf9701222aac57c592b39cf32c0934aba7"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-03 08:33:25  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 08:33:32  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-03 08:33:32  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 08:33:43  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P5", "variant": "p64_pair_wave_reverse", "correctness": "pass"}
+2026-12-03 08:33:43  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-03 08:33:43  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P5", "variant": "p66_gemm_pair_early", "correctness": "pass"}
+{"case": "P5", "variant": "p64_pair_wave_reverse", "p50_us": 19.36405897140503, "p90_us": 20.663999021053314, "samples_us": [20.663999021053314, 19.19481437653303, 20.59189137071371, 19.211811013519764, 19.151694141328335, 19.516306929290295], "calls_per_sample": 10, "warmup": 3}
+{"case": "P5", "variant": "p66_gemm_pair_early", "p50_us": 19.445153884589672, "p90_us": 19.874796271324158, "samples_us": [19.874796271324158, 19.406108185648918, 19.22480296343565, 19.121705554425716, 19.484199583530426, 19.62140668183565], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P5", "cann_amort_us": 22.5527910515666}

@@ -1,0 +1,32 @@
+{
+  "round": "p66",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p64_pair_wave_reverse",
+    "source": "runs/p64-develop/sources/p64_pair_wave_reverse.py",
+    "note": "both p66 ordering candidates neutral; keep p64"
+  },
+  "correctness": {
+    "p64_pair_wave_reverse": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass"},
+    "p66_gemm_pair_early": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass"},
+    "p66_fixpipe_pair_early": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass"}
+  },
+  "timing_us": {
+    "P1": {"p64_gemm_pair": 14.53, "gemm_early": 14.62, "p64_fix_pair": 14.46, "fixpipe_early": 14.59},
+    "P2": {"p64_gemm_pair": 230.71, "gemm_early": 230.71, "p64_fix_pair": 230.69, "fixpipe_early": 230.66},
+    "P3": {"p64_gemm_pair": 435.89, "gemm_early": 436.51, "p64_fix_pair": 434.81, "fixpipe_early": 434.85, "gemm_retests": [[434.44, 435.05], [434.96, 435.44]], "fix_retest": [434.78, 434.75], "cann": [396.10, 395.60, 396.06], "ratio": 0.910},
+    "P4": {"p64_gemm_pair": 19.85, "gemm_early": 19.89, "p64_fix_pair": 19.68, "fixpipe_early": 19.70},
+    "P5": {"p64_gemm_pair": 19.36, "gemm_early": 19.45, "p64_fix_pair": 18.70, "fixpipe_early": 18.98},
+    "P6": {"p64_gemm_pair": 19.11, "gemm_early": 19.18, "p64_fix_pair": 19.39, "fixpipe_early": 19.15},
+    "P7": {"p64_gemm_pair": 19.00, "gemm_early": 18.95, "p64_fix_pair": 19.30, "fixpipe_early": 19.29},
+    "P8": {"p64_gemm_pair": 19.27, "gemm_early": 19.23, "p64_fix_pair": 19.20, "fixpipe_early": 19.30}
+  },
+  "p3_trace_us": {
+    "p64_pair_wave_reverse": {"broadcast_to": 4.02, "main_aic": 428.76, "main_aiv": 428.79, "aic_cycles": 19227549, "aiv_cycles": 39042005},
+    "p66_gemm_pair_early": {"broadcast_to": 4.16, "main_aic": 429.68, "main_aiv": 429.70, "aic_cycles": 19311274, "aiv_cycles": 39224318},
+    "p66_fixpipe_pair_early": null,
+    "cann": {"main_aic": 361.17, "main_aiv": 361.20, "aic_cycles": 14677533, "aiv_cycles": 33145693}
+  },
+  "sources_sha256": {"p64_pair_wave_reverse": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db", "p66_gemm_pair_early": "9056ad5dfc6d911a0e4386b425d86bbf9701222aac57c592b39cf32c0934aba7", "p66_fixpipe_pair_early": "d79cd041784d8d790396d786c4f99eb488a59f208b7d8990a6e6f4ea668552cd"}
+}

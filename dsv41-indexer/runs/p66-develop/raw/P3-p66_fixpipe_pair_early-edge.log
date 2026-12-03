@@ -1,0 +1,10 @@
+{"label": "p66_fixpipe_pair_early", "source": "/tmp/indexer-p66/sources/p66_fixpipe_pair_early.py", "sha256": "d79cd041784d8d790396d786c4f99eb488a59f208b7d8990a6e6f4ea668552cd"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "p66_fixpipe_pair_early", "test": "initial", "correctness": "pass"}
+{"case": "P3", "variant": "p66_fixpipe_pair_early", "test": "in_place_update", "correctness": "pass"}

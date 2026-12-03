@@ -1,0 +1,17 @@
+{"label": "p64_pair_wave_reverse", "source": "/tmp/indexer-p66/sources/p64_pair_wave_reverse.py", "sha256": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db"}
+{"label": "p66_gemm_pair_early", "source": "/tmp/indexer-p66/sources/p66_gemm_pair_early.py", "sha256": "9056ad5dfc6d911a0e4386b425d86bbf9701222aac57c592b39cf32c0934aba7"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P8", "variant": "p64_pair_wave_reverse", "correctness": "pass"}
+2026-12-03 08:34:18  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-03 08:34:18  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P8", "variant": "p66_gemm_pair_early", "correctness": "pass"}
+{"case": "P8", "variant": "p64_pair_wave_reverse", "p50_us": 19.265851005911827, "p90_us": 19.686506129801273, "samples_us": [19.686506129801273, 19.283895380795002, 19.247806631028652, 19.045500084757805, 19.068620167672634, 19.50820442289114], "calls_per_sample": 10, "warmup": 3}
+{"case": "P8", "variant": "p66_gemm_pair_early", "p50_us": 19.23141535371542, "p90_us": 19.428087398409843, "samples_us": [19.381986930966377, 19.428087398409843, 19.218912348151207, 19.213790073990822, 18.9764192327857, 19.243918359279633], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P8", "cann_amort_us": 20.540808327496052}
