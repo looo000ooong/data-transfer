@@ -1,0 +1,43 @@
+{
+  "round": "p72",
+  "tilelang": "f31c019d",
+  "cann": "9.2.0.weekly.20260909",
+  "device": "4",
+  "freq_mhz": 1650,
+  "source": "runs/p71-develop/sources/p70_p2_n256_stage3.py",
+  "source_sha256": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232",
+  "metrics": "Memory,PipeUtilization,L2Cache",
+  "aic_gm_to_l1": {
+    "P3": {"task_us": 423.68, "bytes": 671223296, "bytes_mib": 640.0, "task_gbps": 1584.3,
+           "mte2_us_median": 202.06, "mte2_fraction": 0.491, "active_gbps": 119.2,
+           "tool_active_gbps": 111.0, "l2_read_hit_pct": 89.9, "instructions": 946,
+           "bytes_per_instruction": 25125,
+           "mte2_range_us": [196.1, 206.4], "core_range_us": [402.1, 419.4]},
+    "P2": {"task_us": 220.43, "bytes": 335613440, "bytes_mib": 320.0, "task_gbps": 1522.5,
+           "mte2_us_median": 99.53, "mte2_fraction": 0.477, "active_gbps": 121.6,
+           "tool_active_gbps": 113.2, "l2_read_hit_pct": 89.9, "instructions": 474,
+           "bytes_per_instruction": 25104, "mte2_range_us": [93.4, 103.7]},
+    "P1": {"task_us": 15.38, "bytes": 12590080, "bytes_mib": 12.0, "task_gbps": 818.7,
+           "mte2_us_median": 5.02, "mte2_fraction": 0.512, "active_gbps": 81.1,
+           "tool_active_gbps": 75.5, "l2_read_hit_pct": 66.7, "instructions": 26,
+           "bytes_per_instruction": 15134},
+    "P5_score": {"task_us": 10.39, "bytes": 9444352, "bytes_mib": 9.0, "task_gbps": 908.8,
+                 "mte2_us_median": 5.08, "mte2_fraction": 0.623, "active_gbps": 66.6,
+                 "tool_active_gbps": 62.1, "l2_read_hit_pct": 11.1, "instructions": 22,
+                 "bytes_per_instruction": 16768},
+    "copy_hot": {"task_us": 43.67, "bytes": 117558784, "bytes_mib": 112.1, "task_gbps": 2692.0,
+                 "mte2_us_median": 41.43, "mte2_fraction": 0.971, "active_gbps": 101.3,
+                 "tool_active_gbps": 94.4, "l2_read_hit_pct": 100.0, "instructions": 132,
+                 "bytes_per_instruction": 31807}
+  },
+  "aiv_gm_to_ub": {
+    "P3": {"bytes": 4208640, "mte2_us_median": 61.93, "mte2_fraction": 0.151, "active_gbps": 1.21, "l2_read_hit_pct": 25.3},
+    "P2": {"bytes": 2104320, "mte2_us_median": 30.34, "mte2_fraction": 0.144, "active_gbps": 1.2, "l2_read_hit_pct": 25.2}
+  },
+  "history": {
+    "p60_N512": {"task_us": 442.02, "mib": 704.13, "mte2_us": 201.62, "fraction": 0.473, "active_gbps": 130.46, "task_gbps": 1670},
+    "p64_N512": {"task_us": 439.58, "mib": 704.13, "mte2_us": 202.14, "fraction": 0.475, "active_gbps": 130.25, "task_gbps": 1680, "l2_pct": 90.9},
+    "cann": {"task_us": 417.12, "mib": 608.68, "mte2_us": 203.87, "fraction": 0.634, "active_gbps": 108.07, "task_gbps": 1530}
+  },
+  "verdict": "P3 is not bandwidth-starved: per-active-core BW (119 GB/s) exceeds the same-device copy-hot reference (101 GB/s) and traffic matches the static payload. The gap is MTE2 coverage: 49% busy vs 97% for copy-hot. Next step is reducing DMA bubbles, not wider tiles or more bandwidth."
+}

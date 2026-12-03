@@ -785,3 +785,21 @@
   P4–P8 噪声内；P2/P3 edge 全过。
 - 结论：合并版同时保留 P2 约 −5% 与 P3 约 −0.8%，晋升为当前最优。
 - 证据：`runs/p71-develop/`、`ROUND_p71.md`
+
+## E50（p72-develop，P3 MTE2 空泡/忙时/有效带宽）
+
+- 来源：`todo/p72/README.md`；`collect.sh` 采 Memory,PipeUtilization,L2Cache，
+  设备 4，1650 MHz，对照 p71 的 `p70_p2_n256_stage3`。
+- P3 AIC GM→L1：640 MiB、task 423.68 µs、任务带宽 1584 GB/s；
+  MTE2 忙时中位 202.06 µs（49.1%），28 核 196.1–206.4 µs；
+  每核活跃 119.2 GB/s（工具 111.0），L2 89.9%，946 指令/核、25125 B/指令。
+- `copy-hot`（28 AIC 共享 4 MiB、64 KiB×64 步）：112 MiB、task 43.67 µs、
+  任务 2692 GB/s、MTE2 占 97.1%、活跃 101.3 GB/s、L2 100%。
+- 判读：P3 每活跃微秒的带宽已高于同设备参考，流量与静态 payload 一致；
+  差距是忙时占比（49% vs 97%），即 DMA 之间的空泡，不是带宽或重复搬运。
+- P2 同型（320 MiB、47.7%、121.6 GB/s、L2 89.9%）；P1 81.1 GB/s、
+  P5 score 66.6 GB/s（任务短、冷启动）。
+- 历史：p64 N512 704 MiB/202.1 µs/130.3 GB/s；CANN 608.68 MiB/203.9 µs
+  （63.4%）/108.1 GB/s/1530 GB/s。
+- 结论：下一步减少 MTE2 空泡/提高覆盖；不加宽 tile、不追带宽。
+- 证据：`runs/p72-develop/`、`ROUND_p72.md`
