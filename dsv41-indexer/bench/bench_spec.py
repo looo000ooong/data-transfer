@@ -76,7 +76,7 @@ def bench_amort(fn, warm=3, rep=10):
     return (time.perf_counter() - t0) / rep * 1e6
 
 
-def run_baseline(q, k, w, B, S, C, K, r, prefill):
+def baseline_call(q, k, w, B, S, C, K, r, prefill):
     mm = 3 if prefill else 0
     cr = r if prefill else 1
     res = None
@@ -91,6 +91,11 @@ def run_baseline(q, k, w, B, S, C, K, r, prefill):
             q, k, w, K, cmp_residual_k=res, metadata=md, max_seqlen_q=S,
             layout_q="BSND", layout_k="BSND", mask_mode=mm, cmp_ratio=cr,
             return_value=1)
+    return fn
+
+
+def run_baseline(q, k, w, B, S, C, K, r, prefill):
+    fn = baseline_call(q, k, w, B, S, C, K, r, prefill)
     idx, val = fn()
     torch.npu.synchronize()
     t = bench_amort(fn)

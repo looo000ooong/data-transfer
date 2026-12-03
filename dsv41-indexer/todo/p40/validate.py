@@ -22,7 +22,7 @@ def reference(q, k, weights):
     return logits.flatten(0, 1)
 
 
-def main(src, case, *names):
+def main(src, case, *names, paired_cann=False):
     names = names or (["B_fix", "C_offset"] if case in ("P2", "P3") else ["B_fix"])
     mods = {name: probe.load(src / f"{name}.py", name) for name in names}
     sys.modules["indexer_fwd_v41"] = mods[names[0]]
@@ -82,10 +82,16 @@ def main(src, case, *names):
                          (idx.reshape(-1, k_count), val.reshape(-1, k_count)), k_count)
         probe.emit(case=case, variant=name, correctness="pass")
         calls[name] = fn
+    if paired_cann:
+        calls["CANN"] = spec.baseline_call(q, keys.unsqueeze(2), weights, b, s, n, k_count, ratio, s > 1)
     probe.measure(case, calls, SimpleNamespace(warmup=3, samples=6, inner=10))
+    if paired_cann:
+        return
     _, _, cann = spec.run_baseline(q, keys.unsqueeze(2), weights, b, s, n, k_count, ratio, s > 1)
     probe.emit(case=case, cann_amort_us=cann)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), sys.argv[2], *sys.argv[3:])
+    args = sys.argv[3:]
+    main(Path(sys.argv[1]), sys.argv[2], *(arg for arg in args if arg != "--paired-cann"),
+         paired_cann="--paired-cann" in args)
