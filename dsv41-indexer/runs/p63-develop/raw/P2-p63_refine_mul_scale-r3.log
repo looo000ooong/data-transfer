@@ -1,0 +1,15 @@
+{"label": "p60_long_decode_fast", "source": "/tmp/indexer-p63/sources/p60_long_decode_fast.py", "sha256": "0d2127b2a6abf6b8b516839d2a953bcc7572e28bf64e86e5abac71cf2a6b59e8"}
+{"label": "p63_refine_mul_scale", "source": "/tmp/indexer-p63/sources/p63_refine_mul_scale.py", "sha256": "30a8c8afbeab09c653bfc274375645a9e3b68effa19508cb685ddcf7ea87a227"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P2", "variant": "p60_long_decode_fast", "correctness": "pass"}
+{"case": "P2", "variant": "p63_refine_mul_scale", "correctness": "pass"}
+{"case": "P2", "variant": "p60_long_decode_fast", "p50_us": 231.36636009439826, "p90_us": 231.724395416677, "samples_us": [231.724395416677, 230.64869455993176, 231.64621088653803, 231.607211753726, 229.97879423201084, 231.12550843507051], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "p63_refine_mul_scale", "p50_us": 238.26620308682323, "p90_us": 239.2916940152645, "samples_us": [239.2916940152645, 238.14798332750797, 238.65378461778164, 238.23711089789867, 237.87759710103273, 238.29529527574778], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P2", "cann_amort_us": 217.15350449085236}

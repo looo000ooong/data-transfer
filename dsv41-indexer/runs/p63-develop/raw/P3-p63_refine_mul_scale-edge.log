@@ -1,0 +1,10 @@
+{"label": "p63_refine_mul_scale", "source": "/tmp/indexer-p63/sources/p63_refine_mul_scale.py", "sha256": "30a8c8afbeab09c653bfc274375645a9e3b68effa19508cb685ddcf7ea87a227"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "p63_refine_mul_scale", "test": "initial", "correctness": "pass"}
+{"case": "P3", "variant": "p63_refine_mul_scale", "test": "in_place_update", "correctness": "pass"}

@@ -1,0 +1,2 @@
+usage: lower.py [-h] source {P2,P3} out
+lower.py: error: argument case: invalid choice: 'P6' (choose from P2, P3)

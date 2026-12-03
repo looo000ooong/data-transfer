@@ -1,0 +1,7 @@
+{"label": "p63_refine_mul_scale", "source": "/tmp/indexer-p63/sources/p63_refine_mul_scale.py", "sha256": "30a8c8afbeab09c653bfc274375645a9e3b68effa19508cb685ddcf7ea87a227"}
+2026-12-03 00:22:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 00:23:09  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"variant": "p63_refine_mul_scale", "context": 2048, "near_ties": "pass"}
+2026-12-03 00:23:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 00:23:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"variant": "p63_refine_mul_scale", "context": 32768, "near_ties": "pass"}

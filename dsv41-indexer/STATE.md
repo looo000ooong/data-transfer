@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p62-develop 完成——紧凑 lengths 打包无收益（P3 +1.43%），保留 p60 为最优
+- 当前阶段：p63-develop 完成——去上界写回与 refinement 乘法两候选均回退，保留 p60 为最优
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -284,3 +284,16 @@
   （+5.11），AIC/AIV cycles 各 +0.97%。
 - ASC 确认每行 `cl_pack` 搬运 256B → 32B；更小搬运未缩短主核。
 - **不晋升 p62；当前最优仍为 `p60_long_decode_fast`。**
+
+## p63 追加
+
+- `p63_no_hi_store` 与 `p63_refine_mul_scale` P1–P8 精度全过；
+  P2/P3 initial、in_place_update 全过；near-ties（n=2048/32768）三版全过。
+- 两候选都回退：no_hi P3 440.29 → **456.46 µs（+3.67%，三轮）**、
+  P2 230.51 → 237.88（+3.20%）；mul P3 440.14 → **452.82 µs（+2.88%，三轮）**、
+  P2 231.21 → 238.65（+3.22%）。
+- P3 trace：主核 434.38/434.41 → 451.39/451.42（no_hi）、447.06/447.09（mul）；
+  AIC cycles 19.27M → 20.15M / 19.94M。
+- ASC 确认改写生效：no_hi 不再生成上界 UB store；mul 为 `vmuls(iv,127)`。
+- P6–P8 的 mul 候选无稳定收益。**不晋升；当前最优仍为 `p60_long_decode_fast`。**
+- p60 对照本轮 P3 约 0.899–0.901×，基本贴在 0.9× 门槛。

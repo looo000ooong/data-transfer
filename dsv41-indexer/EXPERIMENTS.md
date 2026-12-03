@@ -617,3 +617,22 @@
 - 结论：更小的 lengths 搬运省下约 0.2 µs BroadcastTo，但主核多约 5.1 µs；
   不晋升，保留 p60_long_decode_fast。
 - 证据：`runs/p62-develop/`、`ROUND_p62.md`
+
+## E41（p63-develop，选择器写回与 refinement 除法）
+
+- 来源：`todo/p63/README.md`；两个独立候选从 p60 出发：
+  `p63_no_hi_store` 去掉初始 bin search 与 refinement 的 `hi_ub` 写回；
+  `p63_refine_mul_scale` 把 `127 / step` 改为 `127 * iv`。
+- 精度/语义：P1–P8 全过；P2/P3 initial、in_place_update 全过；
+  near-ties（seed 63，n=2048/32768，641 项）三版全过。
+- 计时：no_hi P3 440.29→456.46（+3.67%，三轮）、P2 230.51→237.88（+3.20%）；
+  mul P3 440.14→452.82（+2.88%，三轮）、P2 231.21→238.65（+3.22%）；
+  P1 14.72/14.55/14.64、P4 19.64/19.70/20.08、P5 18.47/18.62/18.51 µs。
+- P6–P8 mul 三轮：P6 +1.0/+1.3/+0.2%、P7 +0.9/−0.2/+0.9%、
+  P8 +0.8/+0.3/+0.5%，无稳定收益。
+- P3 trace：主核 434.38/434.41 → 451.39/451.42（no_hi）、447.06/447.09（mul）；
+  AIC cycles 19.27M → 20.15M / 19.94M。
+- ASC：no_hi 不再生成上界 UB store；mul 为 `ivn = vmuls(iv, 127)`。
+- 结论：两个候选都使主核变慢，不晋升；保留 p60_long_decode_fast。
+  p60 对照 P3 约 0.899–0.901×。
+- 证据：`runs/p63-develop/`、`ROUND_p63.md`

@@ -1,0 +1,31 @@
+{
+  "round": "p63",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p60_long_decode_fast",
+    "source": "runs/p60-develop/sources/p60_long_decode_fast.py",
+    "note": "both p63 candidates slower; keep p60"
+  },
+  "correctness": {
+    "p60_long_decode_fast": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass", "near_ties": "pass"},
+    "p63_no_hi_store": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass", "near_ties": "pass"},
+    "p63_refine_mul_scale": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass", "near_ties": "pass"}
+  },
+  "timing_us": {
+    "P1": {"control": 14.72, "no_hi": 14.55, "mul": 14.64, "delta_no_hi_pct": -1.2, "delta_mul_pct": 0.5},
+    "P2": {"control": 230.51, "no_hi": 237.88, "mul": 238.65, "delta_no_hi_pct": 3.20, "delta_mul_pct": 3.22},
+    "P3": {"control": 440.29, "no_hi": 456.46, "mul": 452.82, "delta_no_hi_pct": 3.67, "delta_mul_pct": 2.88, "cann": [396.81, 394.77, 396.42], "control_ratio": [0.899, 0.898, 0.901]},
+    "P4": {"control": 19.64, "no_hi": 19.70, "mul": 20.08, "delta_no_hi_pct": 0.3, "delta_mul_pct": 0.1},
+    "P5": {"control": 18.47, "no_hi": 18.62, "mul": 18.51, "delta_no_hi_pct": 0.8, "delta_mul_pct": 0.7},
+    "P6": {"control": 19.23, "mul": 19.34, "delta_mul_pct": 0.9},
+    "P7": {"control": 19.22, "mul": 19.28, "delta_mul_pct": 0.4},
+    "P8": {"control": 19.20, "mul": 19.22, "delta_mul_pct": 0.5}
+  },
+  "p3_trace_us": {
+    "p60_long_decode_fast": {"broadcast_to": 3.80, "main_aic": 434.38, "main_aiv": 434.41, "aic_cycles": 19268103, "aiv_cycles": 39126035},
+    "p63_no_hi_store": {"broadcast_to": 4.23, "main_aic": 451.39, "main_aiv": 451.42, "aic_cycles": 20148112, "aiv_cycles": 40927108},
+    "p63_refine_mul_scale": {"broadcast_to": 4.07, "main_aic": 447.06, "main_aiv": 447.09, "aic_cycles": 19939981, "aiv_cycles": 40501108},
+    "cann": {"main_aic": 361.04, "main_aiv": 361.06, "aic_cycles": 14679583, "aiv_cycles": 33131603}
+  }
+}
