@@ -13,6 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("case", choices=("P2", "P3"))
+    parser.add_argument("--extra-edges", type=int, nargs="*", default=[])
     args = parser.parse_args()
     mod = probe.load(args.source, args.source.stem)
     sys.modules["indexer_fwd_v41"] = mod
@@ -25,9 +26,10 @@ def main():
     q = bench.fp4_fake_quant(q)
     keys = bench.fp4_fake_quant(keys[:, :, 0, :])
     edges = torch.tensor([0, 1, 63, 64, 65, 511, 512, 513,
-                          575, 576, 577, 1023, 1024, 1025, 2047, 2048],
-                         dtype=torch.int32)
-    lengths = edges.repeat(batch * rows // edges.numel()).reshape(batch, rows)
+                          575, 576, 577, 1023, 1024, 1025, 2047, 2048,
+                          *args.extra_edges], dtype=torch.int32)
+    repeats = (batch * rows + edges.numel() - 1) // edges.numel()
+    lengths = edges.repeat(repeats)[:batch * rows].reshape(batch, rows)
     live = lengths.npu()
     expected = reference(q, keys, weights)
     for step in ("initial", "in_place_update"):
