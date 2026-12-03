@@ -15,6 +15,7 @@ def main():
     parser.add_argument("--case", choices=[f"P{i}" for i in range(1, 9)], required=True)
     parser.add_argument("--cann", action="store_true")
     parser.add_argument("--mstx", action="store_true")
+    parser.add_argument("--logical-p1", action="store_true", help="pass the native 256-key P1 input")
     parser.add_argument("--warmup", type=int, default=3)
     args = parser.parse_args()
 
@@ -52,7 +53,7 @@ def main():
     elif b == 1:
         key = keys[0]
         pad = (-n) % 512
-        if pad:
+        if pad and not (args.case == "P1" and args.logical_p1):
             key = torch.cat((key, key.new_zeros(pad, bench.D)))
 
         def call():
