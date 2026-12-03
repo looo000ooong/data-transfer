@@ -1,0 +1,27 @@
+{"label": "p69_n256", "source": "/tmp/indexer-p70/sources/p69_n256.py", "sha256": "7b487b5f62afd28942cd56a312728f4ef43dfcc9335a88c8a63cf07d252aaff2"}
+{"label": "p70_p3_n128", "source": "/tmp/indexer-p70/sources/p70_p3_n128.py", "sha256": "b8064295c0ab9caa35306d5c4d1267bf0d5e343436b9b06a00a6b4601f071a30"}
+{"label": "p70_p3_stage3", "source": "/tmp/indexer-p70/sources/p70_p3_stage3.py", "sha256": "e9805e4eff220003ea3cee1576d1b6cd89974a1a45ddea8eebb6d9e90adc2f40"}
+{"label": "p70_p2_n256", "source": "/tmp/indexer-p70/sources/p70_p2_n256.py", "sha256": "d360fcc4e87fda4fa4c3353333cee80dfd09942ab7fe7450dec6c88c6e56dd81"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P8", "variant": "p69_n256", "correctness": "pass"}
+2026-12-03 15:16:46  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-03 15:16:46  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P8", "variant": "p70_p3_n128", "correctness": "pass"}
+2026-12-03 15:16:46  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-03 15:16:46  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P8", "variant": "p70_p3_stage3", "correctness": "pass"}
+2026-12-03 15:16:46  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-03 15:16:46  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P8", "variant": "p70_p2_n256", "correctness": "pass"}
+{"case": "P8", "variant": "p69_n256", "p50_us": 19.00194911286235, "p90_us": 19.5713946595788, "samples_us": [19.5713946595788, 18.89138948172331, 19.010482355952263, 18.906290642917156, 19.05960962176323, 18.993415869772434], "calls_per_sample": 10, "warmup": 3}
+{"case": "P8", "variant": "p70_p3_n128", "p50_us": 19.40758666023612, "p90_us": 19.712606444954872, "samples_us": [19.58240754902363, 19.476190209388733, 19.338983111083508, 19.022589549422264, 19.056606106460094, 19.712606444954872], "calls_per_sample": 10, "warmup": 3}
+{"case": "P8", "variant": "p70_p3_stage3", "p50_us": 19.229797180742025, "p90_us": 19.54731997102499, "samples_us": [19.54731997102499, 19.24079842865467, 19.442103803157806, 19.065593369305134, 19.19269561767578, 19.21879593282938], "calls_per_sample": 10, "warmup": 3}
+{"case": "P8", "variant": "p70_p2_n256", "p50_us": 19.19826027005911, "p90_us": 20.11810429394245, "samples_us": [19.213813357055187, 19.18270718306303, 19.496306777000427, 20.11810429394245, 19.009504467248917, 18.8303180038929], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P8", "cann_amort_us": 19.68350261449814}

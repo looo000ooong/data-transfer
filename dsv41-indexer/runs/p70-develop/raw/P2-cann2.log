@@ -1,0 +1,23 @@
+{"label": "p69_n256", "source": "/tmp/indexer-p70/sources/p69_n256.py", "sha256": "7b487b5f62afd28942cd56a312728f4ef43dfcc9335a88c8a63cf07d252aaff2"}
+{"label": "p70_p3_n128", "source": "/tmp/indexer-p70/sources/p70_p3_n128.py", "sha256": "b8064295c0ab9caa35306d5c4d1267bf0d5e343436b9b06a00a6b4601f071a30"}
+{"label": "p70_p3_stage3", "source": "/tmp/indexer-p70/sources/p70_p3_stage3.py", "sha256": "e9805e4eff220003ea3cee1576d1b6cd89974a1a45ddea8eebb6d9e90adc2f40"}
+{"label": "p70_p2_n256", "source": "/tmp/indexer-p70/sources/p70_p2_n256.py", "sha256": "d360fcc4e87fda4fa4c3353333cee80dfd09942ab7fe7450dec6c88c6e56dd81"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P2", "variant": "p69_n256", "correctness": "pass"}
+2026-12-03 15:17:06  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P2", "variant": "p70_p3_n128", "correctness": "pass"}
+2026-12-03 15:17:07  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P2", "variant": "p70_p3_stage3", "correctness": "pass"}
+{"case": "P2", "variant": "p70_p2_n256", "correctness": "pass"}
+{"case": "P2", "variant": "p69_n256", "p50_us": 230.81854451447725, "p90_us": 232.02691227197647, "samples_us": [231.95070680230856, 230.87309673428535, 230.3002867847681, 230.6206850335002, 232.02691227197647, 230.76399229466915], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "p70_p3_n128", "p50_us": 230.79549428075552, "p90_us": 231.38790857046843, "samples_us": [230.65379355102777, 230.93719501048326, 231.38790857046843, 231.0203155502677, 230.37139326334, 229.62421644479036], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "p70_p3_stage3", "p50_us": 230.4980531334877, "p90_us": 232.2572050616145, "samples_us": [230.4083900526166, 230.52659817039967, 230.46950809657574, 232.2572050616145, 230.5797068402171, 230.32529279589653], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "p70_p2_n256", "p50_us": 219.31874798610806, "p90_us": 220.51960695534945, "samples_us": [219.40090227872133, 218.87209732085466, 220.51960695534945, 219.90160457789898, 219.16760597378016, 219.2365936934948], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P2", "cann_amort_us": 217.44188852608204}

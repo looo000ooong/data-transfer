@@ -1,0 +1,54 @@
+{
+  "round": "p70",
+  "tilelang": "f31c019d",
+  "device": "4/5/6/7",
+  "best": {
+    "name": "p70_p2_n256",
+    "source": "runs/p70-develop/sources/p70_p2_n256.py",
+    "note": "P2 N=256 gives -4.7~5.0%; P3 unchanged; stage3 kept separate because merging regresses P1"
+  },
+  "correctness": {
+    "p69_n256": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P3_edge": "pass", "P2_edge": "pass"},
+    "p70_p3_n128": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P3_edge": "pass"},
+    "p70_p3_stage3": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P3_edge": "pass"},
+    "p70_p2_n256": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass"}
+  },
+  "timing_us": {
+    "P1": {"control": 14.52, "n128": 14.61, "stage3": 14.46, "p2_n256": 14.53, "cann": 17.22},
+    "P2": {"control": 230.94, "n128": 231.51, "stage3": 231.13, "p2_n256": 220.07, "cann": 217.33,
+           "delta_p2_n256_pct": -4.71, "retest": {"control": 230.82, "p2_n256": 219.32, "cann": 217.44, "delta_pct": -4.98}},
+    "P3": {"control": 424.93, "n128": 632.54, "stage3": 421.49, "p2_n256": 424.82, "cann": 394.17,
+           "delta_n128_pct": 48.9, "delta_stage3_pct": -0.81,
+           "retest": {"control": 423.00, "n128": 630.95, "stage3": 419.63, "p2_n256": 423.28, "cann": 395.31, "delta_stage3_pct": -0.80}},
+    "P4": {"control": 20.01, "n128": 20.33, "stage3": 19.95, "p2_n256": 20.11, "cann": 22.07},
+    "P5": {"control": 18.99, "n128": 18.94, "stage3": 18.93, "p2_n256": 19.01, "cann": 17.82},
+    "P6": {"control": 19.10, "n128": 19.26, "stage3": 19.35, "p2_n256": 19.09, "cann": 19.47},
+    "P7": {"control": 19.06, "n128": 19.15, "stage3": 19.18, "p2_n256": 19.25, "cann": 19.80},
+    "P8": {"control": 19.00, "n128": 19.41, "stage3": 19.23, "p2_n256": 19.20, "cann": 19.68}
+  },
+  "combined_experiment": {
+    "name": "p70_p2_n256_stage3",
+    "P3": {"control": [424.96, 425.36], "combined": [420.94, 421.11], "delta_pct": [-0.95, -1.00]},
+    "P2": {"control": [230.19, 230.71], "combined": [218.71, 218.81], "delta_pct": [-4.99, -5.16]},
+    "P1": {"control": [14.83, 15.16], "combined": [25.01, 26.13], "solo_repro": [25.24, 25.01, 26.13]},
+    "verdict": "not delivered; P1 regression reproducible on devices 5/6/7, cause unidentified"
+  },
+  "asc_bytes": {
+    "p70_p3_n128": 34805,
+    "p70_p3_stage3": 34797,
+    "p70_p2_n256_P2": 32682,
+    "p70_p2_n256_P3": 34807
+  },
+  "sources_sha256": {
+    "p69_n256": "7b487b5f62afd28942cd56a312728f4ef43dfcc9335a88c8a63cf07d252aaff2",
+    "p70_p2_n256": "d360fcc4e87fda4fa4c3353333cee80dfd09942ab7fe7450dec6c88c6e56dd81",
+    "p70_p2_n256_stage3": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232",
+    "p70_p3_n128": "b8064295c0ab9caa35306d5c4d1267bf0d5e343436b9b06a00a6b4601f071a30",
+    "p70_p3_stage3": "e9805e4eff220003ea3cee1576d1b6cd89974a1a45ddea8eebb6d9e90adc2f40"
+  },
+  "generated_code": {
+    "n128": "two K L1 slots, stride 16384 bf16; ascend_gemm_l1<64,128,128,128>; 16 tiles",
+    "stage3": "two K L1 slots, two GEMMs per tile; GEMM/Fixpipe group roles swapped vs stage2; one fewer asc_sync(); Fixpipe still writes fixed UB slots 0/8192",
+    "p2_n256": "two K L1 slots, stride 32768 bf16; ascend_gemm_l1<64,128,256,64>; 8 tiles"
+  }
+}

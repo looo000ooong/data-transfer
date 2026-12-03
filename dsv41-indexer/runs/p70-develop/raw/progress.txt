@@ -1,0 +1,27 @@
+build exit=0
+p70_p3_n128-edge exit=0
+p70_p3_stage3-edge exit=0
+p70_p2_n256-edge exit=0
+variants=p69_n256 p70_p3_n128 p70_p3_stage3 p70_p2_n256
+P3(/tmp/indexer-p70/P3-cann1.log) exit=0
+P2(/tmp/indexer-p70/P2-cann1.log) exit=0
+P1(/tmp/indexer-p70/P1-cann1.log) exit=0
+P4(/tmp/indexer-p70/P4-cann1.log) exit=0
+P5(/tmp/indexer-p70/P5-cann1.log) exit=0
+P6(/tmp/indexer-p70/P6-cann1.log) exit=0
+P7(/tmp/indexer-p70/P7-cann1.log) exit=0
+P8(/tmp/indexer-p70/P8-cann1.log) exit=0
+P3(/tmp/indexer-p70/P3-cann2.log) exit=0
+P2(/tmp/indexer-p70/P2-cann2.log) exit=0
+ALLDONE
+P3(/tmp/indexer-p70/P3-comb1.log) exit=0
+P2(/tmp/indexer-p70/P2-comb1.log) exit=0
+P1(/tmp/indexer-p70/P1-comb1.log) exit=0
+P4(/tmp/indexer-p70/P4-comb1.log) exit=0
+P5(/tmp/indexer-p70/P5-comb1.log) exit=0
+P6(/tmp/indexer-p70/P6-comb1.log) exit=0
+P7(/tmp/indexer-p70/P7-comb1.log) exit=0
+P8(/tmp/indexer-p70/P8-comb1.log) exit=0
+P3(/tmp/indexer-p70/P3-comb2.log) exit=0
+P2(/tmp/indexer-p70/P2-comb2.log) exit=0
+ALLDONE3
