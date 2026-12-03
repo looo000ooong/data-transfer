@@ -38,3 +38,15 @@
 - `raw/`：P1–P8 日志与复测、P2/P3 edge、三份 P3 ASC、lowering 日志、
   P3 trace 日志与解析结果
 - `sources/`：p64_pair_wave_reverse.py、p67_k_offset.py、p67_lengths_prefetch.py
+
+## P5 正对照（仿真）
+
+- `msprof op simulator --soc-version=Ascend950PR_9589`，launch-count=2，p64 源。
+- score 核覆盖 28 AIC + 56 AIV；top-k 仅 16 行，多数核空闲。
+- AIC 中位：span 9.98、MTE2 8.79、CUBE 9.06、FIXP 9.05；
+  MTE2∩CUBE 8.77、MTE2∩FIXP 8.77（约 99.8% MTE2 被掩盖）。
+- AIV 中位：span 10.22、MTE2 9.31、VECTOR 5.02、MTE3 9.57；
+  MTE2∩VECTOR 4.72（约 50.7%）。
+- P3 设备数据：AIC MTE2 201.6 vs cube 228.4（88%），AIV MTE2 55.7 vs vec 293.0（19%）。
+- P3 未跑仿真；P5 证明 AIC MTE2 有可重叠空间，p67_k_offset 的 +15.7% 来自
+  offset 流水新增的同步/阶段开销。

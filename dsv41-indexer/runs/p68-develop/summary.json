@@ -1,0 +1,58 @@
+{
+  "round": "p68",
+  "tilelang": "f31c019d",
+  "device": "4/5/6",
+  "best": {
+    "name": "p64_pair_wave_reverse",
+    "source": "runs/p64-develop/sources/p64_pair_wave_reverse.py",
+    "note": "p68 producer-first still regresses P3 +9.8%; keep p64"
+  },
+  "correctness": {
+    "p64_pair_wave_reverse": {
+      "P1": "pass",
+      "P2": "pass",
+      "P3": "pass",
+      "P4": "pass",
+      "P5": "pass",
+      "P6": "pass",
+      "P7": "pass",
+      "P8": "pass"
+    },
+    "p68_producer_first": {
+      "P1": "pass",
+      "P2": "pass",
+      "P3": "pass",
+      "P4": "pass",
+      "P5": "pass",
+      "P6": "pass",
+      "P7": "pass",
+      "P8": "pass",
+      "P2_edge": "pass",
+      "P3_edge": "pass"
+    }
+  },
+  "timing_us": {
+    "P1": {"control": 14.52, "candidate": 14.55, "delta_pct": 0.2, "cann": 22.25, "ratio": 1.53},
+    "P2": {"control": 230.58, "candidate": 252.04, "delta_pct": 9.3, "cann": 216.95, "ratio": 0.94},
+    "P3": {"control": 435.38, "candidate": 478.05, "delta_pct": 9.8, "cann": 396.88, "ratio": 0.91,
+           "retest": [[434.22, 476.90], [434.56, 476.55]]},
+    "P4": {"control": 19.99, "candidate": 20.07, "delta_pct": 0.4, "cann": 19.18, "ratio": 0.96},
+    "P5": {"control": 18.88, "candidate": 19.04, "delta_pct": 0.8, "cann": 21.77, "ratio": 1.15},
+    "P6": {"control": 19.27, "candidate": 19.29, "delta_pct": 0.1, "cann": 20.27, "ratio": 1.05},
+    "P7": {"control": 19.16, "candidate": 19.11, "delta_pct": -0.2, "cann": 19.78, "ratio": 1.03},
+    "P8": {"control": 19.37, "candidate": 19.38, "delta_pct": 0.1, "cann": 20.23, "ratio": 1.04}
+  },
+  "asc_bytes": {
+    "p64_pair_wave_reverse": 34813,
+    "p68_producer_first": 36635
+  },
+  "sources_sha256": {
+    "p64_pair_wave_reverse": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db",
+    "p68_producer_first": "40eab9dfa2dac74a260e26ebb19b7e7ec5f0195600936bab92bcf856164edefa"
+  },
+  "generated_code": {
+    "l1_slots": "produce (tick&1)*65536, consume ((tick+1)&1)*65536",
+    "k_dma_position": "between the two GEMMs, but preceded by asc_sync_pipe(PIPE_MTE2) and asc_sync_wait(PIPE_MTE1,PIPE_MTE2,0)",
+    "lowering_warning": "cross-iteration flag M->MTE2 / MTE2->M: synchronization ring is malformed"
+  }
+}

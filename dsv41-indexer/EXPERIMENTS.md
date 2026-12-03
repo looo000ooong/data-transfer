@@ -708,3 +708,32 @@
   lengths 两条 256B 搬运前移到 kt 循环前；ASC 34.8KB → 53.2KB（+53%）。
 - 结论：预取未兑现重叠，反而增加同步/阶段和代码体积；不晋升，保留 p64。
 - 证据：`runs/p67-develop/`、`ROUND_p67.md`
+
+### E45 补充：P5 正对照仿真
+
+- `msprof op simulator --soc-version=Ascend950PR_9589 --launch-count=2`，
+  `PipeUtilization,ResourceConflictRatio`，p64 源，P5（B=16,S=1,C=2048,topk=512）。
+- score 覆盖 28 AIC + 56 AIV；top-k 仅 16 行，多数核空闲。
+- AIC 中位（µs）：span 9.98、MTE2 8.79、CUBE 9.06、FIXP 9.05；
+  MTE2∩CUBE 8.77、MTE2∩FIXP 8.77（约 99.8%）。
+- AIV 中位（µs）：span 10.22、MTE2 9.31、VECTOR 5.02、MTE3 9.57；
+  MTE2∩VECTOR 4.72（约 50.7%）。
+- P3 设备：AIC MTE2 201.6 vs cube 228.4（88%），AIV MTE2 55.7 vs vec 293.0（19%）。
+- P3 未跑仿真（成本）；P5 证明 AIC MTE2 可被掩盖，p67_k_offset 失败在新增同步/阶段开销。
+- 证据：`runs/p67-develop/raw/sim-p5/`、`ROUND_p67.md` §5
+
+## E46（p68-develop，P3 显式 producer-first K DMA）
+
+- 来源：`todo/p68/README.md`；从 p64 出发，以 p67 的两个物理 L1 槽为基础，
+  改显式五步循环，步 1–3 先发新 K 的 DMA 再消费旧 K，AIV 保留 p64 lengths 搬运。
+- 精度/语义：P1–P8 全过；P2/P3 initial、in_place_update 全过。
+- 计时：P3 435.38→478.05（+9.8%），复测 434.22→476.90、434.56→476.55；
+  P2 230.58→252.04（+9.3%）；其余 ±0.8% 内。
+- ASC：新 K `asc_copy_gm2l1_nd2nz` 位于旧 K 两次 GEMM 之间，
+  但仍被 `asc_sync_pipe(PIPE_MTE2)` 和 `asc_sync_wait(PIPE_MTE1,PIPE_MTE2,0)`
+  夹住；L1 生产槽 `(tick&1)`、消费槽 `((tick+1)&1)`，间距 65536 bf16；
+  34813→36635 B（+5.2%）。
+- lowering：`cross-iteration flag M->MTE2 / MTE2->M: the synchronization ring
+  is malformed`，显式五步循环未生成完整的跨迭代 flag 环。
+- 结论：部分前移已生效，但屏障与返槽等待使重叠未兑现；不晋升，保留 p64。
+- 证据：`runs/p68-develop/`、`ROUND_p68.md`

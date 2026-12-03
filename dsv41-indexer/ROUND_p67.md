@@ -63,7 +63,29 @@
 - 未取得逐 pipe 的 MTE2×FIXP/CUBE/VECTOR 交集；本轮只报主核总时长与 cycles，
   不从 ASC 顺序推断重叠。
 
-## 5. 产物
+## 5. P5 正对照（仿真）
+
+按更新后的 README 补做 P5 正对照：`msprof op simulator --soc-version=Ascend950PR_9589`，
+`--launch-count=2`，`PipeUtilization,ResourceConflictRatio`，输入 P5
+（B=16、S=1、C=2048、topk=512），源为 p64。
+
+- 覆盖：launch 0 为 score 核，28 AIC + 56 AIV 全部有 trace；
+  launch 1 为独立 top-k，P5 只有 16 行，多数核空闲（span 中位 0.34 µs）。
+- AIC 每核中位数（µs）：span 9.98、MTE2 8.79、CUBE 9.06、FIXP 9.05；
+  **MTE2∩CUBE 8.77、MTE2∩FIXP 8.77**，即约 **99.8% 的 MTE2 落在 CUBE/FIXP 区间内**。
+- AIV 每核中位数（µs）：span 10.22、MTE2 9.31、VECTOR 5.02、MTE3 9.57；
+  **MTE2∩VECTOR 4.72**，约 **50.7% 的 MTE2 与 VECTOR 重叠**。
+- MTE2 事件：AIC 每轮两条 `MOV_OUT_TO_L1_MULTI_ND2NZ`，各约 1.5–1.7 µs（K/Q）；
+  AIV 为 5 条约 1.1 µs 的 128B `MOV_SRC_TO_DST_ALIGNv2`（weights/lengths）。
+- 与 P3 设备数据（p65）对比：P3 AIC MTE2 201.6 µs vs cube 228.4 µs（约 88%），
+  AIV MTE2 55.7 µs vs vec 293.0 µs（约 19%）。P3 的 AIV MTE2 占比小，
+  AIC MTE2 与 cube 接近，才是值得隐藏的流。
+- P3 未跑仿真（8192 行，成本过高），因此 P3 的 MTE2×CUBE 交集未量化；
+  P5 结果只证明仿真能观察到近满的 AIC MTE2 掩盖。
+- 判读：p67_k_offset 没有兑现这种重叠（P3 +15.7%），问题在 offset 流水新增的
+  同步/阶段开销，而不是 P3 没有可重叠空间。
+
+## 6. 产物
 
 - `runs/p67-develop/sources/`：p64_pair_wave_reverse.py、p67_k_offset.py、
   p67_lengths_prefetch.py

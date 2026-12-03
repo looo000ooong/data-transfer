@@ -348,3 +348,22 @@
 - ASC：k_offset 已生成 `kt&1` 槽与 `(kt+1)&1` 消费；lengths 两条 256B 搬运
   已前移，但 ASC 从 34.8KB 涨到 53.2KB（+53%）。
 - **预取未兑现重叠；不晋升，当前最优仍为 `p64_pair_wave_reverse`。**
+
+## p67 P5 正对照
+
+- `msprof op simulator`（Ascend950PR_9589）跑 p64 的 P5，score 覆盖 28 AIC + 56 AIV。
+- AIC 中位 MTE2 8.79、CUBE 9.06，MTE2∩CUBE 8.77（约 99.8% 被掩盖）；
+  AIV 中位 MTE2 9.31、VECTOR 5.02，MTE2∩VECTOR 4.72（约 50.7%）。
+- P3 设备数据：AIC MTE2 201.6 vs cube 228.4（88%），AIV 55.7 vs vec 293.0（19%）。
+- 结论：AIC MTE2 有可重叠空间；p67_k_offset 的 +15.7% 来自 offset 流水新增开销。
+
+## p68 追加
+
+- `p68_producer_first` P1–P8 精度全过；P2/P3 initial、in_place_update 全过。
+- 仍回退：P3 435.38→**478.05（+9.8%）**，复测 434.22→476.90、434.56→476.55；
+  P2 230.58→**252.04（+9.3%）**；其余 ±0.8% 内。
+- ASC：新 K 的 `asc_copy_gm2l1_nd2nz` 已位于旧 K 两次 GEMM 之间，
+  但前面仍有 `asc_sync_pipe(PIPE_MTE2)` 与 MTE1 返槽等待；
+  文件 34813→36635 B（+5.2%）。
+- lowering 报 `M->MTE2` / `MTE2->M` 跨迭代 flag 环 malformed（p64 无）。
+- **不晋升，当前最优仍为 `p64_pair_wave_reverse`。**

@@ -1,0 +1,14 @@
+{"label": "p68_producer_first", "source": "/tmp/indexer-p68/sources/p68_producer_first.py", "sha256": "40eab9dfa2dac74a260e26ebb19b7e7ec5f0195600936bab92bcf856164edefa"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+[11:14:41] : Warning: cross-iteration flag M->MTE2: the synchronization ring is malformed.
+[11:14:41] : Warning: cross-iteration flag MTE2->M: the synchronization ring is malformed.
+2026-12-03 11:14:27  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 11:14:46  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p68_producer_first", "test": "initial", "correctness": "pass"}
+{"case": "P3", "variant": "p68_producer_first", "test": "in_place_update", "correctness": "pass"}

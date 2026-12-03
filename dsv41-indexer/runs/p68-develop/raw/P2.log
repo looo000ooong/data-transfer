@@ -1,0 +1,17 @@
+{"label": "p64_pair_wave_reverse", "source": "/tmp/indexer-p68/sources/p64_pair_wave_reverse.py", "sha256": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db"}
+{"label": "p68_producer_first", "source": "/tmp/indexer-p68/sources/p68_producer_first.py", "sha256": "40eab9dfa2dac74a260e26ebb19b7e7ec5f0195600936bab92bcf856164edefa"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-03 11:15:23  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 11:15:40  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "p64_pair_wave_reverse", "correctness": "pass"}
+{"case": "P2", "variant": "p68_producer_first", "correctness": "pass"}
+{"case": "P2", "variant": "p64_pair_wave_reverse", "p50_us": 230.5797068402171, "p90_us": 231.49701301008463, "samples_us": [231.1635995283723, 230.3393092006445, 230.63181433826685, 231.49701301008463, 229.90470752120018, 230.52759934216738], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "p68_producer_first", "p50_us": 252.03629629686475, "p90_us": 252.45551951229572, "samples_us": [252.3062052205205, 252.45551951229572, 252.21810210496187, 250.77899917960167, 251.21369399130344, 251.85449048876762], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P2", "cann_amort_us": 216.95028990507126}

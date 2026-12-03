@@ -8,26 +8,169 @@
     "note": "both p67 MTE2 prefetch probes regress; keep p64"
   },
   "correctness": {
-    "p64_pair_wave_reverse": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass"},
-    "p67_k_offset": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass"},
-    "p67_lengths_prefetch": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass"}
+    "p64_pair_wave_reverse": {
+      "P1": "pass",
+      "P2": "pass",
+      "P3": "pass",
+      "P4": "pass",
+      "P5": "pass",
+      "P6": "pass",
+      "P7": "pass",
+      "P8": "pass",
+      "P2_edge": "pass",
+      "P3_edge": "pass"
+    },
+    "p67_k_offset": {
+      "P1": "pass",
+      "P2": "pass",
+      "P3": "pass",
+      "P4": "pass",
+      "P5": "pass",
+      "P6": "pass",
+      "P7": "pass",
+      "P8": "pass",
+      "P2_edge": "pass",
+      "P3_edge": "pass"
+    },
+    "p67_lengths_prefetch": {
+      "P1": "pass",
+      "P2": "pass",
+      "P3": "pass",
+      "P4": "pass",
+      "P5": "pass",
+      "P6": "pass",
+      "P7": "pass",
+      "P8": "pass",
+      "P2_edge": "pass",
+      "P3_edge": "pass"
+    }
   },
   "timing_us": {
-    "P1": {"control": 14.63, "k_offset": 14.67, "lengths": 14.61},
-    "P2": {"control": 230.90, "k_offset": 268.65, "lengths": 242.66, "delta_k_pct": 16.4, "delta_len_pct": 5.2},
-    "P3": {"control": 434.43, "k_offset": 502.74, "lengths": 462.61, "delta_k_pct": 15.7, "delta_len_pct": 6.4, "k_retest": [434.37, 503.55], "len_retest": [434.62, 462.49], "cann": [395.80, 397.65], "ratio": 0.911},
-    "P4": {"control": 20.06, "k_offset": 20.15, "lengths": 19.80},
-    "P5": {"control": 18.93, "k_offset": 18.88, "lengths": 18.81},
-    "P6": {"control": 19.03, "k_offset": 19.15, "lengths": 19.22},
-    "P7": {"control": 19.38, "k_offset": 19.24, "lengths": 19.20},
-    "P8": {"control": 19.12, "k_offset": 19.30, "lengths": 19.24}
+    "P1": {
+      "control": 14.63,
+      "k_offset": 14.67,
+      "lengths": 14.61
+    },
+    "P2": {
+      "control": 230.9,
+      "k_offset": 268.65,
+      "lengths": 242.66,
+      "delta_k_pct": 16.4,
+      "delta_len_pct": 5.2
+    },
+    "P3": {
+      "control": 434.43,
+      "k_offset": 502.74,
+      "lengths": 462.61,
+      "delta_k_pct": 15.7,
+      "delta_len_pct": 6.4,
+      "k_retest": [
+        434.37,
+        503.55
+      ],
+      "len_retest": [
+        434.62,
+        462.49
+      ],
+      "cann": [
+        395.8,
+        397.65
+      ],
+      "ratio": 0.911
+    },
+    "P4": {
+      "control": 20.06,
+      "k_offset": 20.15,
+      "lengths": 19.8
+    },
+    "P5": {
+      "control": 18.93,
+      "k_offset": 18.88,
+      "lengths": 18.81
+    },
+    "P6": {
+      "control": 19.03,
+      "k_offset": 19.15,
+      "lengths": 19.22
+    },
+    "P7": {
+      "control": 19.38,
+      "k_offset": 19.24,
+      "lengths": 19.2
+    },
+    "P8": {
+      "control": 19.12,
+      "k_offset": 19.3,
+      "lengths": 19.24
+    }
   },
   "p3_trace_us": {
-    "p64_pair_wave_reverse": {"broadcast_to": 4.18, "main_aic": 427.26, "main_aiv": 427.28, "aic_cycles": 19190790, "aiv_cycles": 38980377},
-    "p67_k_offset": {"broadcast_to": 3.83, "main_aic": 496.82, "main_aiv": 496.85, "aic_cycles": 22004343, "aiv_cycles": 44593211},
-    "p67_lengths_prefetch": {"broadcast_to": 3.92, "main_aic": 457.08, "main_aiv": 457.11, "aic_cycles": 20420603, "aiv_cycles": 41474097},
-    "cann": {"main_aic": 361.90, "main_aiv": 361.93, "aic_cycles": 14688746, "aiv_cycles": 33211370}
+    "p64_pair_wave_reverse": {
+      "broadcast_to": 4.18,
+      "main_aic": 427.26,
+      "main_aiv": 427.28,
+      "aic_cycles": 19190790,
+      "aiv_cycles": 38980377
+    },
+    "p67_k_offset": {
+      "broadcast_to": 3.83,
+      "main_aic": 496.82,
+      "main_aiv": 496.85,
+      "aic_cycles": 22004343,
+      "aiv_cycles": 44593211
+    },
+    "p67_lengths_prefetch": {
+      "broadcast_to": 3.92,
+      "main_aic": 457.08,
+      "main_aiv": 457.11,
+      "aic_cycles": 20420603,
+      "aiv_cycles": 41474097
+    },
+    "cann": {
+      "main_aic": 361.9,
+      "main_aiv": 361.93,
+      "aic_cycles": 14688746,
+      "aiv_cycles": 33211370
+    }
   },
-  "asc_bytes": {"p64_pair_wave_reverse": 34813, "p67_k_offset": 35320, "p67_lengths_prefetch": 53202},
-  "sources_sha256": {"p64_pair_wave_reverse": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db", "p67_k_offset": "37acea11b6d4994664db33afed4478dd94bb2abc54b88f08e3081aadc1b82cc1", "p67_lengths_prefetch": "c6d1a48e414fd8ab7dd1f0c74b0e07c76004189199b71f810cdcf009db57f4d5"}
+  "asc_bytes": {
+    "p64_pair_wave_reverse": 34813,
+    "p67_k_offset": 35320,
+    "p67_lengths_prefetch": 53202
+  },
+  "sources_sha256": {
+    "p64_pair_wave_reverse": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db",
+    "p67_k_offset": "37acea11b6d4994664db33afed4478dd94bb2abc54b88f08e3081aadc1b82cc1",
+    "p67_lengths_prefetch": "c6d1a48e414fd8ab7dd1f0c74b0e07c76004189199b71f810cdcf009db57f4d5"
+  },
+  "p5_sim": {
+    "tool": "msprof op simulator Ascend950PR_9589",
+    "launch_count": 2,
+    "coverage": {
+      "score": "28 AIC + 56 AIV",
+      "topk": "16 rows, most cores idle"
+    },
+    "aic_median_us": {
+      "span": 9.98,
+      "mte2": 8.79,
+      "cube": 9.06,
+      "fixp": 9.05,
+      "mte2_cube": 8.77,
+      "mte2_fixp": 8.77
+    },
+    "aiv_median_us": {
+      "span": 10.22,
+      "mte2": 9.31,
+      "vec": 5.02,
+      "mte3": 9.57,
+      "mte2_vec": 4.72
+    },
+    "p3_device_us": {
+      "aic_mte2": 201.61,
+      "aic_cube": 228.38,
+      "aiv_mte2": 55.67,
+      "aiv_vec": 293.01
+    },
+    "note": "P3 simulator not run (cost); P5 confirms AIC MTE2 hiding potential"
+  }
 }

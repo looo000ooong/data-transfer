@@ -1,0 +1,2 @@
+[11:14:46] : Warning: cross-iteration flag M->MTE2: the synchronization ring is malformed.
+[11:14:46] : Warning: cross-iteration flag MTE2->M: the synchronization ring is malformed.

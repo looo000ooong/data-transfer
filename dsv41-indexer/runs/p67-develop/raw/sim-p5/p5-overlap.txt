@@ -1,0 +1,21 @@
+==== /tmp/indexer-p67/sim-p5/OPPROF_20261203110519_MNTBCLLUSYCKSMUV/main_kernel/0
+['span', 'mte2', 'cube', 'fixp', 'm2^cube', 'm2^fixp']
+  span     min/med/max 8.21/9.98/10.05
+  mte2     min/med/max 7.04/8.79/8.85
+  cube     min/med/max 7.31/9.06/9.12
+  fixp     min/med/max 7.30/9.05/9.12
+  m2^cube  min/med/max 7.02/8.77/8.84
+  m2^fixp  min/med/max 7.02/8.77/8.83
+['span', 'mte2', 'vec', 'mte3', 'm2^vec']
+  span     min/med/max 8.40/10.22/10.39
+  mte2     min/med/max 7.54/9.31/9.53
+  vec      min/med/max 3.77/5.02/6.09
+  mte3     min/med/max 7.78/9.57/9.87
+  m2^vec   min/med/max 3.47/4.72/5.78
+==== /tmp/indexer-p67/sim-p5/OPPROF_20261203110519_MNTBCLLUSYCKSMUV/main_kernel/1
+['span', 'mte2', 'vec', 'mte3', 'm2^vec']
+  span     min/med/max 0.28/0.34/4.62
+  mte2     min/med/max 0.00/0.00/0.56
+  vec      min/med/max 0.00/0.00/0.00
+  mte3     min/med/max 0.00/0.00/1.00
+  m2^vec   min/med/max 0.00/0.00/0.00

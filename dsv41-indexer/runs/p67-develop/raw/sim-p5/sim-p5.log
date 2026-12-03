@@ -1,0 +1,228 @@
+=================================================================
+                   >>>>>   MindStudio   <<<<<
+    THE END-TO-END TOOLCHAIN TO UNLEASH HUAWEI ASCEND COMPUTE
+=================================================================
+
+[W1203 11:05:20.139836584 FunctionLoader.cpp:44] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[WARN]  Currently, the root permission is used, which is unrecommended. Please ensure the security of the execution environment and programs.
+[INFO]  Op profiling analysis start.
+[INFO]  Running simulation task: Binary Simulation Running, use simulator Ascend950PR 9589 by --soc-version
+[INFO] Config file is found, path is /home/CANN/9.2.0.weekly.20260909/cann-9.2.0/x86_64-linux/simulator/dav_3510/lib/config_stars.json.
+[FuncCache]: size:0x20000, line_size:128, way_num:16, line_num:1024, idx_num:64
+             idx_lsb:7, idx_mask:0x3f, tag_lsb:13, tag_mask:0xffffffffffffffff, ofst_mask:0x7f
+
+[TmSim]: Run in serial mode.
+[INFO] Config file [config.json] from environment variable [CAMODEL_CONFIG_PATH]. Path: /tmp/indexer-p67/sim-p5/OPPROF_20261203110519_MNTBCLLUSYCKSMUV/device0/tmp_dump/config/config.json
+[INFO] AicWrapper attach AIC 0, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 1, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 2, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 3, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 4, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 5, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 6, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 7, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 8, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 9, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 10, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 11, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 12, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 13, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 14, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 15, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 16, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 17, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 18, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 19, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 20, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 21, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 22, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 23, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 24, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 25, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 26, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 27, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 28, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 29, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 30, num_vec_core=2, num_subcore=3
+[INFO] AicWrapper attach AIC 31, num_vec_core=2, num_subcore=3
+[INFO] Chip 0 AIC / Scheduler / Soc periods: 200.0000 / 200.0000 / 105.0000
+[INFO] chip 0 die 0 device created
+================================================================================
+>>>>                                                                        
+>>>>                             " PEM MODEL "                                
+>>>>             Total no. of 1 chip(s) Model Init Success!                
+>>>>                                                                        
+================================================================================
+[INFO] Model Start Time: 2026-12-03 11:05:23
+[DRVSTUB_LOG] driver_api.c:521 sendSwapBuf:swapbuf_base_addr:10000000
+[DRVSTUB_LOG] driver_api.c:522 sendSwapBuf:sq:0 swapbuf_addr:10000000
+[DRVSTUB_LOG] driver_api.c:521 sendSwapBuf:swapbuf_base_addr:10000000
+[DRVSTUB_LOG] driver_api.c:522 sendSwapBuf:sq:1 swapbuf_addr:10000040
+[DRVSTUB_LOG] driver_api.c:521 sendSwapBuf:swapbuf_base_addr:10000000
+[DRVSTUB_LOG] driver_api.c:522 sendSwapBuf:sq:2 swapbuf_addr:10000080
+[DRVSTUB_LOG] driver_api.c:521 sendSwapBuf:swapbuf_base_addr:10000000
+[DRVSTUB_LOG] driver_api.c:522 sendSwapBuf:sq:3 swapbuf_addr:100000c0
+[2026-12-03 11:05:23] [3645432] [ProfDataCollect.cpp:496] [INFO] Start profiling on kernel: main_kernel
+[2026-12-03 11:05:50] [3645432] [ProfDataCollect.cpp:496] [INFO] Start profiling on kernel: main_kernel
+SIM_P50_P5 OK set True serr 3.0517578125e-05
+[INFO] Model Stop Time: 2026-12-03 11:05:58
+Model RUN TIME: 34998.9 ms
+[INFO] Total tick: 27497
+[INFO] Model stopped successfully.
+[INFO]  Profiling running finished. All task success.
+[INFO]  Start parse dump file
+[INFO]  Extract 422 relations from kernel
+[WARN]  Failed to parse pc to code, maybe kernel missed debug_line information. If you need code call stack, please recompile kernel with -g option
+[WARN]  Code call stack is empty
+[WARN]  Lack of code info of files
+[INFO]  Core operator results run in simulator as follow:
+core_name           duration_time(us)   running_time(us)    
+core0.cubecore0     10.03               9.76                
+core0.veccore0      10.35               10.11               
+core0.veccore1      10.32               10.03               
+core1.cubecore0     10.04               9.73                
+core1.veccore0      10.28               10.03               
+core1.veccore1      10.24               9.99                
+core10.cubecore0    10                  9.72                
+core10.veccore0     10.2                9.93                
+core10.veccore1     10.24               10.01               
+core11.cubecore0    9.96                9.7                 
+core11.veccore0     10.2                9.9                 
+core11.veccore1     10.16               9.87                
+core12.cubecore0    10.03               9.75                
+core12.veccore0     10.32               10.04               
+core12.veccore1     10.36               10.11               
+core13.cubecore0    9.95                9.69                
+core13.veccore0     10.16               9.89                
+core13.veccore1     10.23               9.92                
+core14.cubecore0    10.04               9.79                
+core14.veccore0     10.29               10.02               
+core14.veccore1     10.27               9.96                
+core15.cubecore0    10                  9.7                 
+core15.veccore0     10.24               10.02               
+core15.veccore1     10.29               10.02               
+core16.cubecore0    8.25                8                   
+core16.veccore0     8.45                8.15                
+core16.veccore1     8.46                8.22                
+core17.cubecore0    8.25                7.97                
+core17.veccore0     8.46                8.23                
+core17.veccore1     8.47                8.18                
+core18.cubecore0    8.24                7.95                
+core18.veccore0     8.5                 8.26                
+core18.veccore1     8.46                8.18                
+core19.cubecore0    8.25                7.97                
+core19.veccore0     8.57                8.27                
+core19.veccore1     8.46                8.16                
+core2.cubecore0     10.04               9.78                
+core2.veccore0      10.23               9.94                
+core2.veccore1      10.31               10.09               
+core20.cubecore0    8.29                7.98                
+core20.veccore0     8.53                8.31                
+core20.veccore1     8.5                 8.25                
+core21.cubecore0    8.27                7.98                
+core21.veccore0     8.52                8.22                
+core21.veccore1     8.5                 8.24                
+core22.cubecore0    8.21                7.94                
+core22.veccore0     8.52                8.22                
+core22.veccore1     8.5                 8.26                
+core23.cubecore0    8.21                7.99                
+core23.veccore0     8.4                 8.19                
+core23.veccore1     8.48                8.19                
+core24.cubecore0    8.21                7.97                
+core24.veccore0     8.47                8.25                
+core24.veccore1     8.52                8.25                
+core25.cubecore0    8.29                8                   
+core25.veccore0     8.55                8.3                 
+core25.veccore1     8.56                8.26                
+core26.cubecore0    8.23                7.96                
+core26.veccore0     8.47                8.18                
+core26.veccore1     8.53                8.29                
+core27.cubecore0    8.21                7.94                
+core27.veccore0     8.57                8.32                
+core27.veccore1     8.5                 8.24                
+core3.cubecore0     10.02               9.77                
+core3.veccore0      10.36               10.14               
+core3.veccore1      10.36               10.05               
+core4.cubecore0     10.03               9.74                
+core4.veccore0      10.32               10.04               
+core4.veccore1      10.33               10.08               
+core5.cubecore0     10.02               9.72                
+core5.veccore0      10.26               9.94                
+core5.veccore1      10.3                10.04               
+core6.cubecore0     10.04               9.74                
+core6.veccore0      10.24               9.94                
+core6.veccore1      10.32               10.02               
+core7.cubecore0     10.05               9.75                
+core7.veccore0      10.35               10.03               
+core7.veccore1      10.34               10.03               
+core8.cubecore0     10.03               9.74                
+core8.veccore0      10.34               10.09               
+core8.veccore1      10.39               10.16               
+core9.cubecore0     10.05               9.77                
+core9.veccore0      10.28               9.98                
+core9.veccore1      10.34               10.04               
+[INFO]  Extract 850 relations from kernel
+[WARN]  Failed to parse pc to code, maybe kernel missed debug_line information. If you need code call stack, please recompile kernel with -g option
+[WARN]  Code call stack is empty
+[WARN]  Lack of code info of files
+[INFO]  Core operator results run in simulator as follow:
+core_name           duration_time(us)   running_time(us)    
+core0.veccore0      4.21                4.19                
+core0.veccore1      4.38                4.37                
+core1.veccore0      4.21                4.2                 
+core1.veccore1      4.42                4.41                
+core10.veccore0     0.33                0.28                
+core10.veccore1     0.32                0.32                
+core11.veccore0     0.33                0.32                
+core11.veccore1     0.29                0.28                
+core12.veccore0     0.34                0.28                
+core12.veccore1     0.34                0.3                 
+core13.veccore0     0.31                0.27                
+core13.veccore1     0.34                0.31                
+core14.veccore0     0.32                0.3                 
+core14.veccore1     0.34                0.28                
+core15.veccore0     0.32                0.27                
+core15.veccore1     0.34                0.29                
+core16.veccore0     0.32                0.32                
+core16.veccore1     0.34                0.25                
+core17.veccore0     0.31                0.29                
+core17.veccore1     0.34                0.24                
+core18.veccore0     0.34                0.24                
+core18.veccore1     0.34                0.34                
+core19.veccore0     0.33                0.33                
+core19.veccore1     0.34                0.32                
+core2.veccore0      4.35                4.34                
+core2.veccore1      4.18                4.17                
+core20.veccore0     0.32                0.31                
+core20.veccore1     0.33                0.28                
+core21.veccore0     0.31                0.29                
+core21.veccore1     0.34                0.26                
+core22.veccore0     0.33                0.27                
+core22.veccore1     0.33                0.28                
+core23.veccore0     0.34                0.29                
+core23.veccore1     0.33                0.33                
+core24.veccore0     0.34                0.25                
+core24.veccore1     0.33                0.29                
+core25.veccore0     0.34                0.25                
+core25.veccore1     0.34                0.29                
+core26.veccore0     0.28                0.26                
+core26.veccore1     0.34                0.34                
+core27.veccore0     0.3                 0.3                 
+core27.veccore1     0.33                0.25                
+core3.veccore0      4.27                4.25                
+core3.veccore1      4.5                 4.49                
+core4.veccore0      4.18                4.17                
+core4.veccore1      4.48                4.46                
+core5.veccore0      4.62                4.61                
+core5.veccore1      4.23                4.22                
+core6.veccore0      4.21                4.2                 
+core6.veccore1      4.43                4.41                
+core7.veccore0      4.24                4.23                
+core7.veccore1      4.36                4.35                
+core8.veccore0      0.34                0.34                
+core8.veccore1      0.34                0.3                 
+core9.veccore0      0.34                0.33                
+core9.veccore1      0.33                0.27                
+[INFO]  Profiling results saved in /tmp/indexer-p67/sim-p5/OPPROF_20261203110519_MNTBCLLUSYCKSMUV
+[INFO]  Profiling data parse finished.
+[INFO]  Op profiling finish. Welcome to next use.
