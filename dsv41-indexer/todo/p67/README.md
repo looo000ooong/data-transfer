@@ -16,6 +16,16 @@ p64 的 AIV MTE2 搬的是两份 weights 和每个 selector round 的对齐 leng
 
 ## 实测
 
+### P5 正对照
+
+用户仿真观察到 P5 的 MTE2 基本连续，P1–P3 则有空泡。请用与 P3 相同的仿真设置、时间单位和事件范围跑一份 p64 的 P5，分别标出 score 和独立 top-k。P5 的 score 有 `16×(2048/256)=128` 个任务，28 个 block 分多轮。WSL 的 score ASC 显示 K/Q 从 L1 搬到 L0B/L0A 后，MTE1 在当前 MMAD 前就向 MTE2 返还 L1 槽。这解释了为什么下一任务的 GM 搬运有机会和当前 MMAD/Fixpipe 同时走。P5 的独立 top-k 在每个有效 AIV block 先搬一行 2048 个 FP32 分数到 UB，后续从 UB 扫描。分别量 score 的 AIC K/Q、score 的 AIV weights、独立 selector 的 logits，避免把三个 MTE2 流合并成一个百分比。
+
+P1 专用组内只有一个 256 列 tile，没有组内下一块 K。若 P1 也要压空泡，测各组之间的 Q/weights/lengths 预取。P2/P3 是每组最多四块 512 列 K，当前优先检查组内 K 预取。P5 的 256×128 bf16 K tile 是 64 KiB，P3 的 512×128 是 128 KiB，不能直接套用 P5 的 L0B 驻留布局。P5 的用处是对照槽何时归还、下次搬运何时发射。
+
+对两种 shape 按同一核同一稳态窗记录 MTE2 忙时及 MTE2 与 Cube/Fixpipe 或 Vector 的交集。MTE2 连续表示 DMA 自身少空泡，和计算的交集才表示实现了掩盖。特别核对 P3 的 `PIPE_MTE1→PIPE_MTE2` 返槽，以及 AIV 长间隔究竟对应 weights 还是 lengths。若只拿到单个 score 核或单个 selector 核的仿真，附实际核和覆盖范围。
+
+### 运行与回传
+
 ```bash
 cd dsv41-indexer/todo/p67
 OUT=$(mktemp -d /tmp/indexer-p67.XXXXXX)
