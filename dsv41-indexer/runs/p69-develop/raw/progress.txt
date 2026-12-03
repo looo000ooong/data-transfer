@@ -1,0 +1,25 @@
+build exit=0
+p64_pair_wave_reverse-edge exit=0
+p69_n256-edge exit=1
+p69_n256_l0-edge exit=0
+P3(/tmp/indexer-p69/P3-r1.log) exit=1
+P1(/tmp/indexer-p69/P1.log) exit=1
+P2(/tmp/indexer-p69/P2.log) exit=1
+P4(/tmp/indexer-p69/P4.log) exit=1
+P5(/tmp/indexer-p69/P5.log) exit=1
+P6(/tmp/indexer-p69/P6.log) exit=1
+P7(/tmp/indexer-p69/P7.log) exit=1
+P8(/tmp/indexer-p69/P8.log) exit=1
+P3(/tmp/indexer-p69/P3-r1.log) exit=1
+ALLDONE
+p69_n256-edge-retry exit=1
+P3(/tmp/indexer-p69/P3-cann1.log) exit=0
+P1(/tmp/indexer-p69/P1-cann.log) exit=0
+P2(/tmp/indexer-p69/P2-cann.log) exit=0
+P4(/tmp/indexer-p69/P4-cann.log) exit=0
+P5(/tmp/indexer-p69/P5-cann.log) exit=0
+P6(/tmp/indexer-p69/P6-cann.log) exit=0
+P7(/tmp/indexer-p69/P7-cann.log) exit=0
+P8(/tmp/indexer-p69/P8-cann.log) exit=0
+P3(/tmp/indexer-p69/P3-cann2.log) exit=0
+ALLDONE2

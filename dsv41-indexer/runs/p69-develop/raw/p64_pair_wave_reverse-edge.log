@@ -1,0 +1,12 @@
+{"label": "p64_pair_wave_reverse", "source": "/tmp/indexer-p69/sources/p64_pair_wave_reverse.py", "sha256": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db"}
+Failed to load op 'block_sparse_attention': Ninja is required to load C++ extensions (pip install ninja to get it)
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+Failed to load op 'all_gather_matmul_v3': Ninja is required to load C++ extensions (pip install ninja to get it)
+Failed to load op 'apply_rotary_pos_emb': Ninja is required to load C++ extensions (pip install ninja to get it)
+Failed to load op 'apply_rotary_pos_emb_grad': Ninja is required to load C++ extensions (pip install ninja to get it)
+Failed to load op 'inplace_partial_rotary_mul': Ninja is required to load C++ extensions (pip install ninja to get it)
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-03 12:39:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 12:39:45  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p64_pair_wave_reverse", "test": "initial", "correctness": "pass"}
+{"case": "P3", "variant": "p64_pair_wave_reverse", "test": "in_place_update", "correctness": "pass"}

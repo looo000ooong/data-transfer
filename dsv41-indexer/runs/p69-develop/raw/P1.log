@@ -1,0 +1,49 @@
+{"label": "p64_pair_wave_reverse", "source": "/tmp/indexer-p69/sources/p64_pair_wave_reverse.py", "sha256": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db"}
+{"label": "p69_n256", "source": "/tmp/indexer-p69/sources/p69_n256.py", "sha256": "7b487b5f62afd28942cd56a312728f4ef43dfcc9335a88c8a63cf07d252aaff2"}
+{"label": "p69_n256_l0", "source": "/tmp/indexer-p69/sources/p69_n256_l0.py", "sha256": "0d24d3c58482822ce8a7308720c372378a8853b03cc24bba4578fbe0375c3436"}
+Failed to load op 'block_sparse_attention': Ninja is required to load C++ extensions (pip install ninja to get it)
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+Failed to load op 'all_gather_matmul_v3': Ninja is required to load C++ extensions (pip install ninja to get it)
+Failed to load op 'apply_rotary_pos_emb': Ninja is required to load C++ extensions (pip install ninja to get it)
+Failed to load op 'apply_rotary_pos_emb_grad': Ninja is required to load C++ extensions (pip install ninja to get it)
+Failed to load op 'inplace_partial_rotary_mul': Ninja is required to load C++ extensions (pip install ninja to get it)
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-03 12:40:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 12:41:04  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P1", "variant": "p64_pair_wave_reverse", "correctness": "pass"}
+2026-12-03 12:41:04  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P1", "variant": "p69_n256", "correctness": "pass"}
+2026-12-03 12:41:04  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P1", "variant": "p69_n256_l0", "correctness": "pass"}
+{"case": "P1", "variant": "p64_pair_wave_reverse", "p50_us": 14.564802404493093, "p90_us": 16.060099005699158, "samples_us": [16.060099005699158, 14.592800289392471, 14.536804519593716, 14.628004282712936, 14.470680616796017, 14.528795145452023], "calls_per_sample": 10, "warmup": 3}
+{"case": "P1", "variant": "p69_n256", "p50_us": 14.540785923600197, "p90_us": 15.256903134286404, "samples_us": [15.256903134286404, 14.755106531083584, 14.56479076296091, 14.481693506240845, 14.368491247296333, 14.516781084239483], "calls_per_sample": 10, "warmup": 3}
+{"case": "P1", "variant": "p69_n256_l0", "p50_us": 14.522799756377935, "p90_us": 14.619901776313782, "samples_us": [14.580809511244297, 14.535803347826004, 14.500715769827366, 14.509796164929867, 14.619901776313782, 14.459691010415554], "calls_per_sample": 10, "warmup": 3}
+Traceback (most recent call last):
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p69/../p40/validate.py", line 89, in <module>
+    main(Path(sys.argv[1]), sys.argv[2], *sys.argv[3:])
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p69/../p40/validate.py", line 84, in main
+    _, _, cann = spec.run_baseline(q, keys.unsqueeze(2), weights, b, s, n, k_count, ratio, s > 1)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/dt_push2/dsv41-indexer/bench/bench_spec.py", line 85, in run_baseline
+    md = c.lightning_indexer_metadata(
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/torch/_ops.py", line 1279, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/li920_py/cann_ops_transformer/ops/attention/lightning_indexer_v2/lightning_indexer.py", line 161, in lightning_indexer_metadata
+    op_module = lightning_indexer_op_builder.load()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/li920_py/cann_ops_transformer/op_builder/builder.py", line 175, in load
+    op_module = load(
+                ^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 1927, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2382, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2496, in _write_ninja_file_and_build_library
+    verify_ninja_availability()
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2562, in verify_ninja_availability
+    raise RuntimeError("Ninja is required to load C++ extensions (pip install ninja to get it)")
+RuntimeError: Ninja is required to load C++ extensions (pip install ninja to get it)
+[ERROR] 2026-12-03-12:41:05 (PID:3825087, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception

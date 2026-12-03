@@ -1,0 +1,44 @@
+{
+  "round": "p69",
+  "tilelang": "f31c019d",
+  "device": "4/5/6",
+  "best": {
+    "name": "p69_n256",
+    "source": "runs/p69-develop/sources/p69_n256.py",
+    "note": "P3 K tile 512->256 gives -2.4~2.5%; explicit L0 early-release regresses +9.8%"
+  },
+  "correctness": {
+    "p64_pair_wave_reverse": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P3_edge": "pass"},
+    "p69_n256": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P3_edge": "pass"},
+    "p69_n256_l0": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P3_edge": "pass"}
+  },
+  "timing_us": {
+    "P1": {"control": 14.70, "n256": 14.82, "l0": 14.94, "cann": 21.28},
+    "P2": {"control": 231.04, "n256": 230.52, "l0": 230.43, "cann": 217.83},
+    "P3": {"control": 435.33, "n256": 424.70, "l0": 477.86, "cann": 398.74,
+           "delta_n256_pct": -2.44, "delta_l0_pct": 9.8, "ratio_control": 0.916, "ratio_n256": 0.939,
+           "retest": [{"control": 433.62, "n256": 422.88, "l0": 475.94, "cann": 398.14,
+                       "delta_n256_pct": -2.48, "ratio_n256": 0.942},
+                      {"control": 434.42, "n256": 423.51, "l0": 476.77, "delta_n256_pct": -2.51}]},
+    "P4": {"control": 19.99, "n256": 20.14, "l0": 20.17, "cann": 27.22},
+    "P5": {"control": 19.49, "n256": 19.46, "l0": 19.67, "cann": 21.41},
+    "P6": {"control": 19.37, "n256": 19.27, "l0": 19.18, "cann": 21.10},
+    "P7": {"control": 19.62, "n256": 19.36, "l0": 19.31, "cann": 19.74},
+    "P8": {"control": 19.60, "n256": 19.60, "l0": 19.64, "cann": 21.12}
+  },
+  "asc_bytes": {
+    "p64_pair_wave_reverse": 34813,
+    "p69_n256": 34807,
+    "p69_n256_l0": 35647
+  },
+  "sources_sha256": {
+    "p64_pair_wave_reverse": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db",
+    "p69_n256": "7b487b5f62afd28942cd56a312728f4ef43dfcc9335a88c8a63cf07d252aaff2",
+    "p69_n256_l0": "0d24d3c58482822ce8a7308720c372378a8853b03cc24bba4578fbe0375c3436"
+  },
+  "generated_code": {
+    "n256": "two K L1 slots of 32768 bf16; return-slot notify still after both 256-GEMMs; 8 tiles",
+    "l0": "single K L1 slot; notify after asc_copy_l12l0b and before first asc_mmad; L0B single slot serializes next L1->L0B behind the previous MMAD",
+    "lowering_warning": "none"
+  }
+}

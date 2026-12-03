@@ -1,0 +1,20 @@
+{"label": "p64_pair_wave_reverse", "source": "/tmp/indexer-p69/sources/p64_pair_wave_reverse.py", "sha256": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db"}
+{"label": "p69_n256", "source": "/tmp/indexer-p69/sources/p69_n256.py", "sha256": "7b487b5f62afd28942cd56a312728f4ef43dfcc9335a88c8a63cf07d252aaff2"}
+{"label": "p69_n256_l0", "source": "/tmp/indexer-p69/sources/p69_n256_l0.py", "sha256": "0d24d3c58482822ce8a7308720c372378a8853b03cc24bba4578fbe0375c3436"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P2", "variant": "p64_pair_wave_reverse", "correctness": "pass"}
+2026-12-03 12:44:27  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P2", "variant": "p69_n256", "correctness": "pass"}
+2026-12-03 12:44:28  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P2", "variant": "p69_n256_l0", "correctness": "pass"}
+{"case": "P2", "variant": "p64_pair_wave_reverse", "p50_us": 231.03886051103473, "p90_us": 232.29429498314857, "samples_us": [231.12751077860594, 232.29429498314857, 231.43100552260876, 230.4385183379054, 230.95021024346352, 230.69691378623247], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "p69_n256", "p50_us": 230.51960160955787, "p90_us": 233.56711026281118, "samples_us": [230.27220740914345, 230.7669958099723, 230.23218382149935, 229.9688057973981, 233.56711026281118, 230.77998775988817], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "p69_n256_l0", "p50_us": 230.43345427140594, "p90_us": 231.30979388952255, "samples_us": [230.29220756143332, 230.57470098137856, 230.05891125649214, 230.7819901034236, 231.30979388952255, 230.24019319564104], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P2", "cann_amort_us": 217.82650146633387}
