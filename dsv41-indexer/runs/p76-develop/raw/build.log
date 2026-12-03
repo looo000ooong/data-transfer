@@ -1,0 +1,11 @@
+date: 2026-12-03T21:19:06+00:00
+ASCEND_RT_VISIBLE_DEVICES=4
+device: Ascend950PR (A310-50-C00MM304A1), NPU 9579, health OK
+python: /home/w00933195/tileops-venv/bin/python
+tilelang: /home/w00933195/tilelang/tilelang/__init__.py
+tilelang HEAD: f31c019d7791c4d5c353ae34cc908ab1a7d7835c
+libtilelang.so sha256: 4efe0a635a67e74157f531d9b688965ef5d8d2214278ea518e5bdb1ccefa431f
+libtvm_compiler.so sha256: 466159c317bf9b0caab9847d43cefbc0799debbff96836d7cfbfefc1e0af7604
+P2 ASC sha256: 53b8622d2f17055d0a295a6d521e81de14d25fea85de803aa1d20fec9d65e1b3 (matches README)
+P3 ASC sha256: 0fb445f7ff368ca74b0adc961fd753778c1a40bcb28b507789a651861ebfe38e (matches README)
+note: P3-b first attempt hit transient NPU device error 507035 during input prep; re-run on the same healthy device 4 succeeded.
