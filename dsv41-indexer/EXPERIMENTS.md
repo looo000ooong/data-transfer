@@ -692,3 +692,19 @@
 - Fixpipe 版 trace 两次 507035，未取得；按 ASC 判定同一调度。
 - 结论：两候选都中性，不晋升；保留 p64_pair_wave_reverse。
 - 证据：`runs/p66-develop/`、`ROUND_p66.md`
+
+## E45（p67-develop，P3 两侧 MTE2 预取）
+
+- 来源：`todo/p67/README.md`；两候选从 p64 出发：
+  `p67_k_offset` 用 offset 流水把 K(k+1) MTE2 与 K(k) GEMM/Fixpipe 重叠；
+  `p67_lengths_prefetch` 把同组两条 lengths 搬到独立 256B 槽并前移。
+- 精度/语义：P1–P8 全过；P2/P3 initial、in_place_update 全过。
+- 计时：k_offset P3 434.43→502.74（+15.7%）、P2 230.90→268.65（+16.4%）；
+  lengths P3 434.69→462.61（+6.4%）、P2 230.70→242.66（+5.2%）；
+  其余 ±1.2% 内。
+- P3 trace：主核 427.26/427.28 → 496.82/496.85（k_offset）、
+  457.08/457.11（lengths）；AIC cycles 19.19M → 22.00M / 20.42M。
+- ASC：k_offset 生成 `kt&1` 生产槽、`(kt+1)&1` 消费槽，间距 65536 bf16；
+  lengths 两条 256B 搬运前移到 kt 循环前；ASC 34.8KB → 53.2KB（+53%）。
+- 结论：预取未兑现重叠，反而增加同步/阶段和代码体积；不晋升，保留 p64。
+- 证据：`runs/p67-develop/`、`ROUND_p67.md`

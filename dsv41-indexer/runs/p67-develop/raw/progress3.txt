@@ -1,0 +1,8 @@
+P3-lengths-edge exit=0
+P3-p67_k_offset-r2 exit=0
+P3-p67_lengths_prefetch-r2 exit=0
+trace-p64_pair_wave_reverse exit=2
+trace-p67_k_offset exit=2
+trace-p67_lengths_prefetch exit=2
+trace-cann exit=2
+ALLDONE

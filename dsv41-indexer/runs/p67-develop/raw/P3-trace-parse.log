@@ -1,0 +1,19 @@
+==== P3-p67_k_offset
+{"latency_ms": 0.500681, "kernel_span_ms": 0.549071, "profile_kernel_us": 997.506, "profile_kernel_count": 3.0, "profile_aic_cycles": 22004343.0, "profile_aiv_cycles": 44593211.0}
+     0.00      3.83 dur=    3.83 AIV cyc=255596 BroadcastTo_7538f6ca8b4e71ac38750eb26a539cca7_high_performance_11001
+    52.22    549.07 dur=  496.85 AIV cyc=44337615 main_kernel
+    52.22    549.05 dur=  496.82 AIC cyc=22004343 main_kernel
+==== P3-p67_lengths_prefetch
+{"latency_ms": 0.461026, "kernel_span_ms": 0.585926, "profile_kernel_us": 918.108, "profile_kernel_count": 3.0, "profile_aic_cycles": 20420603.0, "profile_aiv_cycles": 41474097.0}
+     0.00      3.92 dur=    3.92 AIV cyc=261004 BroadcastTo_7538f6ca8b4e71ac38750eb26a539cca7_high_performance_11001
+   128.82    585.93 dur=  457.11 AIV cyc=41213093 main_kernel
+   128.82    585.90 dur=  457.08 AIC cyc=20420603 main_kernel
+==== P3-cann
+{"latency_ms": 0.361927, "kernel_span_ms": 0.361927, "profile_kernel_us": 723.829, "profile_kernel_count": 2.0, "profile_aic_cycles": 14688746.0, "profile_aiv_cycles": 33211370.0}
+     0.00    361.93 dur=  361.93 AIV cyc=33211370 LightningIndexerV2_c3b71fd02e040fb5a92f73c872e1da7d_203547
+     0.00    361.90 dur=  361.90 AIC cyc=14688746 LightningIndexerV2_c3b71fd02e040fb5a92f73c872e1da7d_203547
+==== P3-p64_pair_wave_reverse
+{"latency_ms": 0.431465, "kernel_span_ms": 0.555131, "profile_kernel_us": 858.721, "profile_kernel_count": 3.0, "profile_aic_cycles": 19190790.0, "profile_aiv_cycles": 38980377.0}
+     0.00      4.18 dur=    4.18 AIV cyc=270565 BroadcastTo_7538f6ca8b4e71ac38750eb26a539cca7_high_performance_11001
+   127.85    555.13 dur=  427.28 AIV cyc=38709812 main_kernel
+   127.85    555.11 dur=  427.26 AIC cyc=19190790 main_kernel

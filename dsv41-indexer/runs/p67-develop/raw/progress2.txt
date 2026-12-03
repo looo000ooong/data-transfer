@@ -1,0 +1,4 @@
+P3-k_offset exit=0
+P2-k_offset exit=0
+P3-lengths-edge exit=1
+ALLDONE

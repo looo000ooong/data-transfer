@@ -1,0 +1,5 @@
+trace-p64_pair_wave_reverse exit=1
+trace-p67_k_offset exit=0
+trace-p67_lengths_prefetch exit=0
+trace-cann exit=0
+ALLDONE

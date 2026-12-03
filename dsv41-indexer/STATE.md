@@ -1,6 +1,6 @@
 # 状态
 
-- 当前阶段：p66-develop 完成——GEMM/Fixpipe 发射次序两候选均中性，保留 p64 为最优
+- 当前阶段：p67-develop 完成——AIC K offset 与 AIV lengths 预取均回退（P3 +15.7% / +6.4%），保留 p64 为最优
 - 当前交付：`delivery/indexer_fwd_v41.py`（仍为 p37 = p36 + C1 + C3；未改交付）
 - baseline 口径：`/home/w00933195/test.md` 的 P1–P8；ops-transformer 9.2.0 源码构建（li920，amortized）
 - 交付性能（P1–P8 ours/baseline ratio，未变）：P1 0.70、P2 0.74、P3 0.63、P4 0.63、
@@ -336,3 +336,15 @@
   AIC cycles 19.228M → 19.311M；CANN 361.17/361.20 µs。
 - Fixpipe 提前版两次 trace 均 507035，未取得；按 ASC 判定为同一调度。
 - **不晋升；当前最优仍为 `p64_pair_wave_reverse`。**
+
+## p67 追加
+
+- `p67_k_offset` 与 `p67_lengths_prefetch` P1–P8 精度全过；
+  P2/P3 initial、in_place_update 全过。
+- 两候选都回退：k_offset P3 434.43→**502.74（+15.7%）**、P2 +16.4%；
+  lengths P3 434.69→**462.61（+6.4%）**、P2 +5.2%。
+- P3 trace：主核 427.26/427.28 → 496.82/496.85（k_offset）、
+  457.08/457.11（lengths）；AIC cycles 19.19M → 22.00M / 20.42M。
+- ASC：k_offset 已生成 `kt&1` 槽与 `(kt+1)&1` 消费；lengths 两条 256B 搬运
+  已前移，但 ASC 从 34.8KB 涨到 53.2KB（+53%）。
+- **预取未兑现重叠；不晋升，当前最优仍为 `p64_pair_wave_reverse`。**

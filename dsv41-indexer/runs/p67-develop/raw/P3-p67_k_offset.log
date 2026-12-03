@@ -1,0 +1,15 @@
+{"label": "p64_pair_wave_reverse", "source": "/tmp/indexer-p67/sources/p64_pair_wave_reverse.py", "sha256": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db"}
+{"label": "p67_k_offset", "source": "/tmp/indexer-p67/sources/p67_k_offset.py", "sha256": "37acea11b6d4994664db33afed4478dd94bb2abc54b88f08e3081aadc1b82cc1"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "p64_pair_wave_reverse", "correctness": "pass"}
+{"case": "P3", "variant": "p67_k_offset", "correctness": "pass"}
+{"case": "P3", "variant": "p64_pair_wave_reverse", "p50_us": 434.42670721560717, "p90_us": 435.41069608181715, "samples_us": [435.41069608181715, 434.5434019342065, 434.4893153756857, 433.98160487413406, 434.33711398392916, 434.36409905552864], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "p67_k_offset", "p50_us": 502.73918313905597, "p90_us": 503.4887930378318, "samples_us": [502.6525817811489, 503.1291861087084, 501.1071916669607, 503.4887930378318, 502.401078119874, 502.825784496963], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P3", "cann_amort_us": 395.7982873544097}

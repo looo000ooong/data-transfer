@@ -1,0 +1,21 @@
+P3-p67_k_offset-edge exit=0
+P2-p67_k_offset-edge exit=0
+P3-p67_k_offset exit=1
+P2-p67_k_offset exit=1
+P1-p67_k_offset exit=0
+P4-p67_k_offset exit=0
+P5-p67_k_offset exit=0
+P6-p67_k_offset exit=0
+P7-p67_k_offset exit=0
+P8-p67_k_offset exit=0
+P3-p67_lengths_prefetch-edge exit=1
+P2-p67_lengths_prefetch-edge exit=0
+P3-p67_lengths_prefetch exit=0
+P2-p67_lengths_prefetch exit=0
+P1-p67_lengths_prefetch exit=0
+P4-p67_lengths_prefetch exit=0
+P5-p67_lengths_prefetch exit=0
+P6-p67_lengths_prefetch exit=0
+P7-p67_lengths_prefetch exit=0
+P8-p67_lengths_prefetch exit=0
+ALLDONE
