@@ -1,0 +1,17 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+{"label": "p70_p2_n256_stage3", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p71-develop/sources/p70_p2_n256_stage3.py", "sha256": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-03 20:28:41  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 20:28:46  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-03 20:28:46  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 20:28:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P4", "variant": "p70_p2_n256_stage3", "correctness": "pass"}
+ninja: no work to do.
+{"case": "P4", "variant": "p70_p2_n256_stage3", "p50_us": 20.91340720653534, "p90_us": 41.92281048744917, "samples_us": [41.92281048744917, 22.950395941734314, 20.424695685505867, 20.835292525589466, 20.08611336350441, 20.991521887481213], "calls_per_sample": 10, "warmup": 3}
+{"case": "P4", "variant": "CANN", "p50_us": 13.287446927279234, "p90_us": 17.418083734810352, "samples_us": [17.418083734810352, 13.552396558225155, 14.898390509188175, 12.646988034248352, 13.022497296333313, 12.62701116502285], "calls_per_sample": 10, "warmup": 3}

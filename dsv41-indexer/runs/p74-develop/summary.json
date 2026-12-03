@@ -1,0 +1,50 @@
+{
+  "round": "p74",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "libtilelang_sha256": "4efe0a635a67e74157f531d9b688965ef5d8d2214278ea518e5bdb1ccefa431f",
+  "libtvm_compiler_sha256": "466159c317bf9b0caab9847d43cefbc0799debbff96836d7cfbfefc1e0af7604",
+  "device": "4",
+  "best": {
+    "name": "p70_p2_n256_stage3",
+    "source": "runs/p71-develop/sources/p70_p2_n256_stage3.py",
+    "note": "stage3 still beats stage2 under the clean build, but the clean build itself is 5.8% slower on P3 than the old work-machine lib"
+  },
+  "correctness": {
+    "p70_p2_n256_stage3": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass"}
+  },
+  "timing_us": {
+    "P1": {"new": 16.64, "old": 14.49, "cann": 19.69},
+    "P2": {"new": 240.13, "old": 218.90, "cann": 217.93, "ratio": 0.907},
+    "P3": {"new": [445.84, 446.92], "old": 421.42, "cann": [396.40, 397.03],
+           "ratio": [0.889, 0.890], "delta_pct": [5.8, 6.1]},
+    "P4": {"new": 20.91, "old": 19.70, "cann": 13.29},
+    "P5": {"new": 19.81, "old": 19.00, "cann": 14.41},
+    "P6": {"new": 20.06, "old": 19.20, "cann": 20.42},
+    "P7": {"new": 19.59, "old": 19.20, "cann": 19.25},
+    "P8": {"new": 19.62, "old": 19.20, "cann": 19.40}
+  },
+  "stage_compare_new_build": {
+    "stage2": [467.30, 466.91],
+    "stage3": [449.41, 448.19],
+    "cann": [372.86, 373.95],
+    "note": "stage3 still ~4% faster; CANN clock differs from the P3-a/b ring"
+  },
+  "asc_bytes": {
+    "P3_new": 76012,
+    "P3_old": 34797,
+    "P2_new": 71820,
+    "P2_old": 32682
+  },
+  "generated_code": {
+    "P3_k_l1": "new build uses %3 (3 slots); old build used &1 (2 slots)",
+    "P2_k_l1": "&1 (2 slots) in both",
+    "aiv_vf": "new build duplicates SIMD VF branches for AIV0/AIV1 (simd_vf occurrences 28 -> 56)",
+    "l0c_ub": "L0C and C->V UB rotate by &1"
+  },
+  "pmu": {
+    "new": {"task_us": 461.01, "mib": 640.0, "mte2_us": 224.04, "fraction": 0.499, "active_gbps": 108.0, "task_gbps": 1456, "l2_pct": 89.8, "instructions": 946},
+    "old_p72": {"task_us": 423.68, "mib": 640.0, "mte2_us": 202.06, "fraction": 0.491, "active_gbps": 119.2, "task_gbps": 1584, "l2_pct": 89.9, "instructions": 946},
+    "cann": {"task_us": 419.06, "mib": 608.7, "mte2_us": 203.85, "fraction": 0.632, "active_gbps": 107.9, "task_gbps": 1523, "l2_pct": 91.7, "instructions": 1349}
+  }
+}

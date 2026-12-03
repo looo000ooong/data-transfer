@@ -1,0 +1,13 @@
+2026-12-03T20:25:30+00:00
+ASCEND_RT_VISIBLE_DEVICES=4
+cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232  /home/w00933195/dt_push2/dsv41-indexer/runs/p71-develop/sources/p70_p2_n256_stage3.py
+2026-09-08T23:37:56+08:00 clang version 15.0.5 (clang-5c68a1cb1231 flang-5c68a1cb1231)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /home/CANN/9.2.0.weekly.20260909/cann-9.2.0/bin
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+f31c019d7791c4d5c353ae34cc908ab1a7d7835c
+4efe0a635a67e74157f531d9b688965ef5d8d2214278ea518e5bdb1ccefa431f  /home/w00933195/tilelang/build/lib/libtilelang.so
+466159c317bf9b0caab9847d43cefbc0799debbff96836d7cfbfefc1e0af7604  /home/w00933195/tilelang/build/lib/libtvm_compiler.so
+Python: /home/w00933195/tileops-venv/bin/python
+TileLang: /home/w00933195/tilelang/tilelang/__init__.py
