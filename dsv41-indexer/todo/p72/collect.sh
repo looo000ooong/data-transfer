@@ -14,7 +14,7 @@ shift
 if [ "$#" -eq 0 ]; then
     set -- P3 P1 P2 P5 copy-hot
 fi
-source_file="$project/runs/p71-develop/sources/p70_p2_n256_stage3.py"
+source_file=$(realpath -- "${INDEXER_SOURCE:-$project/runs/p71-develop/sources/p70_p2_n256_stage3.py}")
 driver="$task_dir/../p43/profile_case.py"
 metrics=${MTE2_METRICS:-Memory,PipeUtilization,L2Cache}
 msprof op --help >"$out/msprof-op-help.txt" 2>&1
