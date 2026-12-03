@@ -1,0 +1,20 @@
+{"label": "p70_p2_n256_stage3", "source": "/tmp/indexer-p73/sources/p70_p2_n256_stage3.py", "sha256": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232"}
+{"label": "p73_visible_loop", "source": "/tmp/indexer-p73/sources/p73_visible_loop.py", "sha256": "f4af31116800344254764f703cf2c084ded01cf41926ac5001f9b39b41ef24b9"}
+{"label": "p73_visible_offset", "source": "/tmp/indexer-p73/sources/p73_visible_offset.py", "sha256": "8f5e3f0b6fe82754c7adb59e5f788bc365d9842b4429072d2860c19c0310525c"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-03 16:33:50  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 16:34:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p70_p2_n256_stage3", "correctness": "pass"}
+{"case": "P3", "variant": "p73_visible_loop", "correctness": "pass"}
+{"case": "P3", "variant": "p73_visible_offset", "correctness": "pass"}
+{"case": "P3", "variant": "p70_p2_n256_stage3", "p50_us": 419.5945570245385, "p90_us": 421.3646985590458, "samples_us": [421.3646985590458, 419.3776985630393, 419.01220101863146, 419.5470130071044, 419.77830696851015, 419.64210104197264], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "p73_visible_loop", "p50_us": 419.5574554614723, "p90_us": 419.96061336249113, "samples_us": [419.96061336249113, 418.8908962532878, 419.6882015094161, 419.1033076494932, 419.6311114355922, 419.48379948735237], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "p73_visible_offset", "p50_us": 422.03220073133707, "p90_us": 422.7657103911042, "samples_us": [422.2649848088622, 422.00060561299324, 421.921513043344, 422.7657103911042, 422.0637958496809, 421.93951085209846], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P3", "cann_amort_us": 398.77379313111305}

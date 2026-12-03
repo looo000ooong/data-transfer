@@ -1,0 +1,18 @@
+{"label": "p70_p2_n256_stage3", "source": "/tmp/indexer-p73/sources/p70_p2_n256_stage3.py", "sha256": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232"}
+{"label": "p73_visible_loop", "source": "/tmp/indexer-p73/sources/p73_visible_loop.py", "sha256": "f4af31116800344254764f703cf2c084ded01cf41926ac5001f9b39b41ef24b9"}
+{"label": "p73_visible_offset", "source": "/tmp/indexer-p73/sources/p73_visible_offset.py", "sha256": "8f5e3f0b6fe82754c7adb59e5f788bc365d9842b4429072d2860c19c0310525c"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "p70_p2_n256_stage3", "correctness": "pass"}
+{"case": "P3", "variant": "p73_visible_loop", "correctness": "pass"}
+{"case": "P3", "variant": "p73_visible_offset", "correctness": "pass"}
+{"case": "P3", "variant": "p70_p2_n256_stage3", "p50_us": 420.2285083010793, "p90_us": 422.1367882564664, "samples_us": [422.1367882564664, 420.2360054478049, 420.2210111543536, 419.8153968900442, 420.32210621982813, 419.64210104197264], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "p73_visible_loop", "p50_us": 419.8108450509608, "p90_us": 420.93200609087944, "samples_us": [420.93200609087944, 419.97760999947786, 419.2915977910161, 419.5889923721552, 419.87139265984297, 419.7502974420786], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "p73_visible_offset", "p50_us": 422.5424490869045, "p90_us": 423.182500526309, "samples_us": [422.63760697096586, 422.4472912028432, 422.73979634046555, 421.98970913887024, 423.182500526309, 422.38321620970964], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P3", "cann_amort_us": 399.8363856226206}

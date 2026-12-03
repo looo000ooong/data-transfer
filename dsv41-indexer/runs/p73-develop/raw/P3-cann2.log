@@ -1,0 +1,24 @@
+{"label": "p70_p2_n256_stage3", "source": "/tmp/indexer-p73/sources/p70_p2_n256_stage3.py", "sha256": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232"}
+{"label": "p73_visible_loop", "source": "/tmp/indexer-p73/sources/p73_visible_loop.py", "sha256": "f4af31116800344254764f703cf2c084ded01cf41926ac5001f9b39b41ef24b9"}
+{"label": "p73_visible_offset", "source": "/tmp/indexer-p73/sources/p73_visible_offset.py", "sha256": "8f5e3f0b6fe82754c7adb59e5f788bc365d9842b4429072d2860c19c0310525c"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+Traceback (most recent call last):
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p73/../p40/validate.py", line 91, in <module>
+    main(Path(sys.argv[1]), sys.argv[2], *sys.argv[3:])
+  File "/home/w00933195/dt_push2/dsv41-indexer/todo/p73/../p40/validate.py", line 36, in main
+    q = spec.fp4_fake_quant(q)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/dt_push2/dsv41-indexer/bench/bench_spec.py", line 34, in fp4_fake_quant
+    q = torch.sign(q) * levels[idx]; torch.npu.synchronize()
+                                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/w00933195/tileops-venv/lib/python3.12/site-packages/torch_npu/npu/utils.py", line 72, in synchronize
+    return torch_npu._C._npu_synchronize()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: npuSynchronizeDevice:../torch_npu/csrc/core/npu/NPUStream.cpp:798 NPU function error: device error type 3, error code is 507035
+[ERROR] 2026-12-03-16:36:32 (PID:249118, Device:0, RankID:-1) ERR00100 PTA call acl api failed

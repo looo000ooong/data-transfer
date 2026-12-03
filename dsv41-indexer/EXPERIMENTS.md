@@ -803,3 +803,19 @@
   （63.4%）/108.1 GB/s/1530 GB/s。
 - 结论：下一步减少 MTE2 空泡/提高覆盖；不加宽 tile、不追带宽。
 - 证据：`runs/p72-develop/`、`ROUND_p72.md`
+
+## E51（p73-develop，可见长度驱动 score 流水）
+
+- 来源：`todo/p73/README.md`；从 `p70_p2_n256_stage3` 出发：
+  `p73_visible_loop` 每组算一次 group_max，只跑可见 tile；
+  `p73_visible_offset` 再加 `enable_offset`。
+- 精度/语义：两候选 P1–P8 全过；P3/P2 edge（全零组、末行有效、
+  255/256/257、511/512/513、2047/2048、原地更新）全过。
+- 计时：loop P3 −0.01%/−0.10%、P2 +0.87%/+1.01%；
+  offset P3 +0.58%/+0.55%、P2 +18.9%/+19.3%。
+- ASC：loop `kt < min(8, ceildiv(max(0,group_max),256))`；
+  offset `kt < visible_tiles+2`，先发 K[kt] DMA 再算 K[kt−1] 一路 GEMM；
+  lowering 报 `k_l1`/`acc`/`lg` non-affine 版本计算。
+- 结论：去掉逐 tile 分支不解决空泡；变长循环破坏仿射版本计算，
+  offset 明显回退。两候选都不晋升，保留 p71 最优。
+- 证据：`runs/p73-develop/`、`ROUND_p73.md`

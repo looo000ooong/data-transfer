@@ -1,0 +1,15 @@
+{"label": "p73_visible_offset", "source": "/tmp/indexer-p73/sources/p73_visible_offset.py", "sha256": "8f5e3f0b6fe82754c7adb59e5f788bc365d9842b4429072d2860c19c0310525c"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+[16:33:08] : Warning: Iteration buffer versioning for storage k_l1 uses a non-affine loop nest.
+[16:33:08] : Warning: Iteration buffer versioning for storage acc uses a non-affine loop nest.
+[16:33:08] : Warning: Iteration buffer versioning for storage acc uses a non-affine loop nest.
+2026-12-03 16:32:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-03 16:33:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p73_visible_offset", "test": "initial", "correctness": "pass"}
+{"case": "P3", "variant": "p73_visible_offset", "test": "in_place_update", "correctness": "pass"}

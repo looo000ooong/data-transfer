@@ -1,0 +1,48 @@
+{
+  "round": "p73",
+  "tilelang": "f31c019d",
+  "device": "4/5/6/7",
+  "best": {
+    "name": "p70_p2_n256_stage3",
+    "source": "runs/p71-develop/sources/p70_p2_n256_stage3.py",
+    "note": "visible-length loop is neutral, enable_offset regresses; keep p71 best"
+  },
+  "correctness": {
+    "p70_p2_n256_stage3": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P3_edge": "pass", "P2_edge": "pass"},
+    "p73_visible_loop": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P3_edge": "pass", "P2_edge": "pass"},
+    "p73_visible_offset": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P3_edge": "pass", "P2_edge": "pass"}
+  },
+  "timing_us": {
+    "P1": {"base": 14.49, "loop": 14.47, "offset": 14.49, "cann": 18.38},
+    "P2": {"base": 218.96, "loop": 220.86, "offset": 260.39, "cann": 217.21,
+           "delta_loop_pct": 0.87, "delta_offset_pct": 18.9,
+           "retest": {"base": 218.58, "loop": 220.79, "offset": 260.72, "cann": 218.05,
+                      "delta_loop_pct": 1.01, "delta_offset_pct": 19.3}},
+    "P3": {"base": 419.59, "loop": 419.56, "offset": 422.03, "cann": 398.77,
+           "delta_loop_pct": -0.01, "delta_offset_pct": 0.58,
+           "retest": {"base": 420.23, "loop": 419.81, "offset": 422.54, "cann": 399.84,
+                      "delta_loop_pct": -0.10, "delta_offset_pct": 0.55}},
+    "P4": {"base": 19.39, "loop": 19.36, "offset": 19.55, "cann": 19.36},
+    "P5": {"base": 19.08, "loop": 19.00, "offset": 19.20, "cann": 17.72},
+    "P6": {"base": 19.28, "loop": 19.21, "offset": 19.09, "cann": 19.89},
+    "P7": {"base": 19.18, "loop": 19.12, "offset": 19.29, "cann": 20.77},
+    "P8": {"base": 19.27, "loop": 19.19, "offset": 19.11, "cann": 20.17}
+  },
+  "asc_bytes": {
+    "loop_P3": 33882,
+    "offset_P3": 34171,
+    "loop_P2": 32007,
+    "offset_P2": 31708
+  },
+  "sources_sha256": {
+    "p70_p2_n256_stage3": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232",
+    "p73_visible_loop": "f4af31116800344254764f703cf2c084ded01cf41926ac5001f9b39b41ef24b9",
+    "p73_visible_offset": "8f5e3f0b6fe82754c7adb59e5f788bc365d9842b4429072d2860c19c0310525c"
+  },
+  "generated_code": {
+    "loop": "for kt < min(8, ceildiv(max(0, group_max), 256)); K DMA at loop top; two GEMMs kept",
+    "offset": "for kt < visible_tiles + 2; issue K[kt] DMA, then GEMM of K[kt-1] for one path and K[kt] for the other",
+    "lowering_warning": "non-affine loop nest for iteration buffer versioning of k_l1, acc, lg"
+  },
+  "pmu": "not collected: no stable P3 gain"
+}

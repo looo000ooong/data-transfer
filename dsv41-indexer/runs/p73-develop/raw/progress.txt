@@ -1,0 +1,17 @@
+build exit=0
+p73_visible_loop-P3-edge exit=0
+p73_visible_loop-P2-edge exit=0
+p73_visible_offset-P3-edge exit=0
+p73_visible_offset-P2-edge exit=0
+variants=p70_p2_n256_stage3 p73_visible_loop p73_visible_offset
+P3(/tmp/indexer-p73/P3-cann1.log) exit=0
+P2(/tmp/indexer-p73/P2-cann1.log) exit=0
+P1(/tmp/indexer-p73/P1-cann1.log) exit=0
+P4(/tmp/indexer-p73/P4-cann1.log) exit=0
+P5(/tmp/indexer-p73/P5-cann1.log) exit=0
+P6(/tmp/indexer-p73/P6-cann1.log) exit=0
+P7(/tmp/indexer-p73/P7-cann1.log) exit=0
+P8(/tmp/indexer-p73/P8-cann1.log) exit=0
+P3(/tmp/indexer-p73/P3-cann2.log) exit=1
+P2(/tmp/indexer-p73/P2-cann2.log) exit=0
+ALLDONE

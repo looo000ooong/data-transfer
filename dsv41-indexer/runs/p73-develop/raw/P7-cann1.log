@@ -1,0 +1,22 @@
+{"label": "p70_p2_n256_stage3", "source": "/tmp/indexer-p73/sources/p70_p2_n256_stage3.py", "sha256": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232"}
+{"label": "p73_visible_loop", "source": "/tmp/indexer-p73/sources/p73_visible_loop.py", "sha256": "f4af31116800344254764f703cf2c084ded01cf41926ac5001f9b39b41ef24b9"}
+{"label": "p73_visible_offset", "source": "/tmp/indexer-p73/sources/p73_visible_offset.py", "sha256": "8f5e3f0b6fe82754c7adb59e5f788bc365d9842b4429072d2860c19c0310525c"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P7", "variant": "p70_p2_n256_stage3", "correctness": "pass"}
+2026-12-03 16:36:14  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-03 16:36:14  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P7", "variant": "p73_visible_loop", "correctness": "pass"}
+2026-12-03 16:36:14  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-03 16:36:14  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P7", "variant": "p73_visible_offset", "correctness": "pass"}
+{"case": "P7", "variant": "p70_p2_n256_stage3", "p50_us": 19.182683899998665, "p90_us": 20.157196559011936, "samples_us": [20.157196559011936, 18.96538306027651, 18.93439330160618, 19.693514332175255, 19.39998473972082, 18.959399312734604], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "variant": "p73_visible_loop", "p50_us": 19.12020379677415, "p90_us": 19.338983111083508, "samples_us": [19.18780617415905, 19.052601419389248, 19.2148145288229, 18.99141352623701, 19.338983111083508, 19.025499932467937], "calls_per_sample": 10, "warmup": 3}
+{"case": "P7", "variant": "p73_visible_offset", "p50_us": 19.288400653749704, "p90_us": 19.648391753435135, "samples_us": [19.648391753435135, 19.22380179166794, 19.372999668121338, 18.839212134480476, 18.836185336112976, 19.35299951583147], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P7", "cann_amort_us": 20.77419776469469}

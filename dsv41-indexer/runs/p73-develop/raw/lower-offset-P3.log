@@ -1,0 +1,3 @@
+[16:39:36] : Warning: Iteration buffer versioning for storage k_l1 uses a non-affine loop nest.
+[16:39:36] : Warning: Iteration buffer versioning for storage acc uses a non-affine loop nest.
+[16:39:36] : Warning: Iteration buffer versioning for storage acc uses a non-affine loop nest.
