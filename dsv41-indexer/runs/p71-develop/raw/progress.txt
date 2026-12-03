@@ -1,0 +1,12 @@
+P1-a exit=0
+P1-b exit=0
+P2 exit=0
+P3 exit=0
+P4 exit=0
+P5 exit=0
+P6 exit=0
+P7 exit=0
+P8 exit=0
+P2-edge exit=0
+P3-edge exit=0
+ALLDONE

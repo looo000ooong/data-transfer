@@ -1,0 +1,15 @@
+{"label": "p70_p2_n256", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p70-develop/sources/p70_p2_n256.py", "sha256": "d360fcc4e87fda4fa4c3353333cee80dfd09942ab7fe7450dec6c88c6e56dd81"}
+{"label": "p70_p2_n256_stage3", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p70-develop/sources/p70_p2_n256_stage3.py", "sha256": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "p70_p2_n256", "correctness": "pass"}
+{"case": "P3", "variant": "p70_p2_n256_stage3", "correctness": "pass"}
+{"case": "P3", "variant": "p70_p2_n256", "p50_us": 424.88095350563526, "p90_us": 425.32659135758877, "samples_us": [425.32659135758877, 424.51240587979555, 425.04118755459785, 425.0012105330825, 424.76069647818804, 424.73168577998877], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "p70_p2_n256_stage3", "p50_us": 421.42480378970504, "p90_us": 421.5699853375554, "samples_us": [421.43480386585, 421.4148037135601, 421.19440622627735, 421.5009044855833, 421.1673978716135, 421.5699853375554], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P3", "cann_amort_us": 396.01370226591825}

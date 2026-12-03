@@ -1,0 +1,36 @@
+{
+  "round": "p71",
+  "tilelang": "f31c019d",
+  "device": "4/5/6",
+  "best": {
+    "name": "p70_p2_n256_stage3",
+    "source": "runs/p71-develop/sources/p70_p2_n256_stage3.py",
+    "note": "P1 regression was a validate.py dispatch difference; merged retains P2 -5% and P3 -0.8%"
+  },
+  "root_cause": "todo/p40/validate.py logical_p1 list did not include p70_p2_n256_stage3, so P1 received padded 512 keys and took a different dispatch; p71 adds the name",
+  "correctness": {
+    "p70_p2_n256": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass"},
+    "p70_p2_n256_stage3": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P2_edge": "pass", "P3_edge": "pass"}
+  },
+  "timing_us": {
+    "P1_a": {"base": 14.58, "merged": 14.62, "cann": 19.64},
+    "P1_b": {"merged": 14.49, "base": 14.71, "cann": 27.20},
+    "P2": {"base": 218.67, "merged": 218.60, "cann": 225.46,
+           "retest": {"base": 218.87, "merged": 218.97, "cann": 217.70}, "ratio": 0.994},
+    "P3": {"base": 424.88, "merged": 421.42, "cann": 396.01, "delta_pct": -0.81, "ratio": 0.940,
+           "first_run_discarded": {"base": 449.73, "merged": 438.37, "note": "1889 us outlier in base"}},
+    "P4": {"base": 19.74, "merged": 19.71, "cann": 18.38, "ratio": 0.932},
+    "P5": {"base": 18.96, "merged": 18.97, "cann": 19.11, "ratio": 1.007},
+    "P6": {"base": 19.12, "merged": 19.23, "cann": 20.17, "ratio": 1.049},
+    "P7": {"base": 19.13, "merged": 19.17, "cann": 19.02, "ratio": 0.992},
+    "P8": {"base": 19.44, "merged": 19.21, "cann": 19.04, "ratio": 0.991}
+  },
+  "asc_bytes": {
+    "merged_P3": 34797,
+    "merged_P2": 32682
+  },
+  "sources_sha256": {
+    "p70_p2_n256": "d360fcc4e87fda4fa4c3353333cee80dfd09942ab7fe7450dec6c88c6e56dd81",
+    "p70_p2_n256_stage3": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232"
+  }
+}
