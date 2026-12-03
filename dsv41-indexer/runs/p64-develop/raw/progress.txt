@@ -1,0 +1,13 @@
+P3 exit=0
+P2 exit=0
+P1 exit=0
+P4 exit=0
+P5 exit=0
+P6 exit=0
+P7 exit=0
+P8 exit=0
+P3-p60_long_decode_fast-edge exit=0
+P3-p64_pair_wave_reverse-edge exit=1
+P3-r2 exit=1
+P3-r3 exit=0
+ALLDONE

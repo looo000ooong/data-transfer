@@ -1,0 +1,10 @@
+{"label": "p64_pair_wave_reverse", "source": "/tmp/indexer-p64/sources/p64_pair_wave_reverse.py", "sha256": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "p64_pair_wave_reverse", "test": "initial", "correctness": "pass"}
+{"case": "P3", "variant": "p64_pair_wave_reverse", "test": "in_place_update", "correctness": "pass"}

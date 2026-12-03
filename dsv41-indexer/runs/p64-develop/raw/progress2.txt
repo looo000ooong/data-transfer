@@ -1,0 +1,6 @@
+P3-r2 exit=1
+P3-cand-edge exit=0
+trace-p60_long_decode_fast exit=2
+trace-p64_pair_wave_reverse exit=2
+trace-cann exit=2
+ALLDONE

@@ -1,0 +1,14 @@
+==== P3-p60_long_decode_fast
+{"latency_ms": 0.437776, "kernel_span_ms": 0.472083, "profile_kernel_us": 871.572, "profile_kernel_count": 3.0, "profile_aic_cycles": 19282882.0, "profile_aiv_cycles": 39161653.0}
+     0.00      3.96 dur=    3.96 AIV cyc=265945 BroadcastTo_7538f6ca8b4e71ac38750eb26a539cca7_high_performance_11001
+    38.26    472.08 dur=  433.82 AIV cyc=38895708 main_kernel
+    38.26    472.06 dur=  433.80 AIC cyc=19282882 main_kernel
+==== P3-p64_pair_wave_reverse
+{"latency_ms": 0.434754, "kernel_span_ms": 0.482334, "profile_kernel_us": 865.39, "profile_kernel_count": 3.0, "profile_aic_cycles": 19255046.0, "profile_aiv_cycles": 39094831.0}
+     0.00      4.09 dur=    4.09 AIV cyc=255800 BroadcastTo_7538f6ca8b4e71ac38750eb26a539cca7_high_performance_11001
+    51.67    482.33 dur=  430.66 AIV cyc=38839031 main_kernel
+    51.67    482.31 dur=  430.64 AIC cyc=19255046 main_kernel
+==== P3-cann
+{"latency_ms": 0.360975, "kernel_span_ms": 0.360975, "profile_kernel_us": 721.926, "profile_kernel_count": 2.0, "profile_aic_cycles": 14679952.0, "profile_aiv_cycles": 33107269.0}
+     0.00    360.98 dur=  360.98 AIV cyc=33107269 LightningIndexerV2_c3b71fd02e040fb5a92f73c872e1da7d_203547
+     0.00    360.95 dur=  360.95 AIC cyc=14679952 LightningIndexerV2_c3b71fd02e040fb5a92f73c872e1da7d_203547

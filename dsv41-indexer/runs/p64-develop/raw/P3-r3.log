@@ -1,0 +1,15 @@
+{"label": "p60_long_decode_fast", "source": "/tmp/indexer-p64/sources/p60_long_decode_fast.py", "sha256": "0d2127b2a6abf6b8b516839d2a953bcc7572e28bf64e86e5abac71cf2a6b59e8"}
+{"label": "p64_pair_wave_reverse", "source": "/tmp/indexer-p64/sources/p64_pair_wave_reverse.py", "sha256": "b654a1554fad11e8f64dd7a2ae34fb6aad5e11a90dc2a3d2c6777515a23269db"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "p60_long_decode_fast", "correctness": "pass"}
+{"case": "P3", "variant": "p64_pair_wave_reverse", "correctness": "pass"}
+{"case": "P3", "variant": "p60_long_decode_fast", "p50_us": 439.73125284537673, "p90_us": 440.2830032631755, "samples_us": [439.7131968289614, 439.11931570619345, 440.22700749337673, 439.1393857076764, 439.7493088617921, 440.2830032631755], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "p64_pair_wave_reverse", "p50_us": 434.5083958469331, "p90_us": 434.8488990217447, "samples_us": [434.8488990217447, 433.87049809098244, 434.45329647511244, 434.60249435156584, 434.5634952187538, 433.4697965532541], "calls_per_sample": 10, "warmup": 3}
+ninja: no work to do.
+{"case": "P3", "cann_amort_us": 394.95809469372034}

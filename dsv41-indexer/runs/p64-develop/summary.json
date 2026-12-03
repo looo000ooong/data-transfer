@@ -1,0 +1,30 @@
+{
+  "round": "p64",
+  "tilelang": "f31c019d",
+  "device": "4/5",
+  "best": {
+    "name": "p64_pair_wave_reverse",
+    "source": "runs/p64-develop/sources/p64_pair_wave_reverse.py",
+    "note": "P3-only odd/even wave reverse pair assignment; other shapes identical to p60"
+  },
+  "correctness": {
+    "p60_long_decode_fast": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P3_edge": "pass"},
+    "p64_pair_wave_reverse": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass", "P3_edge": "pass"}
+  },
+  "timing_us": {
+    "P1": {"control": 14.66, "candidate": 14.69, "delta_pct": 0.22, "cann": 20.59, "ratio": 1.402, "note": "cann denominator high"},
+    "P2": {"control": 230.86, "candidate": 230.62, "delta_pct": -0.10, "cann": 216.75, "ratio": 0.940},
+    "P3": {"control": 439.77, "candidate": 434.29, "delta_pct": -1.25, "cann": 395.39, "ratio": 0.910, "rounds": [[439.12, 433.77, 395.71], [440.46, 434.61, 395.48], [439.73, 434.51, 394.96]]},
+    "P4": {"control": 20.18, "candidate": 20.31, "delta_pct": 0.64, "cann": 19.35, "ratio": 0.953},
+    "P5": {"control": 18.76, "candidate": 18.86, "delta_pct": 0.54, "cann": 19.55, "ratio": 1.036},
+    "P6": {"control": 19.23, "candidate": 19.30, "delta_pct": 0.36, "cann": 23.28, "ratio": 1.206, "note": "cann denominator high"},
+    "P7": {"control": 19.20, "candidate": 19.05, "delta_pct": -0.76, "cann": 20.32, "ratio": 1.067},
+    "P8": {"control": 19.09, "candidate": 19.05, "delta_pct": -0.19, "cann": 20.07, "ratio": 1.054}
+  },
+  "p3_estimate": {"original_tiles": [176, 190], "reversed_tiles": [180, 188], "original_visible": [282384, 317172], "reversed_visible": [292532, 309392]},
+  "p3_trace_us": {
+    "p60_long_decode_fast": {"broadcast_to": 3.96, "main_aic": 433.80, "main_aiv": 433.82, "aic_cycles": 19282882, "aiv_cycles": 39161653},
+    "p64_pair_wave_reverse": {"broadcast_to": 4.09, "main_aic": 430.64, "main_aiv": 430.66, "aic_cycles": 19255046, "aiv_cycles": 39094831},
+    "cann": {"main_aic": 360.95, "main_aiv": 360.98, "aic_cycles": 14679952, "aiv_cycles": 33107269}
+  }
+}
