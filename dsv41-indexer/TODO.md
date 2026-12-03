@@ -275,3 +275,8 @@ p38 已筛出可提升的候选，但交付尚未更新。
 
 - p65 同设备的 p64 最慢 AIC/AIV 短约 2.45 µs。对照 CANN 跨设备 PMU 只作阶段线索，下一轮优先区分 GEMM/Fixpipe/AIV 的交接和等待。
 - [p66 实测说明](todo/p66/README.md) 保持 p64 P3 任务映射，测试融合 score 中两条 GEMM 和两次 Fixpipe 的发射顺序。八例同轮回归。
+
+## p66 回传与 p67 待上板
+
+- p66 两种同 tile 发射顺序均性能中性，保留 p64。
+- [p67 实测说明](todo/p67/README.md) 按用户仿真分开检查 AIC 跨 tile K 预取和 AIV lengths 提前搬运。先核对同一构建的 DMA 地址、槽位和 WAIT，再测 P2/P3 边界及全部八例。
