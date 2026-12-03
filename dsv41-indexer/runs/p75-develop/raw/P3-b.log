@@ -1,0 +1,16 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+{"label": "p75_vmula", "source": "/tmp/indexer-p75.JYAFQg/sources/p75_vmula.py", "sha256": "4d20ed8730edc3f52224afacd3b4daa3294a866bcaf51e829e96555ff4fb7a8f"}
+{"label": "p70_p2_n256_stage3", "source": "/tmp/indexer-p75.JYAFQg/sources/p70_p2_n256_stage3.py", "sha256": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "p75_vmula", "correctness": "pass"}
+{"case": "P3", "variant": "p70_p2_n256_stage3", "correctness": "pass"}
+ninja: no work to do.
+{"case": "P3", "variant": "p75_vmula", "p50_us": 481.8378482013941, "p90_us": 506.0506984591484, "samples_us": [506.0506984591484, 482.09570813924074, 481.44280444830656, 481.8825051188469, 480.7668039575219, 481.79319128394127], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "p70_p2_n256_stage3", "p50_us": 448.07218946516514, "p90_us": 456.5634997561574, "samples_us": [448.811799287796, 456.5634997561574, 446.67369220405817, 448.4602948650718, 446.47841714322567, 447.6840840652585], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "CANN", "p50_us": 372.4703914485872, "p90_us": 377.57798563688993, "samples_us": [376.98319647461176, 369.1623918712139, 377.57798563688993, 368.6807118356228, 375.77839102596045, 368.1778907775879], "calls_per_sample": 10, "warmup": 3}

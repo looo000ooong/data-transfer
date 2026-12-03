@@ -838,3 +838,20 @@
   AIV 双分支。当前最优仍是 `p70_p2_n256_stage3`，但性能比按新构建更新为
   P3 约 0.889、P2 约 0.907。
 - 证据：`runs/p74-develop/`、`ROUND_p74.md`
+
+## E53（p75-develop，prefill 加权归约改 vmula）
+
+- 来源：`todo/p75/README.md`；干净构建 `f31c019d`（`PYTHONPATH` dev root），
+  设备 4，对照 `p70_p2_n256_stage3`，候选 `p75_vmula`。
+- 改动：每个 head 广播一次权重，内层 `vadd(acc, vmuls(vrelu(xr), w))`
+  改为 `vmula(acc, vrelu(xr), weight)`；tile、行分派、top-k 不变。
+- 计时：P3 484.29/481.84 vs 447.51/448.07 µs（+8.2%/+7.5%），两轮顺序对调
+  结论一致；同环 CANN 375.59/372.47。
+- 精度：P3 两轮 pass；未跑 `--full`。
+- 生成代码：P3 ASC 76012→76116 B，`vmula` 4 处（对照 0），diff 仅 4 处归约
+  与每 `j` 一条 `vdup`；candidate ASC sha `3770292…3a322d` 与 README 一致。
+- 全负 score 探针（既有问题）复现失败：首行 1024 可见 key 全负时选出
+  ≥1024 越界索引，与本次乘加改动无关。
+- 结论：单条 `vmula` 替换稳定变慢，候选不晋升；当前最优仍为
+  `p70_p2_n256_stage3`，性能比 P3 约 0.889、P2 约 0.907。
+- 证据：`runs/p75-develop/`、`ROUND_p75.md`

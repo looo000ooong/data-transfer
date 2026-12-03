@@ -1,0 +1,34 @@
+{
+  "round": "p75",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "libtilelang_sha256": "4efe0a635a67e74157f531d9b688965ef5d8d2214278ea518e5bdb1ccefa431f",
+  "libtvm_compiler_sha256": "466159c317bf9b0caab9847d43cefbc0799debbff96836d7cfbfefc1e0af7604",
+  "device": "4",
+  "best": {
+    "name": "p70_p2_n256_stage3",
+    "source": "runs/p71-develop/sources/p70_p2_n256_stage3.py"
+  },
+  "candidate": "p75_vmula",
+  "promoted": false,
+  "correctness": {
+    "p70_p2_n256_stage3": {"P3": "pass"},
+    "p75_vmula": {"P3": "pass"}
+  },
+  "timing_us": {
+    "P3-a": {"base": 447.51, "candidate": 484.29, "cann": 375.59, "delta_pct": 8.2, "base_ratio": 1.191, "cand_ratio": 1.289},
+    "P3-b": {"base": 448.07, "candidate": 481.84, "cann": 372.47, "delta_pct": 7.5, "base_ratio": 1.203, "cand_ratio": 1.294}
+  },
+  "generated_code": {
+    "P3_asc_bytes": {"base": 76012, "candidate": 76116, "delta": 104},
+    "vmula_occurrences": {"base": 0, "candidate": 4},
+    "candidate_asc_sha256": "377029217ce6aad2ad4a1bb3afb899e586eeac54d5a7fe237daa2fe2383a322d",
+    "base_asc_sha256": "394b342b361d515e506246b7b8677e3737fec887b620c84082e8ad3313019b77",
+    "diff": "4x vadd(vmuls(relu(xr), w)) -> vmula(acc, relu(xr), weight); one extra vdup per j loop"
+  },
+  "signed_probe": {
+    "status": "fail_known_bug",
+    "detail": "all-negative P3 row selected indices >= 1024; first bad result in raw/P3-signed.log",
+    "unrelated_to_p75": true
+  }
+}
