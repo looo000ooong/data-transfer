@@ -604,3 +604,22 @@
 - **晋升：P5 公共入口 = `p83_decode.py`**
   （`runs/p83-develop/sources/p83_decode.py`，依赖 p82/p80）；P4 仍
   `p82_decode.py`，其余形状仍 `p80_live_qresident`。
+
+## p84 追加
+
+- 干净构建 `f31c019d`（dev root），设备 4，P3 标准因果输入，对照 p79
+  （写死长度）与 p80（实时长度）。
+- **p79 并不更接近 CANN**：p79 400.95/400.49 µs，p80 397.09/396.58 µs，
+  p80 反而快约 1%；两版都落后 CANN 362.65/364.17 约 9%
+  （CANN/ours 0.913/0.918）。
+- **差距不在动态长度**：live lengths 只带来约 4 µs 差异且更快；
+  p79→p80 的 Fixpipe 253→230 µs 可解释。
+- **结构差异集中在 Fixpipe**：Cube 两版几乎相同（193.6 vs CANN 195.5）；
+  我们的 Fixpipe 230–253 µs（58–63%），CANN 120.7 µs（29.6%），约 2 倍。
+  我们的 MTE1 41 µs、MTE2 202–211 µs、GM→L1 12.4 MB，均低于 CANN 的
+  137 µs、262 µs、26.1 MB。
+- 计数口径：CANN profiler task 417.4 µs 高于其计时 363–364 µs，计数仅作
+  结构线索。
+- ASC sha 与历史一致：p79 `052dc32b…`、p80 `9a6dc48e…`。
+- **下一轮方向**：先做 score 交接的单项候选，减少 L0C→UB/Fixpipe 字节或
+  改交接布局，保持 FP32 排名与值。本轮不晋升。

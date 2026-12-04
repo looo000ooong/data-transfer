@@ -1014,3 +1014,22 @@
 - 结论：单提交融合在 P5 同样反超 CANN；**晋升 P5 公共入口为
   `p83_decode.py`**，P4 仍 p82，其余 p80。
 - 证据：`runs/p83-develop/`、`ROUND_p83.md`
+
+## E59（p84，P3 约 32 µs 差距定位）
+
+- 来源：`todo/p84/README.md`；干净构建 `f31c019d`（`PYTHONPATH` dev root），
+  设备 4，P3 标准因果输入，对照 p79（写死长度）与 p80（实时长度）。
+- 计时 p50：p79 400.95/400.49、p80 397.09/396.58、CANN 362.65/364.17 µs。
+  p80 比 p79 快约 1%，两版都落后 CANN 约 9%（CANN/ours 0.913/0.918）。
+- **差距不在动态长度**：live lengths 只带来约 4 µs 差异且更快；
+  p79→p80 的 Fixpipe 253→230 µs 可解释。
+- PMU：Cube 两版几乎相同（193.6 vs CANN 195.5）；我们的 Fixpipe
+  230–253 µs（58–63%），CANN 120.7 µs（29.6%），约 2 倍；我们的
+  MTE1 41 µs、MTE2 202–211 µs、GM→L1 12.4 MB，均低于 CANN 的 137 µs、
+  262 µs、26.1 MB。
+- 计数口径：CANN profiler task 417.4 µs 高于其计时 363–364 µs，计数仅作
+  结构线索，不能直接分解墙钟。
+- ASC sha 与历史一致：p79 `052dc32b…`、p80 `9a6dc48e…`。
+- 结论：差距集中在 score 交接/Fixpipe（L0C→UB），下一轮先做 score 交接
+  的单项候选，减少字节或改布局，保持 FP32 排名与值。本轮不晋升。
+- 证据：`runs/p84-develop/`、`ROUND_p84.md`

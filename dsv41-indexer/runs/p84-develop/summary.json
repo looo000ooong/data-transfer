@@ -1,0 +1,43 @@
+{
+  "round": "p84",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "device": "4",
+  "device_name": "Ascend950PR_9579",
+  "variants": ["p79", "p80", "cann"],
+  "precision": {"p79": "pass", "p80": "pass"},
+  "asc_sha256": {
+    "p79": "052dc32b6c4a3e4fbd2ba7160621b39fd6e85e18c9089591cc8f3085d39b69e3",
+    "p80": "9a6dc48e13811209dcbf3c9f1469344a10ea2ee38782a9208281cd1bf0d74bdb"
+  },
+  "timing_us": {
+    "a": {"p79": 400.9527969174087, "p80": 397.0865218434483, "cann": 362.64793016016483},
+    "b": {"p79": 400.4863789305091, "p80": 396.58129680901766, "cann": 364.1669754870236},
+    "p80_vs_p79_pct": [-0.96, -0.97],
+    "p80_vs_cann_pct": [9.49, 8.91],
+    "cann_over_p80": [0.9133, 0.9183]
+  },
+  "pmu": {
+    "note": "CANN profiled task 417.4 us is above its timed 363-364 us; use pipe ratios as clues, not wall-clock decomposition",
+    "p79": {"task_us": 404.440002, "blocks": "28/56", "cube_us": 193.629089, "cube_ratio": 0.4822,
+            "scalar_us": 8.821818, "scalar_ratio": 0.0220,
+            "mte1_us": 41.115757, "mte1_ratio": 0.1024, "mte1_instr": 351,
+            "mte2_us": 211.453934, "mte2_ratio": 0.5265, "mte2_instr": 700,
+            "fixpipe_us": 253.086060, "fixpipe_ratio": 0.6302,
+            "gm_to_l1_kb": 12352.25},
+    "p80": {"task_us": 402.776978, "blocks": "28/56", "cube_us": 193.629089, "cube_ratio": 0.4850,
+            "scalar_us": 15.735151, "scalar_ratio": 0.0394,
+            "mte1_us": 41.587879, "mte1_ratio": 0.1042, "mte1_instr": 351,
+            "mte2_us": 202.255157, "mte2_ratio": 0.5066, "mte2_instr": 700,
+            "fixpipe_us": 230.228485, "fixpipe_ratio": 0.5767,
+            "gm_to_l1_kb": 12356.875},
+    "cann": {"kernel": "LightningIndexerV2_..._mix_aic", "task_us": 417.424988, "blocks": "28/56",
+             "cube_us": 195.490906, "cube_ratio": 0.4788,
+             "scalar_us": 86.086670, "scalar_ratio": 0.2108,
+             "mte1_us": 137.086060, "mte1_ratio": 0.3357, "mte1_instr": 1262,
+             "mte2_us": 262.303040, "mte2_ratio": 0.6424, "mte2_instr": 1632,
+             "fixpipe_us": 120.720001, "fixpipe_ratio": 0.2957,
+             "gm_to_l1_kb": 26080.625}
+  },
+  "conclusion": "p79 static lengths is not closer to CANN; p80 is ~1% faster than p79. Both are ~9% behind CANN. Cube is equal; our Fixpipe is ~2x CANN (230-253 vs 121 us) while MTE1/MTE2/GM->L1 are lower. Next candidate should target the score handoff / Fixpipe."
+}
