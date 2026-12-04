@@ -1,0 +1,26 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+{"label": "n128_single", "source": "/tmp/p85-out/sources/n128_single.py", "sha256": "3cbb18c6903b58ccd00a60fab343792e9e7592c2e9f6226ca148999ccfffaf8a"}
+{"label": "n256_single", "source": "/tmp/p85-out/sources/n256_single.py", "sha256": "716096ee04b77adfce4c30152e79472f0f8cc31778db23c99124600b1f4abd0e"}
+{"label": "p80", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p80-develop/sources/p80_live_qresident.py", "sha256": "7a3e371a26ee0c596946fc3fdf9fb8bdd709539dd5012c6c82be13072d86131a"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+[15:11:28] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+2026-12-04 15:11:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 15:11:34  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p80", "correctness": "pass"}
+2026-12-04 15:11:36  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 15:11:47  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "n128_single", "correctness": "pass"}
+2026-12-04 15:11:48  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 15:12:01  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "n256_single", "correctness": "pass"}
+{"case": "P3", "variant": "p80", "p50_us": 396.82537317276, "p90_us": 402.1934582851827, "samples_us": [405.78885236755013, 402.1934582851827, 397.283595521003, 396.98060136288404, 396.8429402448237, 396.7958502471447, 396.83240465819836, 396.58205350860953, 397.0527439378202, 396.8109027482569, 396.7738477513194, 396.81834168732166, 396.79434848949313, 396.91354613751173, 396.65010990574956, 396.69169345870614], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "n128_single", "p50_us": 490.63177430070937, "p90_us": 490.92245753854513, "samples_us": [490.78024458140135, 594.5838987827301, 490.78925512731075, 490.68559892475605, 490.58895092457533, 490.5453999526799, 490.44425832107663, 490.92245753854513, 490.5213485471904, 490.6020010821521, 490.47479405999184, 490.71969697251916, 490.3761553578079, 490.5905108898878, 490.6615475192666, 490.7457041554153], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "n256_single", "p50_us": 727.2299728356302, "p90_us": 728.2017031684518, "samples_us": [726.7470005899668, 728.5492494702339, 727.1861541084945, 728.0890014953911, 727.0159432664514, 728.0034013092518, 726.6638451255858, 727.6709075085819, 726.5702006407082, 727.7966011315584, 726.6268017701805, 728.2017031684518, 726.5917491167784, 727.7144468389452, 726.422993466258, 727.2737915627658], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "cann", "p50_us": 397.42629742249846, "p90_us": 398.5635004937649, "samples_us": [398.5635004937649, 397.35169848427176, 400.59705497696996, 397.30059215798974, 398.28859735280275, 397.08929834887385, 397.76129415258765, 396.6746968217194, 397.8995489887893, 396.7027529142797, 397.90949085727334, 396.9465964473784, 398.3346512541175, 396.92355785518885, 397.50089636072516, 396.4182920753956], "calls_per_sample": 20, "warmup": 8}

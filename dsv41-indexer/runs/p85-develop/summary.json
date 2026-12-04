@@ -1,0 +1,42 @@
+{
+  "round": "p85",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "device": "4/5/7",
+  "device_name": "Ascend950PR_9579",
+  "variants": ["p80", "n128_single", "n256_single", "cann"],
+  "precision": {
+    "p80": "pass",
+    "n128_single": {"initial": "pass", "in_place_update": "pass", "signed": "pass"},
+    "n256_single": {"initial": "pass", "in_place_update": "pass", "signed": "pass"}
+  },
+  "asc_sha256": {
+    "p80": "9a6dc48e13811209dcbf3c9f1469344a10ea2ee38782a9208281cd1bf0d74bdb",
+    "n128_single": "ec6a32fb0391b66d58f9ab685b6791d3f24637f53617dc0b61d0b55778d9471a",
+    "n256_single": "9d6caa2c0789861badfedb95f5ad16c14ac428c739acbc057291ca300ae609f4"
+  },
+  "timing_us": {
+    "a": {"p80": 396.82537317276, "n128_single": 490.63177430070937,
+          "n256_single": 727.2299728356302, "cann": 397.42629742249846},
+    "b": {"p80": 395.7199980504811, "n128_single": 489.58147526718676,
+          "n256_single": 726.4375512022525, "cann": 403.3799807075411},
+    "n128_vs_p80_pct": [23.64, 23.72],
+    "n256_vs_p80_pct": [83.26, 83.57],
+    "cann_over_p80": [1.0015, 1.0194]
+  },
+  "pmu": {
+    "p80": {"task_us": 403.640015, "cube_us": 193.629089, "cube_ratio": 0.4867,
+            "fixpipe_us": 233.242432, "fixpipe_ratio": 0.5863,
+            "mte1_us": 41.293938, "mte2_us": 220.284851, "mte2_ratio": 0.5537,
+            "gm_to_l1_kb": 12356.875, "instr": "351/700"},
+    "n128_single": {"task_us": 491.816010, "cube_us": 193.629089, "cube_ratio": 0.3975,
+            "fixpipe_us": 247.426666, "fixpipe_ratio": 0.5080,
+            "mte1_us": 39.439999, "mte2_us": 250.379395, "mte2_ratio": 0.5140,
+            "gm_to_l1_kb": 12356.875, "instr": "351/700"},
+    "n256_single": {"task_us": 725.707031, "cube_us": 204.800003, "cube_ratio": 0.2839,
+            "fixpipe_us": 136.523026, "fixpipe_ratio": 0.1892,
+            "mte1_us": 36.301819, "mte2_us": 180.793335, "mte2_ratio": 0.2506,
+            "gm_to_l1_kb": 12932.875, "instr": "204/406"}
+  },
+  "conclusion": "Both single-slot candidates pass precision but are much slower. N128 single-slot +23.6%, N256 single-slot +83.5%. N256 does cut Fixpipe 233->137 us and MTE2 220->181 us, but losing double-buffer overlap dominates. In this round CANN is 397-403 us, so p80 is at parity; the 363 us CANN readings in p84 were a different clock state. No promotion."
+}

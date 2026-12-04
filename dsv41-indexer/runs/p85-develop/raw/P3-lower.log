@@ -1,0 +1,5 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+[15:10:49] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+p80: BF16 MMAD M256×N128×K128, FP32 M-split Fixpipe passed
+n128_single: BF16 MMAD M256×N128×K128, FP32 M-split Fixpipe passed
+n256_single: BF16 MMAD M256×N256×K128, FP32 M-split Fixpipe passed
