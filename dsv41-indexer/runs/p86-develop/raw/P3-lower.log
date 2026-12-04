@@ -1,0 +1,5 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+[15:30:27] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+FP32 M-split Fixpipe pitch 128, double slots for L0B/L0C/UB
+[15:30:38] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+FP32 M-split Fixpipe pitch 144, double slots for L0B/L0C/UB

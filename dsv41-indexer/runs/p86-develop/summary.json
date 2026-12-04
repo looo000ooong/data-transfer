@@ -1,0 +1,38 @@
+{
+  "round": "p86",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "device": "4/6",
+  "device_name": "Ascend950PR_9579",
+  "variants": ["p80", "n128_pitch144", "cann"],
+  "precision": {
+    "p80": "pass",
+    "n128_pitch144": {"initial": "pass", "in_place_update": "pass", "signed": "pass"}
+  },
+  "asc_sha256": {
+    "p80": "9a6dc48e13811209dcbf3c9f1469344a10ea2ee38782a9208281cd1bf0d74bdb",
+    "n128_pitch144": "a95f9dfc42a267010e851147177300de745d14942702da33b9c47d6492ba13c6"
+  },
+  "timing_us": {
+    "a": {"p80": 396.84842922724783, "n128_pitch144": 397.63360982760787, "cann": 363.1160710938275},
+    "b": {"p80": 396.1353504564613, "n128_pitch144": 397.2412727307528, "cann": 365.7207533251494},
+    "pitch_vs_p80_pct": [0.20, 0.28],
+    "cann_over_p80": [0.9150, 0.9232]
+  },
+  "pmu": {
+    "p80": {"task_us": 403.785004, "cube_us": 193.629089, "cube_ratio": 0.4851,
+            "fixpipe_us": 232.763641, "fixpipe_ratio": 0.5831,
+            "mte1_us": 41.156971, "mte2_us": 219.324844, "mte2_ratio": 0.5495,
+            "gm_to_l1_kb": 12356.875},
+    "n128_pitch144": {"task_us": 404.075989, "cube_us": 193.629089, "cube_ratio": 0.4838,
+            "fixpipe_us": 237.141815, "fixpipe_ratio": 0.5925,
+            "mte1_us": 42.444241, "mte2_us": 219.163635, "mte2_ratio": 0.5476,
+            "gm_to_l1_kb": 12356.875},
+    "cann": {"kernel": "LightningIndexerV2_..._mix_aic", "task_us": 417.102997,
+            "cube_us": 195.490906, "cube_ratio": 0.4804,
+            "fixpipe_us": 120.873337, "fixpipe_ratio": 0.2970,
+            "mte1_us": 137.296967, "mte2_us": 263.214539, "mte2_ratio": 0.6468,
+            "gm_to_l1_kb": 26080.625}
+  },
+  "conclusion": "Padded UB pitch 144 is neutral-to-slightly-worse: +0.20%/+0.28% wall clock, Fixpipe 232.8->237.1 us. The FP32 UB row-stride is not the cause of the Fixpipe gap. No promotion."
+}

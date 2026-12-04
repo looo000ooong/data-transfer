@@ -1,0 +1,22 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+{"label": "n128_pitch144", "source": "/tmp/p86-out/sources/n128_pitch144.py", "sha256": "6b725862fa995054856b7c0a955154d369e3c175199921334405bfaccfe60410"}
+{"label": "p80", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p80-develop/sources/p80_live_qresident.py", "sha256": "7a3e371a26ee0c596946fc3fdf9fb8bdd709539dd5012c6c82be13072d86131a"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+[15:30:56] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+2026-12-04 15:30:49  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 15:31:02  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p80", "correctness": "pass"}
+[15:31:10] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+2026-12-04 15:31:03  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 15:31:15  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "n128_pitch144", "correctness": "pass"}
+{"case": "P3", "variant": "p80", "p50_us": 396.84842922724783, "p90_us": 397.185399197042, "samples_us": [406.543945427984, 397.185399197042, 396.7843484133482, 396.23655611649156, 396.32164407521486, 397.0492514781654, 396.94354636594653, 397.0046993345022, 396.7292606830597, 396.8098550103605, 396.7583063058555, 396.8870034441352, 397.05674862489104, 396.77685126662254, 396.89199766144156, 396.75929583609104], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "n128_pitch144", "p50_us": 397.63360982760787, "p90_us": 398.8143987953663, "samples_us": [397.732260171324, 399.42379808053374, 397.1168538555503, 397.5349594838917, 397.29310665279627, 398.30865571275353, 397.1758997067809, 398.32365000620484, 397.45685644447803, 398.352206684649, 397.25255919620395, 398.8143987953663, 397.271104156971, 398.5880524851382, 397.19794876873493, 398.66314036771655], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "cann", "p50_us": 363.1160710938275, "p90_us": 365.1033388450742, "samples_us": [365.1033388450742, 361.5975962020457, 364.299095235765, 361.21850134804845, 364.7217992693186, 361.8409507907927, 365.0292521342635, 361.542496830225, 364.66969177126884, 361.4559071138501, 364.66369638219476, 361.93304695189, 364.8114041425288, 361.62815522402525, 365.1914419606328, 361.6296569816768], "calls_per_sample": 20, "warmup": 8}
