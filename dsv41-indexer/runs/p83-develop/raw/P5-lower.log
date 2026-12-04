@@ -1,0 +1,8 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+[14:23:23] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key uses a non-affine loop nest.
+[14:23:23] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage products uses a non-affine loop nest.
+[14:23:23] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage dots uses a non-affine loop nest.
+[14:23:23] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage tile_scores_aiv0 uses a non-affine loop nest.
+[14:23:23] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage tile_scores_aiv1 uses a non-affine loop nest.
+ASC verified: one L0B slot and two AIV paths for FP32 scratch handoff.
+One-based write/arrive/wait/read lines: [452, 468] [498, 501] [504, 507] [542, 635]

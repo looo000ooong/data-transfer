@@ -1,0 +1,22 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-04 14:27:50  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 14:27:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P4", "variant": "p82_public", "correctness": "pass"}
+{"case": "P4", "variant": "p83_public", "correctness": "pass"}
+2026-12-04 14:27:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 14:28:00  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-04 14:28:01  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 14:28:11  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+ninja: no work to do.
+{"case": "P4", "variant": "p82_public", "p50_us": 15.399325639009476, "p90_us": 15.700492076575756, "samples_us": [26.24685876071453, 15.311955939978361, 15.260896179825068, 15.231850557029247, 15.253899618983269, 15.413598157465458, 15.38754440844059, 15.421141870319843, 15.405600424855947, 15.400047414004803, 15.594903379678726, 15.656952746212482, 15.700492076575756, 15.398603864014149, 15.346496365964413, 15.12614544481039], "calls_per_sample": 20, "warmup": 8}
+{"case": "P4", "variant": "p83_public", "p50_us": 15.45017585158348, "p90_us": 16.012496780604124, "samples_us": [15.772657934576273, 15.80169191583991, 15.400105621665716, 15.46370331197977, 15.305448323488235, 15.5137968249619, 15.264842659235, 15.67699946463108, 15.375553630292416, 15.47069987282157, 15.38910437375307, 16.012496780604124, 16.065046656876802, 15.421153511852026, 15.302945394068956, 15.436648391187191], "calls_per_sample": 20, "warmup": 8}
+{"case": "P4", "variant": "p80_public", "p50_us": 21.18474803864956, "p90_us": 22.677506785839796, "samples_us": [23.621402215212584, 22.028503008186817, 21.07960171997547, 21.79814036935568, 21.023047156631947, 21.305447444319725, 21.043047308921814, 21.163199562579393, 21.13764639943838, 21.28490014001727, 21.016993559896946, 22.677506785839796, 21.652493160218, 21.206296514719725, 20.84675943478942, 20.937854424118996], "calls_per_sample": 20, "warmup": 8}
+{"case": "P4", "variant": "p80_prepared", "p50_us": 15.186023665592074, "p90_us": 16.106152907013893, "samples_us": [15.627394896000624, 16.106152907013893, 14.99250065535307, 15.46015264466405, 15.042547602206469, 15.9919960424304, 14.974444638937712, 15.35849878564477, 14.935899525880814, 15.488709323108196, 15.055597759783268, 17.54730474203825, 14.972954522818327, 15.31644957140088, 15.04960237070918, 15.051593072712421], "calls_per_sample": 20, "warmup": 8}
+{"case": "P4", "variant": "cann", "p50_us": 17.216068226844072, "p90_us": 18.200301565229893, "samples_us": [17.860799562186003, 16.467703972011805, 16.968452837318182, 16.387051437050104, 18.075096886605024, 17.20079453662038, 17.54730474203825, 16.622955445200205, 17.231341917067766, 16.292906366288662, 17.75809796527028, 19.611406605690718, 18.200301565229893, 16.361544840037823, 17.719052266329527, 16.606401186436415], "calls_per_sample": 20, "warmup": 8}

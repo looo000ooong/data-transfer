@@ -1,0 +1,57 @@
+{
+  "round": "p83",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "device": "4/6/7",
+  "device_name": "Ascend950PR_9579",
+  "candidate": "p83_decode.py",
+  "promoted": true,
+  "best": {
+    "P5": "runs/p83-develop/sources/p83_decode.py",
+    "P4": "runs/p82-develop/sources/p82_decode.py",
+    "other": "runs/p80-develop/sources/p80_live_qresident.py",
+    "note": "p83 imports p82, which imports p80; prepared remains ~2.5% faster on P5 when inputs can be rebound"
+  },
+  "precision": {
+    "P5": {"correctness": "pass", "live_lengths": "pass", "output_ownership": "pass",
+           "signed": "pass", "ties": "pass", "bf16_collision": "pass"},
+    "P3": "pass", "P4": "pass", "P1": "pass", "P2": "pass", "P6": "pass", "P7": "pass", "P8": "pass"
+  },
+  "asc": {"P5": {"sha256": "6b7eed7e1e569281192d7b54d1f53a34d5dee48c43baa1ebb3a800153c6a99b1"}},
+  "timing_us": {
+    "P5": {
+      "a": {"p82_public": 17.781154019758105, "p83_public": 14.546024613082409,
+            "p80_prepared": 14.188495697453618, "cann": 16.400596359744668},
+      "b": {"p82_public": 17.724576173350215, "p83_public": 14.488969463855028,
+            "p80_prepared": 14.106626622378826, "cann": 17.046049470081925},
+      "full_a": {"p82_public": 17.756904708221555, "p83_public": 14.497723896056414,
+                 "p80_prepared": 14.18677275069058, "cann": 16.73458027653396},
+      "p83_vs_p82_pct": [-18.19, -18.24],
+      "cann_over_p83": [1.1275, 1.1768],
+      "p83_vs_prepared_pct": [2.52, 2.71]
+    },
+    "P3_retest": {
+      "a": {"p82_public": 396.5940501075238, "p83_public": 397.09157426841557, "cann": 363.7287998571992},
+      "b": {"p82_public": 396.0427187848836, "p83_public": 396.4896430261433, "cann": 364.80611888691783},
+      "gap_vs_cann_pct": [9.17, 8.68]
+    },
+    "P4_retest": {
+      "a": {"p82_public": 14.934653881937265, "p83_public": 15.014252858236432,
+            "p80_prepared": 14.32897406630218, "cann": 17.522269627079368},
+      "b": {"p82_public": 14.731602277606726, "p83_public": 14.829484280198812,
+            "p80_prepared": 14.03252244926989, "cann": 16.877532470971346},
+      "full_a": {"p82_public": 15.399325639009476, "p83_public": 15.45017585158348,
+                 "p80_prepared": 15.186023665592074, "cann": 17.216068226844072},
+      "full_b": {"p82_public": 14.923128765076399, "p83_public": 15.000754501670599,
+                 "p80_prepared": 14.089606702327728, "cann": 17.258618026971817},
+      "note": "p83 delegates P4 to p82; the 12.43 us CANN outlier did not reproduce"
+    },
+    "regression": {
+      "P1": {"p82_public": 15.0751, "p83_public": 15.2151, "cann": 17.7494},
+      "P2": {"p82_public": 201.1380, "p83_public": 201.6979, "cann": 216.8141},
+      "P6": {"p82_public": 18.6399, "p83_public": 18.7867, "cann": 18.6221},
+      "P7": {"p82_public": 18.6279, "p83_public": 18.8753, "cann": 18.5115},
+      "P8": {"p82_public": 18.6487, "p83_public": 18.7902, "cann": 18.5758}
+    }
+  }
+}

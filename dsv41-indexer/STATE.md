@@ -583,3 +583,24 @@
   （`runs/p82-develop/sources/p82_decode.py`，依赖
   `runs/p80-develop/sources/p80_live_qresident.py`）；其余形状仍走
   `p80_live_qresident`。
+
+## p83 追加
+
+- 干净构建 `f31c019d`（dev root），设备 4/6/7。候选 `p83_decode.py`：
+  P5（16 行、2048 keys、top-512）单次 mixed launch 完成 BF16 score +
+  精确 FP32 top-k；128 个 N256 tile 连续分给 28 block，Q 同行驻 L0A，
+  BF16 K 单 64 KiB L0B 槽，两路 AIV 写 128 KiB 工作区，16 AIV 各读一行。
+- ASC 检查通过，SHA256 `6b7eed7e…c6a99b1` 与 README 一致。
+- **P5 public 提速 18.2%**：17.78/17.72 → **14.55/14.49 µs**；同环 CANN
+  16.40/17.05，CANN/ours **1.128/1.177**；p80_prepared 14.19/14.11
+  （仍快约 2.5%）。
+- 精度全过：独立参考、16 行不同长度、原地反转、负分数、全等分数、
+  BF16 舍入碰撞、跨 batch 行隔离、输出持有。
+- 八例回归全过：P1–P8 correctness 均 pass；非 P5 委托 p82/p80。
+- **P3 复测仍差约 9%**：p83/p82 约 396.5 µs，CANN 363.7/364.8 µs，
+  两轮一致，下一轮优先追 P3。
+- **P4 复测稳定**：p83 委托 p82，约 14.8–15.0 µs，prepared 14.0–14.3，
+  CANN 16.9–17.5；12.43 µs 的 CANN 异常未重现。
+- **晋升：P5 公共入口 = `p83_decode.py`**
+  （`runs/p83-develop/sources/p83_decode.py`，依赖 p82/p80）；P4 仍
+  `p82_decode.py`，其余形状仍 `p80_live_qresident`。

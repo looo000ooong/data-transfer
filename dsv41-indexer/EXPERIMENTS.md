@@ -993,3 +993,24 @@
   仍最快但需调用方复用输入。**晋升 P4 公共入口为 `p82_decode.py`**，
   其余形状仍 `p80_live_qresident`。
 - 证据：`runs/p82-develop/`、`ROUND_p82.md`
+
+## E58（p83，P5 单提交融合与 P3/P4 复测）
+
+- 来源：`todo/p83/README.md`；干净构建 `f31c019d`（`PYTHONPATH` dev root），
+  设备 4/6/7。候选 `p83_decode.py`：P5 单次 mixed launch 完成 BF16 score +
+  精确 FP32 top-k；128 个 N256 tile 分给 28 block，Q 同行驻 L0A，BF16 K
+  单 64 KiB L0B 槽，两路 AIV 写 128 KiB 工作区，16 AIV 各读一行。
+- ASC 检查通过，sha `6b7eed7e…c6a99b1` 与 README 一致。
+- P5 计时 p50：p82 17.78/17.72 → p83 **14.55/14.49 µs**（−18.2%）；
+  CANN 16.40/17.05（CANN/ours 1.128/1.177）；p80_prepared 14.19/14.11
+  （仍快约 2.5%）。
+- 精度全过：16 行不同长度、原地反转、负分数、全等分数、BF16 舍入碰撞、
+  跨 batch 行隔离、输出持有。
+- 八例回归全过；非 P5 委托 p82/p80。
+- P3 复测：p83/p82 约 396.5 µs vs CANN 363.7/364.8 µs，差约 9%，
+  两轮一致，下一轮优先追 P3。
+- P4 复测：p83 委托 p82，约 14.8–15.0 µs，prepared 14.0–14.3，
+  CANN 16.9–17.5；12.43 µs 异常未重现。
+- 结论：单提交融合在 P5 同样反超 CANN；**晋升 P5 公共入口为
+  `p83_decode.py`**，P4 仍 p82，其余 p80。
+- 证据：`runs/p83-develop/`、`ROUND_p83.md`
