@@ -1,0 +1,3 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+/home/w00933195/tilelang/tilelang/__init__.py
+[10:27:04] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.

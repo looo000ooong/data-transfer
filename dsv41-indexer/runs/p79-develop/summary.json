@@ -1,0 +1,54 @@
+{
+  "round": "p79",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "libtilelang_sha256": "4efe0a635a67e74157f531d9b688965ef5d8d2214278ea518e5bdb1ccefa431f",
+  "device": "4",
+  "device_name": "Ascend950PR_9579",
+  "shape": {"B": 4, "S": 2048, "C": 2048, "R": 1, "TOP": 512},
+  "candidate": "p79_bf16_qresident",
+  "candidate_asc_sha256": "052dc32b6c4a3e4fbd2ba7160621b39fd6e85e18c9089591cc8f3085d39b69e3",
+  "precision": {
+    "p70_p2_n256_stage3": "pass",
+    "p76_exact_radix": "pass",
+    "p79_bf16_qresident": {"a": "pass", "b": "pass"}
+  },
+  "timing_us": {
+    "a": {"base": 445.00965159386396, "p76": 488.1627974100411,
+          "candidate": 403.080799151212, "cann": 402.83193811774254},
+    "b": {"base": 444.87694976851344, "p76": 488.08265710249543,
+          "candidate": 402.78679225593805, "cann": 403.0942916870117}
+  },
+  "ratios": {
+    "candidate_vs_base_pct": [-9.42, -9.46],
+    "candidate_vs_p76_pct": [-17.43, -17.47],
+    "cann_over_candidate": [0.9994, 1.0008]
+  },
+  "pmu_task_us": {
+    "p79_bf16_qresident": 406.979004,
+    "p76_exact_radix": 510.678009,
+    "p70_p2_n256_stage3": 458.455994
+  },
+  "pmu": {
+    "p79_bf16_qresident": {"cube_us": 193.629089, "cube_ratio": 0.4833,
+      "fixpipe_us": 249.516968, "fixpipe_ratio": 0.6227,
+      "mte1_us": 41.617577, "mte1_ratio": 0.1039,
+      "mte2_us": 202.571518, "mte2_ratio": 0.5056,
+      "gm_to_l1_kb": 12352.25, "mte1_instr": 351, "mte2_instr": 700},
+    "p76_exact_radix": {"cube_us": 209.764847, "cube_ratio": 0.4194,
+      "fixpipe_us": 155.316360, "fixpipe_ratio": 0.3105,
+      "mte1_us": 185.288483, "mte1_ratio": 0.3705,
+      "mte2_us": 201.784241, "mte2_ratio": 0.4035,
+      "gm_to_l1_kb": 24004.75, "mte1_instr": 2706, "mte2_instr": 974},
+    "p70_p2_n256_stage3": {"cube_us": 209.764847, "cube_ratio": 0.4628,
+      "fixpipe_us": 155.492126, "fixpipe_ratio": 0.3431,
+      "mte1_us": 184.253326, "mte1_ratio": 0.4065,
+      "mte2_us": 228.146057, "mte2_ratio": 0.5034,
+      "gm_to_l1_kb": 24004.75, "mte1_instr": 2706, "mte2_instr": 974}
+  },
+  "best": {
+    "name": "p70_p2_n256_stage3",
+    "source": "runs/p71-develop/sources/p70_p2_n256_stage3.py",
+    "note": "p79 candidate is 9.4% faster on canonical P3 and ties CANN, but its adapter only covers the canonical P3 workload; per README it does not replace the best yet"
+  }
+}
