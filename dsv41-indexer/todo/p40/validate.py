@@ -62,7 +62,7 @@ def main(src, case, *names, paired_cann=False):
                           "p68_producer_first", "p69_n256", "p69_n256_l0",
                           "p70_p3_n128", "p70_p3_stage3", "p70_p2_n256",
                           "p70_p2_n256_stage3", "p73_visible_loop", "p73_visible_offset", "p75_vmula",
-                          "p76_exact_radix", "p77_signed_fallback")
+                          "p76_exact_radix", "p77_signed_fallback", "p80_live_qresident")
             key_input = keys[0] if case == "P1" and name in logical_p1 else single_keys
             fn = lambda mod=mod, key=key_input: mod.indexer_fwd_v41_topk(q[0], key, weights[0], lens[0], topk=k_count)
         else:
