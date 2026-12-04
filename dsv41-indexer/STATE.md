@@ -548,3 +548,19 @@
   （`runs/p80-develop/sources/p80_live_qresident.py`）。分发守卫：
   `(1,4096)`/`(4,2048)`、n=2048、topk=512、`apply_mask`、`offset=0`；
   其余形状回退 `_split_batch`。
+
+## p81 追加
+
+- 干净构建 `f31c019d`（dev root），设备 4，基线 `p80_live_qresident`，
+  PR33 `7fbf0b3`。本轮为短 decode 与 PR33 迁移诊断。
+- **原接口 prepared 绑定收益显著**：P4 18.07→15.32 µs（−15.2%），
+  CANN 16.48，CANN/ours 1.076；P5 17.86→14.33 µs（−19.8%），
+  CANN 16.34，CANN/ours 1.140；正确性/输出所有权/live lengths 全过。
+  前提是调用方复用同一组输入存储。
+- **PR33 decode**：P4（batch1，8 blocks）三版均约 7.1 µs，启动开销主导；
+  P5（batch16，28 blocks）fp8_native 7.85、fp8_tile256 7.50、
+  bf16_tile256 9.61 µs（BF16 慢 22.5%/28.2%）。三版精度 pass。
+- PMU：P5 BF16 MTE2 1.92→4.00、Fixpipe 1.43→3.76 µs、GM→L1 132→264 KB；
+  Cube 仅占 10–11%，decode 由搬运/Fixpipe 主导。
+- **不晋升**：PR33 只返回索引、按 BF16 排名，与 p80 的 FP32 分数接口不同。
+  当前最优仍为 `p80_live_qresident`。

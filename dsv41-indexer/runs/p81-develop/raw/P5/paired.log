@@ -1,0 +1,28 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+[11:57:12] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key uses a non-affine loop nest.
+[11:57:12] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage products uses a non-affine loop nest.
+[11:57:12] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage dots uses a non-affine loop nest.
+[11:57:12] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key_scale_aiv0 uses a non-affine loop nest.
+[11:57:12] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key_scale_aiv1 uses a non-affine loop nest.
+2026-12-04 11:57:11  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 11:57:16  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P5", "variant": "fp8_native", "precision": "pass"}
+[11:57:17] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key uses a non-affine loop nest.
+[11:57:17] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage products uses a non-affine loop nest.
+[11:57:17] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage dots uses a non-affine loop nest.
+[11:57:17] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key_scale_aiv0 uses a non-affine loop nest.
+[11:57:17] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key_scale_aiv1 uses a non-affine loop nest.
+2026-12-04 11:57:16  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 11:57:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P5", "variant": "fp8_tile256", "precision": "pass"}
+[11:57:22] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key uses a non-affine loop nest.
+[11:57:22] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage products uses a non-affine loop nest.
+[11:57:22] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage dots uses a non-affine loop nest.
+[11:57:22] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key_scale_aiv0 uses a non-affine loop nest.
+[11:57:22] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key_scale_aiv1 uses a non-affine loop nest.
+2026-12-04 11:57:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 11:57:27  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P5", "variant": "bf16_tile256", "precision": "pass"}
+{"case": "P5", "variant": "fp8_native", "p50_us": 7.848744280636311, "p90_us": 12.960401363670826, "samples_us": [12.960401363670826, 8.01600981503725, 7.916893810033798, 7.780594751238823, 7.731607183814049, 7.733609527349472], "calls_per_sample": 10}
+{"case": "P5", "variant": "fp8_tile256", "p50_us": 7.497251499444246, "p90_us": 9.71960835158825, "samples_us": [9.71960835158825, 7.592304609715939, 7.271906360983849, 7.330998778343201, 7.555307820439339, 7.439195178449154], "calls_per_sample": 10}
+{"case": "P5", "variant": "bf16_tile256", "p50_us": 9.611889254301786, "p90_us": 9.778584353625774, "samples_us": [9.778584353625774, 9.614392183721066, 9.609386324882507, 9.70249529927969, 9.527313522994518, 9.605404920876026], "calls_per_sample": 10}

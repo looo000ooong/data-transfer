@@ -951,3 +951,25 @@
   **晋升为当前最优**。分发守卫 `(1,4096)`/`(4,2048)`、n=2048、topk=512，
   其余回退 `_split_batch`。
 - 证据：`runs/p80-develop/`、`ROUND_p80.md`
+
+## E56（p81，短 decode 调用开销与 PR33 decode 诊断）
+
+- 来源：`todo/p81/README.md`；干净构建 `f31c019d`（`PYTHONPATH` dev root），
+  设备 4，基线 `p80_live_qresident`，PR33 `7fbf0b3`。
+- 原接口（p59 脚本，20 次/样本）：
+  - P4 public 18.07 → prepared 15.32 µs（−15.2%），CANN 16.48，
+    CANN/ours 1.076；
+  - P5 public 17.86 → prepared 14.33 µs（−19.8%），CANN 16.34，
+    CANN/ours 1.140；
+  - 正确性/输出所有权/live lengths 全过。前提是调用方复用输入存储。
+- PR33 decode（10 次/样本，6 轮交错）：
+  - P4（batch1，8 blocks）fp8_native 7.12、fp8_tile256 7.11、
+    bf16_tile256 7.10 µs，启动开销主导；
+  - P5（batch16，28 blocks）7.85 / 7.50 / 9.61 µs，BF16 慢 22.5%/28.2%；
+  - 三版精度 pass（合法索引 + BF16 排名）。
+- PMU：P5 BF16 MTE2 1.92→4.00 µs、Fixpipe 1.43→3.76 µs、
+  GM→L1 132→264 KB；Cube 仅 10–11%，decode 由搬运/Fixpipe 主导。
+- 结论：原接口差距主要来自调用绑定而非 kernel；PR33 融合单提交更快但
+  接口语义不同（只返回索引、BF16 排名），本轮不晋升，最优仍为
+  `p80_live_qresident`。
+- 证据：`runs/p81-develop/`、`ROUND_p81.md`

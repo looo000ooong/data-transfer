@@ -1,0 +1,10 @@
+PR33=7fbf0b36403fc56eb9c1998a8e1fb278a1820bd7
+ASCEND_RT_VISIBLE_DEVICES=4
+7a3e371a26ee0c596946fc3fdf9fb8bdd709539dd5012c6c82be13072d86131a  /home/w00933195/dt_push2/dsv41-indexer/runs/p80-develop/sources/p80_live_qresident.py
+2026-09-08T23:37:56+08:00 clang version 15.0.5 (clang-5c68a1cb1231 flang-5c68a1cb1231)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /home/CANN/9.2.0.weekly.20260909/cann-9.2.0/bin
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+/home/w00933195/tilelang/tilelang/__init__.py
+_NPUDeviceProperties(name='Ascend950PR_9579', total_memory=126208MB, cube_core_num=28, vector_core_num=56, uuid=cc08d80a-d200-0000-0000-00c6a2600000, L2_cache_size=128MB)

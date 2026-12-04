@@ -1,0 +1,13 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+2026-12-04 11:56:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 11:56:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P4", "variant": "fp8_native", "precision": "pass"}
+2026-12-04 11:56:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 11:56:16  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P4", "variant": "fp8_tile256", "precision": "pass"}
+2026-12-04 11:56:16  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 11:56:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P4", "variant": "bf16_tile256", "precision": "pass"}
+{"case": "P4", "variant": "fp8_native", "p50_us": 7.121695671230555, "p90_us": 14.030002057552338, "samples_us": [14.030002057552338, 7.024500519037247, 7.083616219460964, 7.3709990829229355, 7.131695747375488, 7.111695595085621], "calls_per_sample": 10}
+{"case": "P4", "variant": "fp8_tile256", "p50_us": 7.1055954322218895, "p90_us": 10.098190978169441, "samples_us": [9.864801540970802, 7.120589725673199, 6.979401223361492, 10.098190978169441, 6.994488649070263, 7.09060113877058], "calls_per_sample": 10}
+{"case": "P4", "variant": "bf16_tile256", "p50_us": 7.097155321389437, "p90_us": 8.988496847450733, "samples_us": [7.568299770355225, 7.142708636820316, 6.977398879826069, 8.988496847450733, 7.0194946601986885, 7.051602005958557], "calls_per_sample": 10}

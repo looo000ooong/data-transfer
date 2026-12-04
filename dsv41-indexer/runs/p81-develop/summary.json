@@ -1,0 +1,62 @@
+{
+  "round": "p81",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "libtilelang_sha256": "4efe0a635a67e74157f531d9b688965ef5d8d2214278ea518e5bdb1ccefa431f",
+  "device": "4",
+  "device_name": "Ascend950PR_9579",
+  "pr33": "7fbf0b36403fc56eb9c1998a8e1fb278a1820bd7",
+  "base": "p80_live_qresident",
+  "best": {"name": "p80_live_qresident", "source": "runs/p80-develop/sources/p80_live_qresident.py"},
+  "precision": {
+    "P4_public": {"correctness": "pass", "output_ownership": "pass", "live_lengths": "pass"},
+    "P5_public": {"correctness": "pass", "output_ownership": "pass", "live_lengths": "pass"},
+    "P4_pr33": {"fp8_native": "pass", "fp8_tile256": "pass", "bf16_tile256": "pass"},
+    "P5_pr33": {"fp8_native": "pass", "fp8_tile256": "pass", "bf16_tile256": "pass"}
+  },
+  "public_interface_us": {
+    "P4": {"public": 18.06729706004262, "prepared": 15.323975821956992, "cann": 16.484473599120975,
+           "prepared_vs_public_pct": -15.18, "cann_over_public": 0.9124, "cann_over_prepared": 1.0757},
+    "P5": {"public": 17.861026572063565, "prepared": 14.334224397316575, "cann": 16.343226889148355,
+           "prepared_vs_public_pct": -19.75, "cann_over_public": 0.9150, "cann_over_prepared": 1.1401}
+  },
+  "pr33_us": {
+    "P4": {"fp8_native": 7.121695671230555, "fp8_tile256": 7.1055954322218895, "bf16_tile256": 7.097155321389437},
+    "P5": {"fp8_native": 7.848744280636311, "fp8_tile256": 7.497251499444246, "bf16_tile256": 9.611889254301786,
+           "bf16_vs_fp8_native_pct": 22.46, "bf16_vs_fp8_tile256_pct": 28.21}
+  },
+  "pmu": {
+    "P4": {
+      "fp8_native": {"task_us": 4.022, "block_dim": 8, "mix_block_dim": 16,
+        "aic_us": 1.684242, "cube_us": 0.077576, "cube_ratio": 0.0461,
+        "fixpipe_us": 1.029091, "fixpipe_ratio": 0.6110,
+        "mte1_us": 0.127879, "mte2_us": 0.736364, "mte2_ratio": 0.4372,
+        "gm_to_l1_kb": 36.125},
+      "bf16_tile256": {"task_us": 4.655, "block_dim": 8, "mix_block_dim": 16,
+        "aic_us": 2.073939, "cube_us": 0.155152, "cube_ratio": 0.0748,
+        "fixpipe_us": 1.405455, "fixpipe_ratio": 0.6777,
+        "mte1_us": 0.205455, "mte2_us": 0.977576, "mte2_ratio": 0.4714,
+        "gm_to_l1_kb": 72.125}
+    },
+    "P5": {
+      "fp8_native": {"task_us": 7.610, "block_dim": 28, "mix_block_dim": 56,
+        "aic_us": 3.096364, "cube_us": 0.310303, "cube_ratio": 0.1002,
+        "fixpipe_us": 1.433333, "fixpipe_ratio": 0.4629,
+        "mte1_us": 0.385455, "mte2_us": 1.919394, "mte2_ratio": 0.6199,
+        "gm_to_l1_kb": 132.125},
+      "bf16_tile256": {"task_us": 10.243, "block_dim": 28, "mix_block_dim": 56,
+        "aic_us": 5.545455, "cube_us": 0.620606, "cube_ratio": 0.1119,
+        "fixpipe_us": 3.760000, "fixpipe_ratio": 0.6780,
+        "mte1_us": 0.920000, "mte2_us": 3.996970, "mte2_ratio": 0.7208,
+        "gm_to_l1_kb": 264.125}
+    }
+  },
+  "asc_sha256": {
+    "P4": {"fp8_native": "b26d52975f126be6177559b9a2d9ad75118b6bab083898802b4d0d99f1010f7c",
+           "fp8_tile256": "e4f757ac73fc16333f1238f4e6b5ee52fcadee37e761e62cf44643747486b339",
+           "bf16_tile256": "5845605cfc9f0bb2233a2bff96c21e44878640892d6cb99f7ce2e9066e9f5615"},
+    "P5": {"fp8_native": "d94ae2c5f4f42eb078a62e8fd3d9f6f196aa232bca4e71c7930b0d866b0bdcc9",
+           "fp8_tile256": "7c08f7364cfd373cc8dbb4ba57cacbde77758d505bcf400f9f87818f270becf5",
+           "bf16_tile256": "c64ba7cec32a165c28af2dccdfeb7cb14fd2279298aef37b7fd37d682c5ba9d0"}
+  }
+}
