@@ -1,0 +1,30 @@
+T.ascend_pipe_barrier("PIPE_ALL")
+for rnd in T.serial(half):
+    visible = (first_local + rnd + 1) // ratio
+    nvec = T.ceildiv(visible, 64)
+    a_ub = packed
+    oi_ub = T.alloc_shared((1, top), "int32")
+    ov_ub = T.alloc_shared((1, top), "float32")
+    if visible <= top:
+        with T.SimdVF():
+            full = T.simd.pset(32)
+            miss = T.simd.vdup(T.int32(-1), "int32", full)
+            ninf = T.simd.vdup(-T.infinity("float32"), "float32", full)
+            for c in T.serial(top // 64):
+                if c < nvec:
+                    ids = T.simd.vci(c * 64, "int32")
+                    keep = T.simd.vcmps(ids, visible, full, "lt")
+                    x = T.simd.vld(packed[rnd, c * 64], dist="NORM")
+                    T.simd.vsts(oi_ub[0, c * 64], T.simd.vsel(ids, miss, keep), full, "NORM_B32")
+                    T.simd.vsts(ov_ub[0, c * 64], T.simd.vsel(x, ninf, keep), full, "NORM_B32")
+                else:
+                    T.simd.vsts(oi_ub[0, c * 64], miss, full, "NORM_B32")
+                    T.simd.vsts(ov_ub[0, c * 64], ninf, full, "NORM_B32")
+    else:
+        key_ub = T.alloc_shared((keys,), "uint32")
+        lo_ub = T.alloc_shared((1,), "float32")
+        ngt_ub = T.alloc_shared((1,), "int32")
+        oif_ub = T.alloc_shared((top,), "float32")
+INSERT_EXACT_RANK
+    T.copy(oi_ub, OI[batch_id, local_group, sid, rnd, 0], l2_cache_ctrl=o_l2)
+    T.copy(ov_ub, OV[batch_id, local_group, sid, rnd, 0], l2_cache_ctrl=o_l2)

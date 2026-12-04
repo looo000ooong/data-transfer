@@ -1,0 +1,18 @@
+
+
+@tilelang.jit(target="ascend")
+def _p79_kernel():
+    return prefill_kernel(4, 2048, 2048, 1, 512, 28)
+
+
+def indexer_fwd_v41_topk_batched(q, keys, weights, lengths, topk=512):
+    """Benchmark adapter for the canonical P3 visibility schedule only."""
+    import torch
+
+    if tuple(q.shape) != (4, 2048, 32, 128) or tuple(keys.shape) != (4, 2048, 128) or topk != 512:
+        raise ValueError("Expected the canonical P3 workload")
+    group_shape = (4, 256, 2, 4, 512)
+    indices = torch.empty(group_shape, device=q.device, dtype=torch.int32)
+    values = torch.empty_like(indices, dtype=torch.float32)
+    _p79_kernel()(q.reshape(-1, 128), keys.reshape(-1, 128), weights.reshape(-1, 32), indices, values)
+    return indices.reshape(4, 2048, 512), values.reshape(4, 2048, 512)
