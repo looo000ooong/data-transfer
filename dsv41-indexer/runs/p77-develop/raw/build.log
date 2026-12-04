@@ -1,0 +1,10 @@
+date: 2026-12-04T08:37:31+00:00
+ASCEND_RT_VISIBLE_DEVICES=4
+device: Ascend950PR (A310-50-C00MM304A1), NPU 9579, health OK
+python: /home/w00933195/tileops-venv/bin/python
+tilelang: /home/w00933195/tilelang/tilelang/__init__.py
+tilelang HEAD: f31c019d7791c4d5c353ae34cc908ab1a7d7835c
+libtilelang.so sha256: 4efe0a635a67e74157f531d9b688965ef5d8d2214278ea518e5bdb1ccefa431f
+libtvm_compiler.so sha256: 466159c317bf9b0caab9847d43cefbc0799debbff96836d7cfbfefc1e0af7604
+P2 ASC sha256: 8c8fe50f765a2dfe5ab7d482ac265466133249162eddce4d56f6a0e3cb09ec1a (matches README)
+P3 ASC sha256: 9b98c3ca097f45074e8a2b0c7009863d5ed4d08afd633c31ea922eec663619f8 (matches README)

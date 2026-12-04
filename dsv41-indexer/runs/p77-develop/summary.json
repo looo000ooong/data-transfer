@@ -1,0 +1,33 @@
+{
+  "round": "p77",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "libtilelang_sha256": "4efe0a635a67e74157f531d9b688965ef5d8d2214278ea518e5bdb1ccefa431f",
+  "libtvm_compiler_sha256": "466159c317bf9b0caab9847d43cefbc0799debbff96836d7cfbfefc1e0af7604",
+  "device": "4",
+  "best": {
+    "name": "p70_p2_n256_stage3",
+    "source": "runs/p71-develop/sources/p70_p2_n256_stage3.py"
+  },
+  "candidate": "p77_signed_fallback",
+  "promoted": false,
+  "correctness": {
+    "p70_p2_n256_stage3": {"P3": "pass"},
+    "p77_signed_fallback": {"P3": "pass", "P2_signed": "pass", "P3_signed": "pass"}
+  },
+  "signed_cases": {
+    "P3": "all-negative, mixed-sign, all-zero, near-tie, variable length (1024/1025/513/2048/511) pass",
+    "P2": "same family pass",
+    "note": "per-row dispatch retains the p76 exact-selector fix"
+  },
+  "timing_us": {
+    "P3-a": {"base": 447.41, "candidate": 470.84, "cann": 372.64, "delta_pct": 5.2, "base_ratio": 1.201, "cand_ratio": 1.264},
+    "P3-b": {"base": 448.16, "candidate": 469.09, "cann": 375.29, "delta_pct": 4.7, "base_ratio": 1.194, "cand_ratio": 1.250}
+  },
+  "generated_code": {
+    "P2_asc_sha256": "8c8fe50f765a2dfe5ab7d482ac265466133249162eddce4d56f6a0e3cb09ec1a",
+    "P3_asc_sha256": "9b98c3ca097f45074e8a2b0c7009863d5ed4d08afd633c31ea922eec663619f8",
+    "matches_readme": true,
+    "features": "vcmin weight check, per-row branch, exact histogram"
+  }
+}

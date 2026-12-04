@@ -1,0 +1,4 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+2026-12-04 08:34:42  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 08:35:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+P3 signed, zero, near-tie and boundary rows passed

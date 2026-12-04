@@ -1,0 +1,16 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+{"label": "p77_signed_fallback", "source": "/tmp/indexer-p77.gRbxFo/sources/p77_signed_fallback.py", "sha256": "e5c523d8511b2d6a607d920300f090db16437beedfbd0e313b650515e6a0543b"}
+{"label": "p70_p2_n256_stage3", "source": "/tmp/indexer-p77.gRbxFo/sources/p70_p2_n256_stage3.py", "sha256": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "p77_signed_fallback", "correctness": "pass"}
+{"case": "P3", "variant": "p70_p2_n256_stage3", "correctness": "pass"}
+ninja: no work to do.
+{"case": "P3", "variant": "p77_signed_fallback", "p50_us": 469.0928035415709, "p90_us": 495.4867996275425, "samples_us": [495.4867996275425, 468.98010186851025, 468.5955122113228, 469.20550521463156, 468.600494787097, 469.6941003203392], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "p70_p2_n256_stage3", "p50_us": 448.1639130972326, "p90_us": 453.1804006546736, "samples_us": [448.7055819481611, 453.1804006546736, 447.21541926264763, 448.02071060985327, 446.2389973923564, 448.3071155846119], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "CANN", "p50_us": 375.2941032871604, "p90_us": 377.51689087599516, "samples_us": [377.51689087599516, 374.226993881166, 377.24850699305534, 368.81191190332174, 376.3612126931548, 369.2715894430876], "calls_per_sample": 10, "warmup": 3}
