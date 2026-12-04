@@ -402,3 +402,8 @@ p38 已筛出可提升的候选，但交付尚未更新。
 
 - [p86 回传](runs/p86-develop/RESULT.md) 新 UB 行距通过精度，两轮 p50 由 396.85/396.14 变为 397.63/397.24 µs，Fixpipe 活跃时间也略增。P3 保留 p80。
 - [p87 P3 FP32 阈值桶](todo/p87/README.md) 借鉴 PR33 分桶，只精排阈值桶里的原始 FP32 键。WSL 已核对 ASC，工作机测精度、两轮墙钟与 AIV Vec 汇总。
+
+## p87 回传与 p88 复用直方图计数
+
+- [p87 回传](runs/p87-develop/RESULT.md) P3 稳定快约 3%，两轮 p50 为 384.32/383.98 µs，距同轮 CANN 仍约 19–22 µs。结合 [Roofline 补充分析](runs/p87-develop/P3_ROOFLINE.md) 和用户仿真观察，下一轮优先减 AIV 选择工作量。
+- [p88 P3 直方图并列配额](todo/p88/README.md) 复用最后一轮 radix 的累计计数，移除输出前的整行计数扫描。对照 p80、p87、CANN，按工作机 ASC、精度和配对墙钟判断。
