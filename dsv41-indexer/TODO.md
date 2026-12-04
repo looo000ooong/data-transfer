@@ -367,3 +367,8 @@ p38 已筛出可提升的候选，但交付尚未更新。
 
 - [p79 结果](runs/p79-develop/RESULT.md) P3 精度两轮通过，p50 约 403 µs，比当前最优快 9.4%，追平同轮 CANN。候选只覆盖标准 P3。
 - [p80 接入 P2/P3](todo/p80/README.md) 使用调用者传入的实时 `lengths`，保留 FP32 排名与值。P2/P3 ASC 已经 WSL 核对，工作机先做动态与有符号精度，再测 P2/P3 并按结果跑八例回归。
+
+## p80 晋升与 p81 decode 待上板
+
+- [p80 结果](runs/p80-develop/RESULT.md) P2/P3 动态长度与有符号精度通过，分别提速约 15.3% / 10.8%，均领先同环 CANN。八例回归后晋升。
+- [p81 短 decode 与 PR33](todo/p81/README.md) 先测 P4/P5 的绑定收益与 PR33 单次提交诊断。WSL 已验证同槽位 FP8/BF16 ASC，P7 的同任务分片归并按需加测。
