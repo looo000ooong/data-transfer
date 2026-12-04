@@ -382,3 +382,8 @@ p38 已筛出可提升的候选，但交付尚未更新。
 
 - [p82 回传](runs/p82-develop/RESULT.md) P4 public 两轮降至 14.87/14.91 µs，较 p80 public 降约 26%，八例精度通过并晋升。P4 全量回归有一轮 CANN 为 12.43 µs，P3 回归 CANN 为 364.25 µs，两项在 p83 同卡复测。
 - [p83 P5 BF16 单提交](todo/p83/README.md) 用 28 个 mixed block 均分 score tile，保留 FP32 排名及分数。WSL 已检查 ASC，工作机先做 P5 精度和两轮配对计时，并复测 P3/P4。P5 达到晋升条件再跑八例。
+
+## p83 晋升与 p84 P3 归因
+
+- [p83 回传](runs/p83-develop/RESULT.md) P5 public 两轮 p50 降至 14.55/14.49 µs，较 p82 下降约 18.2%，p50/p90 均领先 CANN，八例精度通过并晋升。P4 领先复现，P3 两组配对仍落后约 9%。
+- [p84 P3 同卡归因](todo/p84/README.md) 固定同卡同构建，对照 p79 固定因果长度、p80 实时长度和 CANN，保留配对样本、工作机 ASC 与三组 `msprof op` 汇总，判定下一轮先改 score 交接还是精确选择。
