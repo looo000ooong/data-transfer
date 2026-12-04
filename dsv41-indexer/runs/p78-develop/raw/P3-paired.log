@@ -1,0 +1,12 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+[09:35:43] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+[09:35:43] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage dots uses a non-affine loop nest.
+2026-12-04 09:35:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 09:35:51  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"variant": "fp8", "sampled_precision": "pass"}
+[09:35:58] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+2026-12-04 09:35:51  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 09:36:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"variant": "bf16", "sampled_precision": "pass"}
+{"variant": "fp8", "p50_us": 145.24573925882578, "p90_us": 149.46600422263145, "samples_us": [149.46600422263145, 145.3199191018939, 144.875212572515, 145.05251310765743, 145.190698094666, 145.30078042298555], "calls_per_sample": 10}
+{"variant": "bf16", "p50_us": 197.79904978349805, "p90_us": 198.46560899168253, "samples_us": [198.32630641758442, 198.46560899168253, 197.66429904848337, 197.60220311582088, 197.57719710469246, 197.93380051851273], "calls_per_sample": 10}

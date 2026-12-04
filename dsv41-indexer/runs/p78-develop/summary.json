@@ -1,0 +1,37 @@
+{
+  "round": "p78",
+  "pr33": "7fbf0b36403fc56eb9c1998a8e1fb278a1820bd7",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "libtilelang_sha256": "4efe0a635a67e74157f531d9b688965ef5d8d2214278ea518e5bdb1ccefa431f",
+  "device": "4",
+  "device_name": "Ascend950PR_9579",
+  "cores": {"aic": 28, "aiv": 56},
+  "shape": {"B": 4, "S": 2048, "C": 2048, "R": 1, "TOP": 512},
+  "precision": {"fp8": "pass", "bf16": "pass"},
+  "timing_us": {
+    "fp8": {"p50": 145.24573925882578, "p90": 149.46600422263145,
+            "samples": [149.46600422263145, 145.3199191018939, 144.875212572515, 145.05251310765743, 145.190698094666, 145.30078042298555]},
+    "bf16": {"p50": 197.79904978349805, "p90": 198.46560899168253,
+             "samples": [198.32630641758442, 198.46560899168253, 197.66429904848337, 197.60220311582088, 197.57719710469246, 197.93380051851273]},
+    "speedup_bf16_over_fp8": 1.362
+  },
+  "pmu_task_us": {"fp8": 148.494003, "bf16": 204.080994},
+  "pmu": {
+    "fp8": {"cube_us": 90.608482, "cube_ratio": 0.6272, "fixpipe_us": 128.075760,
+            "fixpipe_ratio": 0.8866, "mte2_us": 138.328491, "mte2_ratio": 0.9576,
+            "mte1_us": 20.228485, "gm_to_l1_kb": 5568.125},
+    "bf16": {"cube_us": 181.216965, "cube_ratio": 0.9023, "fixpipe_us": 199.558182,
+             "fixpipe_ratio": 0.9936, "mte2_us": 190.443024, "mte2_ratio": 0.9483,
+             "mte1_us": 37.050911, "gm_to_l1_kb": 11136.125}
+  },
+  "asc": {
+    "fp8": {"sha256": "c97f6a0cbaa3c58da811fec62e108efeba1b7595c968200f37041154de1e10cb", "bytes": 126080},
+    "bf16": {"sha256": "01e5b3453123e1b879f48bd050b6eea44475bab697c39565f5dfff3016e1175f", "bytes": 119776}
+  },
+  "best": {
+    "name": "p70_p2_n256_stage3",
+    "source": "runs/p71-develop/sources/p70_p2_n256_stage3.py",
+    "note": "p78 is a diagnostic on PR33's topology and interface; no candidate is promoted"
+  }
+}
