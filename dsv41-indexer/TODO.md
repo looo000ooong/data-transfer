@@ -372,3 +372,8 @@ p38 已筛出可提升的候选，但交付尚未更新。
 
 - [p80 结果](runs/p80-develop/RESULT.md) P2/P3 动态长度与有符号精度通过，分别提速约 15.3% / 10.8%，均领先同环 CANN。八例回归后晋升。
 - [p81 短 decode 与 PR33](todo/p81/README.md) 先测 P4/P5 的绑定收益与 PR33 单次提交诊断。WSL 已验证同槽位 FP8/BF16 ASC，P7 的同任务分片归并按需加测。
+
+## p81 回传与 p82 单提交 P4 待上板
+
+- [p81 回传](runs/p81-develop/RESULT.md) P4/P5 提前绑定 p50 15.32/14.33 µs，低于同轮 CANN 16.48/16.34 µs。PR33 的 P4 同布局 BF16/FP8 都约 7.1 µs，完整接口的当前基线为 `p80_live_qresident`。
+- [p82 单提交 BF16 P4](todo/p82/README.md) 保留 FP32 排名和分数输出。WSL 已核对生成的 ASC，先做 P4 两轮精度和配对计时，晋升前走 P1–P8 回归。
