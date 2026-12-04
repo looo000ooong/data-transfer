@@ -387,3 +387,8 @@ p38 已筛出可提升的候选，但交付尚未更新。
 
 - [p83 回传](runs/p83-develop/RESULT.md) P5 public 两轮 p50 降至 14.55/14.49 µs，较 p82 下降约 18.2%，p50/p90 均领先 CANN，八例精度通过并晋升。P4 领先复现，P3 两组配对仍落后约 9%。
 - [p84 P3 同卡归因](todo/p84/README.md) 固定同卡同构建，对照 p79 固定因果长度、p80 实时长度和 CANN，保留配对样本、工作机 ASC 与三组 `msprof op` 汇总，判定下一轮先改 score 交接还是精确选择。
+
+## p84 回传与 p85 Fixpipe 交接验证
+
+- [p84 回传](runs/p84-develop/RESULT.md) p80 实时长度比 p79 固定长度快约 1%，P3 仍比 CANN 慢约 9%。此次最大的设备结构差异是 Fixpipe，按 28 个 AIC 的中位数约 230/121 µs，活跃带宽约 165/314 GB/s。
+- [p85 P3 加宽 FP32 交接](todo/p85/README.md) 实测 N256 单槽，并用 N128 单槽拆分加宽与缓冲槽变化。已在 WSL 核对 ASC，工作机跑两轮 P3、精度边界和少量 `msprof op` 汇总。
