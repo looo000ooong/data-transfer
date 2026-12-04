@@ -71,3 +71,10 @@
 - `raw/pmu-*/` 的 `OpBasicInfo.csv`、`PipeUtilization.csv`、`Memory.csv`
   与 `pmu-*.log`
 - `sources/p87_bucket32.py`
+
+## 补充分析
+
+- P3 的 Roofline / MFU / BWU 判读见 `P3_ROOFLINE.md`：Cube MFU
+  45.2%（wall）/ 94.3%（active），HBM BWU 60.0%，AI 177.8 FLOP/B；
+  瓶颈是 GEMM 之后的 Fixpipe 交接与 AIV 选择流水，不是 Cube 计算或
+  HBM 带宽。
