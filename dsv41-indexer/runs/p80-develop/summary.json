@@ -1,0 +1,66 @@
+{
+  "round": "p80",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "libtilelang_sha256": "4efe0a635a67e74157f531d9b688965ef5d8d2214278ea518e5bdb1ccefa431f",
+  "device": "4/5/6/7",
+  "device_name": "Ascend950PR_9579",
+  "candidate": "p80_live_qresident",
+  "promoted": true,
+  "best": {
+    "name": "p80_live_qresident",
+    "source": "runs/p80-develop/sources/p80_live_qresident.py",
+    "guarded_shapes": "(1,4096) and (4,2048), n=2048, topk=512, apply_mask, offset=0; other shapes fall back to _split_batch"
+  },
+  "precision": {
+    "P2_edge": "pass", "P2_signed": "pass", "P2_validate": "pass",
+    "P3_edge": "pass", "P3_signed": "pass", "P3_validate": "pass",
+    "P1": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass"
+  },
+  "asc": {
+    "P2": {"sha256": "9fc381aecead970261c9243cfc4fd9d07bc93a00c3804c447157f3d89ee1eda8"},
+    "P3": {"sha256": "9a6dc48e13811209dcbf3c9f1469344a10ea2ee38782a9208281cd1bf0d74bdb"}
+  },
+  "timing_us": {
+    "P2": {
+      "a": {"base": 240.5961975455284, "p76": 260.5671063065529, "candidate": 203.53164291009307, "cann": 219.97425938025117},
+      "b": {"base": 240.3303049504757, "p76": 260.29220316559076, "candidate": 203.75150488689542, "cann": 220.09743843227625},
+      "candidate_vs_base_pct": [-15.41, -15.22],
+      "cann_over_candidate": [1.0808, 1.0802]
+    },
+    "P3": {
+      "a": {"base": 446.76074758172035, "p79": 401.70219726860523, "candidate": 398.7167379818857, "cann": 402.5299451313913},
+      "b": {"base": 447.21694430336356, "p79": 402.2965906187892, "candidate": 398.32915645092726, "cann": 402.2810608148575},
+      "candidate_vs_base_pct": [-10.75, -10.93],
+      "candidate_vs_p79_pct": [-0.74, -0.99],
+      "cann_over_candidate": [1.0096, 1.0099]
+    },
+    "unchanged_paths": {
+      "P1": {"forward": [15.584, 16.259], "reversed": [16.048, 16.749]},
+      "P4": {"forward": [20.441, 20.985], "reversed": [19.859, 20.637]},
+      "P5": {"forward": [18.974, 19.588], "reversed": [18.736, 19.270]},
+      "P6": {"forward": [19.609, 20.050], "reversed": [19.378, 19.639]},
+      "P7": {"forward": [19.373, 19.519]},
+      "P8": {"forward": [19.380, 19.690]},
+      "note": "base,candidate; reversed order shows the forward +2-4% is measurement order bias, paths are identical"
+    }
+  },
+  "pmu": {
+    "P2": {
+      "p80_live_qresident": {"task_us": 203.592, "cube_us": 96.815, "cube_ratio": 0.4837,
+        "fixpipe_us": 111.527, "fixpipe_ratio": 0.5572, "mte1_us": 19.831, "mte1_ratio": 0.0991,
+        "mte2_us": 86.638, "mte2_ratio": 0.4329, "gm_to_l1_kb": 6210.625},
+      "p70_p2_n256_stage3": {"task_us": 244.007, "cube_us": 105.503, "cube_ratio": 0.4455,
+        "fixpipe_us": 78.721, "fixpipe_ratio": 0.3324, "mte1_us": 92.018, "mte1_ratio": 0.3885,
+        "mte2_us": 103.518, "mte2_ratio": 0.4371, "gm_to_l1_kb": 12098.5}
+    },
+    "P3": {
+      "p80_live_qresident": {"task_us": 403.006, "cube_us": 193.629, "cube_ratio": 0.4853,
+        "fixpipe_us": 231.605, "fixpipe_ratio": 0.5804, "mte1_us": 41.683, "mte1_ratio": 0.1045,
+        "mte2_us": 210.719, "mte2_ratio": 0.5281, "gm_to_l1_kb": 12356.875},
+      "p70_p2_n256_stage3": {"task_us": 457.788, "cube_us": 209.765, "cube_ratio": 0.4635,
+        "fixpipe_us": 155.582, "fixpipe_ratio": 0.3438, "mte1_us": 184.158, "mte1_ratio": 0.4070,
+        "mte2_us": 223.974, "mte2_ratio": 0.4949, "gm_to_l1_kb": 24004.75}
+    }
+  }
+}

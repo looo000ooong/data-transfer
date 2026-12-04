@@ -1,0 +1,14 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+{"label": "p80_live_qresident", "source": "/tmp/p80-out/sources/p80_live_qresident.py", "sha256": "7a3e371a26ee0c596946fc3fdf9fb8bdd709539dd5012c6c82be13072d86131a"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+[10:57:29] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+2026-12-04 10:57:22  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 10:57:33  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "p80_live_qresident", "test": "initial", "correctness": "pass"}
+{"case": "P2", "variant": "p80_live_qresident", "test": "in_place_update", "correctness": "pass"}

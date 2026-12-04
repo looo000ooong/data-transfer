@@ -1,0 +1,22 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+{"label": "p70_p2_n256_stage3", "source": "/tmp/p80-out/sources/p70_p2_n256_stage3.py", "sha256": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232"}
+{"label": "p79_bf16_qresident", "source": "/tmp/p80-out/sources/p79_bf16_qresident.py", "sha256": "b67fc4a91db740e22cdeda723758ed78d2419f2e763f3373784545d609cc6b2e"}
+{"label": "p80_live_qresident", "source": "/tmp/p80-out/sources/p80_live_qresident.py", "sha256": "7a3e371a26ee0c596946fc3fdf9fb8bdd709539dd5012c6c82be13072d86131a"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "p70_p2_n256_stage3", "correctness": "pass"}
+{"case": "P3", "variant": "p79_bf16_qresident", "correctness": "pass"}
+[11:05:37] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+2026-12-04 11:05:30  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 11:05:43  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p80_live_qresident", "correctness": "pass"}
+ninja: no work to do.
+{"case": "P3", "variant": "p70_p2_n256_stage3", "p50_us": 447.21694430336356, "p90_us": 469.85738445073366, "samples_us": [469.85738445073366, 447.73120898753405, 444.77980118244886, 446.7837978154421, 445.45079581439495, 447.65009079128504], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "p79_bf16_qresident", "p50_us": 402.2965906187892, "p90_us": 404.5285051688552, "samples_us": [404.5285051688552, 402.3791989311576, 402.3090936243534, 401.9406158477068, 402.284087613225, 401.80140640586615], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "p80_live_qresident", "p50_us": 398.32915645092726, "p90_us": 401.21038910001516, "samples_us": [398.19590747356415, 399.6852086856961, 396.6385964304209, 398.46240542829037, 396.94809820502996, 401.21038910001516], "calls_per_sample": 10, "warmup": 3}
+{"case": "P3", "variant": "CANN", "p50_us": 402.2810608148575, "p90_us": 404.6706948429346, "samples_us": [404.6706948429346, 400.3831883892417, 403.1183896586299, 400.9561147540808, 402.81680412590504, 401.74531750380993], "calls_per_sample": 10, "warmup": 3}

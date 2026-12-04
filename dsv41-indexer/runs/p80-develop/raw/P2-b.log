@@ -1,0 +1,26 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+{"label": "p70_p2_n256_stage3", "source": "/tmp/p80-out/sources/p70_p2_n256_stage3.py", "sha256": "cf928462d0d593729d27be9079e433a728ea861820d8a725f317d2856071a232"}
+{"label": "p76_exact_radix", "source": "/tmp/p80-out/sources/p76_exact_radix.py", "sha256": "d7d3c44e565d9e5f71ae3d3caf3f4ca7250014e8916969a4cb4b05c58e6a6b99"}
+{"label": "p80_live_qresident", "source": "/tmp/p80-out/sources/p80_live_qresident.py", "sha256": "7a3e371a26ee0c596946fc3fdf9fb8bdd709539dd5012c6c82be13072d86131a"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-04 11:02:02  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 11:02:33  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "p70_p2_n256_stage3", "correctness": "pass"}
+2026-12-04 11:02:33  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 11:02:49  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "p76_exact_radix", "correctness": "pass"}
+[11:02:56] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+2026-12-04 11:02:49  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 11:03:00  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P2", "variant": "p80_live_qresident", "correctness": "pass"}
+ninja: no work to do.
+{"case": "P2", "variant": "p70_p2_n256_stage3", "p50_us": 240.3303049504757, "p90_us": 264.88208677619696, "samples_us": [264.88208677619696, 240.5826933681965, 239.6723022684455, 240.17700925469398, 240.4836006462574, 240.00180419534445], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "p76_exact_radix", "p50_us": 260.29220316559076, "p90_us": 260.826013982296, "samples_us": [260.5266170576215, 260.6938825920224, 259.0973861515522, 260.826013982296, 258.71589314192533, 260.05778927356005], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "p80_live_qresident", "p50_us": 203.75150488689542, "p90_us": 205.7545119896531, "samples_us": [205.7545119896531, 204.49860021471977, 203.72350700199604, 203.66129465401173, 203.5411074757576, 203.7795027717948], "calls_per_sample": 10, "warmup": 3}
+{"case": "P2", "variant": "CANN", "p50_us": 220.09743843227625, "p90_us": 224.1099951788783, "samples_us": [224.1099951788783, 218.58369000256062, 221.61118686199188, 218.57970859855413, 222.10688330233097, 218.39139517396688], "calls_per_sample": 10, "warmup": 3}
