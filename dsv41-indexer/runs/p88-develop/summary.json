@@ -1,0 +1,65 @@
+{
+  "round": "p88",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "device": "5/7",
+  "device_name": "Ascend950PR_9579",
+  "variants": ["p80", "p87", "p88_hist_quota", "cann"],
+  "guidance_fixes": [
+    "bins vci dtype int16 -> int32 (vcadd widens int16 to int32, vcmp_eq type conflict)",
+    "quota C must be min{cum | cum > rank}, not max{cum | cum <= rank}"
+  ],
+  "precision": {
+    "p88_hist_quota": {
+      "initial": "pass",
+      "in_place_update": "pass",
+      "signed": "pass",
+      "cpu_bucket_reference": "pass",
+      "device_large_bucket": "pass"
+    }
+  },
+  "asc_sha256": {
+    "p87": "5dfad67a4efcad37cdca286e71499464cee447a178a22be14eea6985a2ccc1e2",
+    "p88_hist_quota": "6cde696c56f220c49f7c638ee220c957c1e508983b334e4ca7a4e239a65933f7"
+  },
+  "source_sha256": {
+    "p88_hist_quota": "d3d6cafa8f1ba18e8af15f56808e1fe08581192389cb88c4742f7c3243974666"
+  },
+  "timing_us": {
+    "a": {
+      "p80": {"p50": 396.01470343768597, "p90": 396.65965596213937},
+      "p87": {"p50": 384.05650411732495, "p90": 384.6065956167877},
+      "p88_hist_quota": {"p50": 375.05750078707933, "p90": 375.84544625133276},
+      "cann_hot": {"p50": 404.62457691319287, "p90": 405.3481505252421}
+    },
+    "b": {
+      "p80": {"p50": 396.2410206440836, "p90": 396.45684882998466},
+      "p87": {"p50": 383.6183459497988, "p90": 383.80289915949106},
+      "p88_hist_quota": {"p50": 374.38327562995255, "p90": 375.14439318329096},
+      "cann_hot": {"p50": 403.9693740196526, "p90": 405.40024638175964}
+    },
+    "c": {
+      "p80": {"p50": 395.7412496674806, "p90": 396.71575650572777},
+      "p87": {"p50": 383.96784802898765, "p90": 384.36470786109567},
+      "p88_hist_quota": {"p50": 374.5109250303358, "p90": 375.8274484425783},
+      "cann_hot": {"p50": 405.0765244755894, "p90": 407.72875072434545}
+    },
+    "cann_cold_probe": {"p50": [362.81, 362.86, 362.68]},
+    "p88_vs_p87_pct": [-2.34, -2.41, -2.46],
+    "p88_vs_p80_pct": [-5.29, -5.52, -5.36],
+    "cold_cann_over_p88": 0.9688
+  },
+  "pmu": {
+    "p87": {"task_us": 388.260986, "cube_us": 192.89, "fixpipe_us": 246.32,
+            "mte1_us": 40.91, "mte2_us": 214.81, "aiv_vec_us": 266.22,
+            "aiv_task_us": 384.69, "gm_to_l1_kb": 12356.875},
+    "p88_hist_quota": {"task_us": 378.532013, "cube_us": 192.89, "fixpipe_us": 246.72,
+            "mte1_us": 40.57, "mte2_us": 216.45, "aiv_vec_us": 258.49,
+            "aiv_task_us": 375.04, "gm_to_l1_kb": 12356.875},
+    "cann": {"kernel": "LightningIndexerV2_..._mix_aic", "task_us": 417.076996,
+            "cube_us": 192.82, "fixpipe_us": 120.44,
+            "mte1_us": 140.58, "mte2_us": 212.92, "aiv_vec_us": 223.87,
+            "aiv_task_us": 414.35, "gm_to_l1_kb": 26080.625}
+  },
+  "conclusion": "Histogram quota removes the x>lo scan: 2.34-2.46% faster than p87 and 5.3-5.5% faster than p80, with AIV Vec 266.2->258.5 us. Cold CANN is 362.8 us, so p88 is still ~3.2% behind. No promotion."
+}

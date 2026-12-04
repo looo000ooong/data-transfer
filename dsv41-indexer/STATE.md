@@ -676,3 +676,22 @@
 - ASC sha 与 README 一致：`5dfad67a…`。
 - **不晋升**：收益来自选择阶段，但未同时领先 CANN；当前最优仍为 P5
   `p83_decode.py`、P4 `p82_decode.py`、其余 `p80_live_qresident.py`。
+
+## p88 追加
+
+- 干净构建 `f31c019d`（dev root），设备 5/7，P3 标准因果输入。候选
+  `p88_hist_quota`：用最后一轮 radix 直方图的阈值 bin 累计计数 `C`
+  直接算并列配额 `C - rank`，省掉阈值后数 `x > lo` 的整行扫描。
+- **指导脚本修正**：`bins` 的 `vci` 需用 int32（`vcadd` 对 int16 加宽）；
+  配额 `C` 应取 `min{cum | cum > rank}`，不是 `max{cum | cum <= rank}`。
+- **精度全过**：标准、原地更新、有符号/全零/近并列/边界、CPU 桶参考、
+  设备端大桶与跨桶选取。
+- **比 p87 快约 2.4%，比 p80 快约 5.4%**：p88 375.06/374.38/374.51 µs，
+  p87 384.06/383.62/383.97，p80 396.01/396.24/395.74。
+- **仍慢于冷态 CANN**：独立进程 CANN 362.81/362.86/362.68 µs，p88
+  落后约 3.2%；配对轮 CANN 404–405 µs 为热态，不作晋升依据。
+- PMU：AIV Vec 266.22→258.49 µs（−7.7），task 388.26→378.53；
+  Fixpipe 246.32→246.72，Cube/MTE2/GM→L1 不变。
+- ASC sha：p87 `5dfad67a…`，p88 `6cde696c…`。
+- **不晋升**：当前最优仍为 P5 `p83_decode.py`、P4 `p82_decode.py`、
+  其余 `p80_live_qresident.py`。
