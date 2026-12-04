@@ -1,0 +1,16 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-04 14:08:52  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 14:08:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P1", "variant": "p80_public", "correctness": "pass"}
+{"case": "P1", "variant": "p82_fused", "correctness": "pass"}
+ninja: no work to do.
+{"case": "P1", "variant": "p80_public", "p50_us": 15.039544086903334, "p90_us": 15.19880024716258, "samples_us": [25.83019668236375, 15.026051551103592, 15.144702047109604, 15.076098497956991, 15.042547602206469, 15.19880024716258, 14.929857570677996, 15.186250675469637, 15.036540571600199, 15.085143968462944, 14.932348858565092, 14.966446906328201, 14.903349801898003, 14.944898430258036, 14.98545752838254, 15.059055294841528], "calls_per_sample": 20, "warmup": 8}
+{"case": "P1", "variant": "p82_fused", "p50_us": 15.216576866805553, "p90_us": 15.45570557937026, "samples_us": [15.33749746158719, 16.410101670771837, 15.190301928669214, 15.45570557937026, 15.09515568614006, 15.264900866895914, 14.970405027270317, 15.309453010559082, 14.966458547860384, 15.242851804941893, 15.087146311998367, 15.293457545340061, 15.047600027173758, 15.302945394068956, 15.154702123254538, 15.175750013440847], "calls_per_sample": 20, "warmup": 8}
+{"case": "P1", "variant": "cann", "p50_us": 19.53102764673531, "p90_us": 20.949402824044228, "samples_us": [21.55834808945656, 19.939907360821962, 20.465196575969458, 19.55030020326376, 20.52874770015478, 20.333006978034973, 20.949402824044228, 19.403058104217052, 19.92490142583847, 19.29239369928837, 19.452651031315327, 19.14920285344124, 19.51175509020686, 19.32550221681595, 19.41609662026167, 18.9809943549335], "calls_per_sample": 20, "warmup": 8}

@@ -1,0 +1,14 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P7", "variant": "p80_public", "correctness": "pass"}
+{"case": "P7", "variant": "p82_fused", "correctness": "pass"}
+ninja: no work to do.
+{"case": "P7", "variant": "p80_public", "p50_us": 18.441153224557638, "p90_us": 18.748606089502573, "samples_us": [29.40259873867035, 18.560292664915323, 18.627452664077282, 18.37654272094369, 18.616393208503723, 18.26585503295064, 18.480198923498392, 18.748606089502573, 18.412608187645674, 18.60440243035555, 18.469698261469603, 18.276390619575977, 18.346495926380157, 18.244353123009205, 18.353003542870283, 18.282898236066103], "calls_per_sample": 20, "warmup": 8}
+{"case": "P7", "variant": "p82_fused", "p50_us": 18.741103122010827, "p90_us": 19.17924964800477, "samples_us": [19.17924964800477, 19.42409435287118, 18.52730056270957, 18.75815214589238, 18.317950889468193, 18.858746625483036, 18.54680012911558, 18.99594208225608, 18.516252748668194, 18.733099568635225, 18.56585731729865, 18.76414753496647, 18.45814986154437, 18.77314643934369, 18.6574412509799, 18.74910667538643], "calls_per_sample": 20, "warmup": 8}
+{"case": "P7", "variant": "cann", "p50_us": 18.612929852679372, "p90_us": 19.151705782860518, "samples_us": [19.151705782860518, 18.35200237110257, 18.662505317479372, 18.520758021622896, 18.21230398491025, 18.145248759537935, 18.98794434964657, 18.748093862086535, 18.855242524296045, 18.077599816024303, 19.076606258749962, 18.78865296021104, 18.49320251494646, 17.937400843948126, 19.311439245939255, 18.56335438787937], "calls_per_sample": 20, "warmup": 8}

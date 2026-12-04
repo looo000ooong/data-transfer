@@ -1,0 +1,22 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-04 14:06:46  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 14:06:52  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-04 14:06:52  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 14:07:03  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P4", "variant": "p80_public", "correctness": "pass"}
+2026-12-04 14:07:03  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-04 14:07:08  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P4", "variant": "p82_fused", "correctness": "pass"}
+{"case": "P4", "correctness": "pass", "live_lengths": "pass", "output_ownership": "pass", "signed": "pass", "ties": "pass", "bf16_collision": "pass"}
+ninja: no work to do.
+{"case": "P4", "variant": "p80_public", "p50_us": 19.982451340183616, "p90_us": 20.773650612682104, "samples_us": [31.09709359705448, 20.346057135611773, 20.773650612682104, 19.89679876714945, 19.913900177925825, 20.066043362021446, 19.977951887995005, 19.97145591303706, 20.463205873966217, 20.073598716408014, 19.929895643144846, 20.180747378617525, 19.957392942160368, 19.986950792372227, 19.91185126826167, 19.872805569320917], "calls_per_sample": 20, "warmup": 8}
+{"case": "P4", "variant": "p82_fused", "p50_us": 14.871300663799047, "p90_us": 15.388056635856628, "samples_us": [16.196246724575758, 15.388056635856628, 14.814198948442936, 14.868297148495913, 14.919356908649206, 14.946400187909603, 14.796154573559761, 14.984002336859703, 14.83625965192914, 14.914397615939379, 14.808191917836666, 14.874304179102182, 14.758098404854536, 14.852744061499834, 15.179242473095655, 14.847808051854372], "calls_per_sample": 20, "warmup": 8}
+{"case": "P4", "variant": "p80_prepared", "p50_us": 14.162220759317279, "p90_us": 14.532753266394138, "samples_us": [14.377105981111526, 14.793651644140482, 14.114158693701029, 14.505756553262472, 13.984448742121458, 14.532753266394138, 13.971957378089428, 14.224799815565348, 13.967393897473812, 14.15569568052888, 13.978942297399044, 14.50574491173029, 13.956951443105936, 14.231353998184204, 13.943901285529137, 14.168745838105679], "calls_per_sample": 20, "warmup": 8}
+{"case": "P4", "variant": "cann", "p50_us": 16.56432286836207, "p90_us": 17.362996004521847, "samples_us": [17.17174891382456, 16.193254850804806, 16.30745828151703, 16.515247989445925, 16.88429620116949, 17.719052266329527, 17.362996004521847, 15.99449897184968, 16.72005746513605, 15.993998385965824, 16.613397747278214, 15.981949400156736, 16.69300254434347, 16.169250011444092, 16.989000141620636, 16.195746138691902], "calls_per_sample": 20, "warmup": 8}

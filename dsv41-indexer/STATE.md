@@ -564,3 +564,22 @@
   Cube 仅占 10–11%，decode 由搬运/Fixpipe 主导。
 - **不晋升**：PR33 只返回索引、按 BF16 排名，与 p80 的 FP32 分数接口不同。
   当前最优仍为 `p80_live_qresident`。
+
+## p82 追加
+
+- 干净构建 `f31c019d`（dev root），设备 4/5/6，基线 `p80_live_qresident`。
+  候选 `p82_decode.py`：P4 单次 mixed launch 完成 BF16 score + 精确 FP32
+  top-k，8 block × 256 keys，两路 AIV 写 8 KiB workspace，跨核同步后由
+  block0/AIV0 做有符号 FP32 radix 选择。
+- ASC 检查通过，SHA256 `d6fbe0c0…98bcba` 与 README 一致。
+- **P4 public 提速 25.6%**：19.98/20.08 → **14.87/14.91 µs**；同环 CANN
+  16.56/17.04，CANN/ours **1.114/1.143**。
+- **仍慢于 prepared 约 5%**：p80_prepared 14.16/14.13 µs；若调用方可复用
+  输入存储，prepared 仍是 P4 最快路径。
+- 精度全过：独立参考、live lengths 0/1/63/64/65/511/512/513/2047/2048、
+  有符号、全等分数、BF16 舍入碰撞、输出持有。
+- 八例回归全过：P1–P8 correctness 均 pass；非 P4 委托 p80，差异 <2%。
+- **晋升：P4 公共入口改用 `p82_decode.py`**
+  （`runs/p82-develop/sources/p82_decode.py`，依赖
+  `runs/p80-develop/sources/p80_live_qresident.py`）；其余形状仍走
+  `p80_live_qresident`。

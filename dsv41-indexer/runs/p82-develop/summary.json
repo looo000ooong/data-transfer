@@ -1,0 +1,44 @@
+{
+  "round": "p82",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "device": "4/5/6",
+  "device_name": "Ascend950PR_9579",
+  "candidate": "p82_decode.py",
+  "promoted": true,
+  "best": {
+    "name": "p82_decode (P4) + p80_live_qresident (other shapes)",
+    "source": "runs/p82-develop/sources/p82_decode.py",
+    "depends_on": "runs/p80-develop/sources/p80_live_qresident.py",
+    "note": "p82 takes over P4 public entry; everything else delegates to p80. p80_prepared is still ~5% faster than the fused public path when the caller can reuse input buffers."
+  },
+  "precision": {
+    "P4": {"correctness": "pass", "live_lengths": "pass", "output_ownership": "pass",
+           "signed": "pass", "ties": "pass", "bf16_collision": "pass"},
+    "P1": "pass", "P2": "pass", "P3": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass"
+  },
+  "asc": {"P4": {"sha256": "d6fbe0c0dd3ad2b0b4761933acf6f28d8af2b00bd300938e99f407522998bcba"}},
+  "asc_audit": "pass: 2 scratch stores, 1 load, 2 arrive, 2 wait; stores<arrives, waits<loads, arrives<waits",
+  "timing_us": {
+    "P4": {
+      "a": {"p80_public": 19.982451340183616, "p82_fused": 14.871300663799047,
+            "p80_prepared": 14.162220759317279, "cann": 16.56432286836207},
+      "b": {"p80_public": 20.079349633306265, "p82_fused": 14.905346324667335,
+            "p80_prepared": 14.130648924037814, "cann": 17.037824727594852},
+      "fused_vs_public_pct": [-25.58, -25.77],
+      "fused_vs_prepared_pct": [5.01, 5.48],
+      "cann_over_fused": [1.1139, 1.1431],
+      "cann_over_prepared": [1.1697, 1.2057]
+    },
+    "full_regression": {
+      "P1": {"p80_public": 15.0395, "p82_fused": 15.2166, "cann": 19.5310},
+      "P2": {"p80_public": 202.0439, "p82_fused": 202.6203, "cann": 217.7920},
+      "P3": {"p80_public": 395.8960, "p82_fused": 396.3660, "cann": 364.2536},
+      "P5": {"p80_public": 18.0994, "p82_fused": 18.3109, "cann": 16.8332},
+      "P6": {"p80_public": 18.4306, "p82_fused": 18.6895, "cann": 18.4927},
+      "P7": {"p80_public": 18.4412, "p82_fused": 18.7411, "cann": 18.6129},
+      "P8": {"p80_public": 18.4193, "p82_fused": 18.7160, "cann": 18.6527},
+      "note": "P1/P2/P3/P5-P8 delegate to p80; differences under 2% are measurement noise"
+    }
+  }
+}

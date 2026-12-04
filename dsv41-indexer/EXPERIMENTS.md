@@ -973,3 +973,23 @@
   接口语义不同（只返回索引、BF16 排名），本轮不晋升，最优仍为
   `p80_live_qresident`。
 - 证据：`runs/p81-develop/`、`ROUND_p81.md`
+
+## E57（p82，P4 BF16 单提交融合）
+
+- 来源：`todo/p82/README.md`；干净构建 `f31c019d`（`PYTHONPATH` dev root），
+  设备 4/5/6，基线 `p80_live_qresident`。
+- 候选 `p82_decode.py`：P4（1 行、2048 keys、top-512）单次 mixed launch
+  完成 BF16 score + 精确 FP32 top-k；8 block × 256 keys，两路 AIV 写
+  8 KiB workspace，跨核同步后 block0/AIV0 做有符号 FP32 radix 选择。
+- ASC 检查通过：2 写/1 读/2 arrive/2 wait，顺序正确；SHA
+  `d6fbe0c0…98bcba` 与 README 一致。
+- 计时 p50：P4 public 19.98/20.08 → fused **14.87/14.91 µs**
+  （−25.6%）；CANN 16.56/17.04，CANN/ours 1.114/1.143；
+  p80_prepared 14.16/14.13（仍快约 5%）。
+- 精度全过：独立参考、live lengths 0/1/63/64/65/511/512/513/2047/2048、
+  有符号、全等分数、BF16 舍入碰撞、输出持有。
+- 八例回归全过；非 P4 委托 p80，差异 <2%。
+- 结论：单提交把 P4 两次 launch 合成一次，公开入口反超 CANN；prepared
+  仍最快但需调用方复用输入。**晋升 P4 公共入口为 `p82_decode.py`**，
+  其余形状仍 `p80_live_qresident`。
+- 证据：`runs/p82-develop/`、`ROUND_p82.md`

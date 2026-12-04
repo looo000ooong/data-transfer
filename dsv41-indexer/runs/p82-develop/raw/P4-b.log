@@ -1,0 +1,16 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P4", "variant": "p80_public", "correctness": "pass"}
+{"case": "P4", "variant": "p82_fused", "correctness": "pass"}
+{"case": "P4", "correctness": "pass", "live_lengths": "pass", "output_ownership": "pass", "signed": "pass", "ties": "pass", "bf16_collision": "pass"}
+ninja: no work to do.
+{"case": "P4", "variant": "cann", "p50_us": 17.037824727594852, "p90_us": 17.591402865946293, "samples_us": [18.93785083666444, 17.591402865946293, 16.986997798085213, 16.917893663048744, 16.626401338726282, 17.522741109132767, 16.93590311333537, 17.376558389514685, 16.6209414601326, 17.088651657104492, 16.572349704802036, 17.128640320152044, 16.602897085249424, 17.152202781289816, 16.55680825933814, 17.227802891284227], "calls_per_sample": 20, "warmup": 8}
+{"case": "P4", "variant": "p80_prepared", "p50_us": 14.130648924037814, "p90_us": 14.368060510605574, "samples_us": [14.852243475615978, 14.037557411938906, 14.368060510605574, 14.018500223755836, 14.081108383834362, 13.948895502835512, 14.232355169951916, 14.098105020821095, 14.181248843669891, 14.199293218553066, 14.089152682572603, 14.163192827254534, 14.21080669388175, 13.986451085656881, 14.164752792567015, 14.0224932692945], "calls_per_sample": 20, "warmup": 8}
+{"case": "P4", "variant": "p82_fused", "p50_us": 14.905346324667335, "p90_us": 15.136203728616238, "samples_us": [15.375041402876377, 14.858297072350979, 14.969951007515192, 14.85125394538045, 15.136203728616238, 14.95489850640297, 14.98999772593379, 14.783150982111692, 14.903850387781858, 14.842255041003227, 15.026552136987448, 14.809193089604378, 14.927401207387447, 14.757155440747738, 14.90684226155281, 14.823745004832745], "calls_per_sample": 20, "warmup": 8}
+{"case": "P4", "variant": "p80_public", "p50_us": 20.079349633306265, "p90_us": 20.487699657678604, "samples_us": [20.485196728259325, 20.44514985755086, 20.29045717790723, 20.56534867733717, 20.05459973588586, 20.157697144895792, 20.089105237275362, 19.96444771066308, 20.069594029337168, 20.26690635830164, 20.003505051136017, 19.960396457463503, 20.024552941322327, 19.970443099737167, 19.994995091110468, 20.487699657678604], "calls_per_sample": 20, "warmup": 8}
