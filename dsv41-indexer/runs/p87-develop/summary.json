@@ -1,0 +1,53 @@
+{
+  "round": "p87",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "tilelang_path": "/home/w00933195/tilelang/tilelang/__init__.py",
+  "device": "5",
+  "device_name": "Ascend950PR_9579",
+  "variants": ["p80", "p87_bucket32", "cann"],
+  "precision": {
+    "p80": "pass",
+    "p87_bucket32": {
+      "initial": "pass",
+      "in_place_update": "pass",
+      "signed": "pass",
+      "cpu_bucket_reference": "pass",
+      "device_large_bucket": "pass"
+    }
+  },
+  "asc_sha256": {
+    "p80": "9a6dc48e13811209dcbf3c9f1469344a10ea2ee38782a9208281cd1bf0d74bdb",
+    "p87_bucket32": "5dfad67a4efcad37cdca286e71499464cee447a178a22be14eea6985a2ccc1e2"
+  },
+  "source_sha256": {
+    "p87_bucket32": "77f846d4a908f7504e2024a96966b8cba8299ea0e41090adc09cae014f8023e2"
+  },
+  "timing_us": {
+    "a": {
+      "p80": {"p50": 395.8416753448546, "p90": 396.33665001019835},
+      "p87_bucket32": {"p50": 384.31690190918744, "p90": 384.6411476843059},
+      "cann": {"p50": 362.6446705311537, "p90": 364.151899702847}
+    },
+    "b": {
+      "p80": {"p50": 395.8569548558444, "p90": 396.06225909665227},
+      "p87_bucket32": {"p50": 383.9801240246743, "p90": 384.6095991320908},
+      "cann": {"p50": 364.83394796960056, "p90": 365.30664656311274}
+    },
+    "bucket_vs_p80_pct": [-2.91, -3.00],
+    "cann_over_bucket": [0.9436, 0.9501],
+    "cann_over_p80": [0.9161, 0.9216]
+  },
+  "pmu": {
+    "p80": {"task_us": 402.606995, "cube_us": 192.89, "fixpipe_us": 232.21,
+            "mte1_us": 41.56, "mte2_us": 215.81, "aiv_vec_us": 290.17,
+            "gm_to_l1_kb": 12356.875},
+    "p87_bucket32": {"task_us": 387.878998, "cube_us": 192.89, "fixpipe_us": 247.40,
+            "mte1_us": 40.90, "mte2_us": 215.08, "aiv_vec_us": 266.31,
+            "gm_to_l1_kb": 12356.875},
+    "cann": {"kernel": "LightningIndexerV2_..._mix_aic", "task_us": 416.544983,
+            "cube_us": 192.82, "fixpipe_us": 120.43,
+            "mte1_us": 140.58, "mte2_us": 212.89, "aiv_vec_us": 223.78,
+            "gm_to_l1_kb": 26080.625}
+  },
+  "conclusion": "Threshold-bucket selection is 2.91%/3.00% faster than p80 (AIV Vec 290.2->266.3 us) but still 5-6% behind CANN; Fixpipe rose 232.2->247.4 us. p50/p90 do not beat CANN, so no promotion."
+}

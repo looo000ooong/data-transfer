@@ -1,0 +1,16 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+{"label": "p80", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p80-develop/sources/p80_live_qresident.py", "sha256": "7a3e371a26ee0c596946fc3fdf9fb8bdd709539dd5012c6c82be13072d86131a"}
+{"label": "p87_bucket32", "source": "/tmp/p87-out/sources/p87_bucket32.py", "sha256": "77f846d4a908f7504e2024a96966b8cba8299ea0e41090adc09cae014f8023e2"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+{"case": "P3", "variant": "p80", "correctness": "pass"}
+{"case": "P3", "variant": "p87_bucket32", "correctness": "pass"}
+{"case": "P3", "variant": "cann", "p50_us": 364.83394796960056, "p90_us": 365.30664656311274, "samples_us": [366.25254433602095, 365.2671002782881, 362.08179080858827, 365.0903468951583, 361.69219529256225, 364.82539726421237, 361.6646979935467, 365.04524759948254, 361.942604649812, 365.0808008387685, 362.13690182194114, 365.23055750876665, 361.9671566411853, 364.84249867498875, 361.8699964135885, 365.30664656311274], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "p87_bucket32", "p50_us": 383.9801240246743, "p90_us": 384.6095991320908, "samples_us": [384.7848507575691, 383.69520334526896, 384.60559444501996, 383.6271003820002, 384.6095991320908, 383.53545824065804, 384.3392012640834, 383.36574798449874, 384.2650447040796, 383.5750510916114, 384.31865395978093, 383.54150019586086, 384.3071055598557, 383.4103001281619, 384.3466518446803, 383.4618488326669], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "p80", "p50_us": 395.8569548558444, "p90_us": 396.06225909665227, "samples_us": [396.06225909665227, 396.030698902905, 395.81540040671825, 395.951047539711, 395.50389628857374, 395.80039447173476, 395.89599473401904, 395.9034918807447, 395.8319080993533, 395.7192529924214, 395.88200161233544, 395.6856904551387, 395.9020017646253, 395.80834563821554, 396.0827481932938, 395.7147477194667], "calls_per_sample": 20, "warmup": 8}

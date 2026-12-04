@@ -1,0 +1,4 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+CPU reference rank passed for small, large, tied and padded coarse buckets
+{"label": "p87_bucket32", "source": "/tmp/p87-out/sources/p87_bucket32.py", "sha256": "77f846d4a908f7504e2024a96966b8cba8299ea0e41090adc09cae014f8023e2"}
+P3 exact FP32 threshold, stable ties, mixed prefixes and large buckets passed
