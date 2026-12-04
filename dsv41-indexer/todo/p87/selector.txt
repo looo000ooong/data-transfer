@@ -1,0 +1,91 @@
+@T.macro
+def bucket_radix(keys_ub, vectors, valid_keys, rank, seed, digit_start, result):
+    # Use the same 64-bin radix rank as p80, split into three-digit stages.
+    full = T.simd.pset(32)
+    m16 = T.simd.pset(16)
+    m8m4 = T.simd.pset(8, "PAT_M4")
+    prefix = T.simd.alloc_var("uint32")
+    prefix = T.simd.vdup(seed, "uint32", full)
+    nk = tirx.reinterpret("uint16", T.int16(rank))
+    digit_mask = T.simd.vdup(T.uint32(63), "uint32", full)
+    below = T.simd.vdup(T.uint32(0), "uint32", full)
+    above = T.simd.vdup(T.uint32(127), "uint32", full)
+    zero16 = T.simd.vdup(T.int16(0), "int16", m16)
+    one16 = T.simd.vdup(T.int16(1), "int16", m16)
+    one32 = T.simd.vdup(T.uint32(1), "uint32", full)
+    for digit in T.serial(3):
+        shift = 30 - (digit + digit_start) * 6
+        lower = T.simd.vshls(prefix, 6)
+        upper = T.simd.vor(lower, digit_mask)
+        cum = T.simd.alloc_var("uint16")
+        cum = T.simd.vdup(T.uint16(0), "uint16", m16)
+        for c in T.serial(vectors):
+            key = T.simd.vld(keys_ub[c * 64], dist="NORM")
+            shifted = T.simd.vshrs(key, shift)
+            small = T.simd.vcmp(shifted, lower, op="lt")
+            large = T.simd.vcmp(shifted, upper, op="gt")
+            bucket = T.simd.vadds(T.simd.vand(shifted, digit_mask), T.uint32(1))
+            bucket = T.simd.vsel(below, bucket, small)
+            bucket = T.simd.vsel(above, bucket, large)
+            if digit_start != 0:
+                # Rounded-up lanes act as lower keys, paired with the adjusted rank.
+                lanes = T.simd.vci(c * 64, "int32")
+                bucket = T.simd.vsel(bucket, below, T.simd.vcmps(lanes, valid_keys, full, "lt"))
+            bucketf = T.simd.vcvt(tirx.reinterpret("int32x64", bucket), "float32")
+            bucket16 = T.simd.vcvt(bucketf, "int16", round="ROUND_Z")
+            T.simd.chistv2(cum, T.simd.vcvt(bucket16, "uint8"), m8m4, bin=0)
+        hit = T.simd.vcmps(cum, nk, op="le")
+        counts = T.simd.vsel(one16, zero16, hit)
+        count = T.simd.vdupv(T.simd.vcadd(counts), pos="POS_LOWEST")
+        index = tirx.reinterpret("uint32x64", T.simd.vcvt(T.simd.vcvt(count, "float32"), "int32"))
+        prefix = T.simd.vadd(lower, T.simd.vsub(index, one32))
+    T.simd.vsts(result[0], prefix, dist="ONEPT_B32", extent=1)
+
+
+@T.macro
+def cutoff_bucket_f32(keys_ub, nvec, rank, capacity, cutoff):
+    coarse = T.alloc_shared((1,), "uint32")
+    compact = T.alloc_shared((capacity,), "uint32")
+    compact_size = T.alloc_shared((1,), "int32")
+    lower_count = T.alloc_shared((1,), "int32")
+    exact = T.alloc_shared((1,), "uint32")
+    with T.SimdVF():
+        bucket_radix(keys_ub, nvec, nvec * 64, rank, T.uint32(0), 0, coarse)
+    T.ascend_pipe_barrier("PIPE_ALL")
+
+    with T.SimdVF():
+        full = T.simd.pset(32)
+        coarse_v = T.simd.vdupv(T.simd.vld(coarse[0]), pos="POS_LOWEST")
+        run = T.simd.alloc_var("int32")
+        lower = T.simd.alloc_var("int32")
+        run = T.simd.vdup(T.int32(0), "int32", full)
+        lower = T.simd.vdup(T.int32(0), "int32", full)
+        one = T.simd.vdup(T.int32(1), "int32", full)
+        zero = T.simd.vdup(T.int32(0), "int32", full)
+        for c in T.serial(nvec):
+            key = T.simd.vld(keys_ub[c * 64])
+            high = T.simd.vshrs(key, 18)
+            same = T.simd.vcmp(high, coarse_v, op="eq")
+            less = T.simd.vcmp(high, coarse_v, op="lt")
+            offset = T.simd.vadd(run, T.simd.vusqz(same, "int32"))
+            T.simd.vscatter(key, compact[0], tirx.reinterpret("uint32x64", offset), same)
+            run = T.simd.vadd(run, T.simd.vdupv(T.simd.vcadd(T.simd.vsel(one, zero, same)), pos="POS_LOWEST"))
+            lower = T.simd.vadd(lower, T.simd.vdupv(T.simd.vcadd(T.simd.vsel(one, zero, less)), pos="POS_LOWEST"))
+        T.simd.vsts(compact_size[0], run, dist="ONEPT_B32", extent=1)
+        T.simd.vsts(lower_count[0], lower, dist="ONEPT_B32", extent=1)
+    T.ascend_pipe_barrier("PIPE_ALL")
+
+    count = compact_size[0]
+    blocks = T.ceildiv(count, 64)
+    rank_in_bucket = rank - lower_count[0] + blocks * 64 - count
+    with T.SimdVF():
+        bucket_radix(compact, blocks, count, rank_in_bucket, coarse[0], 3, exact)
+    T.ascend_pipe_barrier("PIPE_ALL")
+    with T.SimdVF():
+        full = T.simd.pset(32)
+        prefix = T.simd.vld(exact[0])
+        sign = T.simd.vdup(T.uint32(2147483648), "uint32", full)
+        ones = T.simd.vdup(T.uint32(4294967295), "uint32", full)
+        positive = T.simd.vcmps(tirx.reinterpret("int32x64", prefix), T.int32(0), op="lt")
+        score = tirx.reinterpret("float32x64", T.simd.vxor(prefix, T.simd.vsel(sign, ones, positive)))
+        T.simd.vsts(cutoff[0], score, dist="ONEPT_B32", extent=1)
