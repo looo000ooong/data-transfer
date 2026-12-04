@@ -377,3 +377,8 @@ p38 已筛出可提升的候选，但交付尚未更新。
 
 - [p81 回传](runs/p81-develop/RESULT.md) P4/P5 提前绑定 p50 15.32/14.33 µs，低于同轮 CANN 16.48/16.34 µs。PR33 的 P4 同布局 BF16/FP8 都约 7.1 µs，完整接口的当前基线为 `p80_live_qresident`。
 - [p82 单提交 BF16 P4](todo/p82/README.md) 保留 FP32 排名和分数输出。WSL 已核对生成的 ASC，先做 P4 两轮精度和配对计时，晋升前走 P1–P8 回归。
+
+## p82 晋升与 p83 待上板
+
+- [p82 回传](runs/p82-develop/RESULT.md) P4 public 两轮降至 14.87/14.91 µs，较 p80 public 降约 26%，八例精度通过并晋升。P4 全量回归有一轮 CANN 为 12.43 µs，P3 回归 CANN 为 364.25 µs，两项在 p83 同卡复测。
+- [p83 P5 BF16 单提交](todo/p83/README.md) 用 28 个 mixed block 均分 score tile，保留 FP32 排名及分数。WSL 已检查 ASC，工作机先做 P5 精度和两轮配对计时，并复测 P3/P4。P5 达到晋升条件再跑八例。
