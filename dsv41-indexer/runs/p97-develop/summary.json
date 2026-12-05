@@ -1,0 +1,37 @@
+{
+  "round": "p97",
+  "kind": "delivery_acceptance",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "device": "5 (timing), 7 (ASC lowering)",
+  "device_name": "Ascend950PR_9579",
+  "entry": "delivery/indexer_topk.py",
+  "precision": {"P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass", "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass"},
+  "asc_sha256_prefix": {
+    "P1": "d4c5a7b3", "P2": "9fc381ae", "P3": "90529253", "P4": "d6fbe0c0",
+    "P5": "6b7eed7e", "P6-P8-score": "4e32eea7", "P6-P8-topk": "d9528d48"
+  },
+  "asc_matches_readme": true,
+  "timing_us_p50": {
+    "P1": {"a": {"delivery": 15.245, "cann": 19.092}, "b": {"delivery": 15.231, "cann": 18.442}},
+    "P2": {"a": {"delivery": 201.654, "cann": 216.445}, "b": {"delivery": 201.756, "cann": 216.709}},
+    "P3": {"a": {"delivery": 354.380, "cann": 405.083}, "b": {"delivery": 353.573, "cann": 363.991}, "cann_cold_only": 362.894},
+    "P4": {"a": {"delivery": 15.649, "cann": 12.082}, "b": {"delivery": 15.835, "cann": 16.535}},
+    "P5": {"a": {"delivery": 16.006, "cann": 17.120}, "b": {"delivery": 15.517, "cann": 23.176}},
+    "P6": {"a": {"delivery": 18.943, "cann": 18.347}, "b": {"delivery": 18.806, "cann": 18.165}},
+    "P7": {"a": {"delivery": 18.940, "cann": 18.199}, "b": {"delivery": 18.716, "cann": 18.070}},
+    "P8": {"a": {"delivery": 18.670, "cann": 18.008}, "b": {"delivery": 18.614, "cann": 18.060}}
+  },
+  "cann_over_delivery_p50": {
+    "P1": [1.252, 1.211], "P2": [1.073, 1.074], "P3": [1.143, 1.030],
+    "P4": [0.772, 1.044], "P5": [1.070, 1.494],
+    "P6": [0.969, 0.966], "P7": [0.961, 0.965], "P8": [0.964, 0.970]
+  },
+  "verdict": {
+    "stable_lead": ["P1", "P2", "P3"],
+    "lead_with_cann_outlier": ["P5"],
+    "mixed": ["P4"],
+    "cann_ahead": ["P6", "P7", "P8"]
+  },
+  "incident": "507035 in bench_spec.fp4_fake_quant (outside timing) on device 5 P2-b, device 6/7 P3. Final round completed on device 5 with per-shape retries; P2-a and P3-a each retried once.",
+  "conclusion": "Delivery acceptance passes precision on all eight shapes and matches all seven pre-validated ASC hashes. P1/P2/P3 are stably ahead of CANN; P5 is ahead in both rounds but CANN round b is an outlier; P4 is mixed; P6-P8 remain CANN-ahead because the public long decode path is host-bound."
+}
