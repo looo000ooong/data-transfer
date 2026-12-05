@@ -1207,3 +1207,25 @@
 - 结论：不晋升；下一轮优先把“复用工作区”做成公开路径。当前最优
   P3 p90_radix7、P5 p83、P4 p82、其余 p80。
 - 证据：`runs/p93-develop/`、`ROUND_p93.md`
+
+## E69（p94，P6–P8 公开入口复用工作区）
+
+- 来源：`todo/p94/README.md`；干净构建 `f31c019d`（`PYTHONPATH` dev root），
+  设备 5。候选 `p94_public`：公开入口按设备 + 当前 stream ID 缓存一块
+  160 KiB 工作区（最多 32 组），每次调用仍接收本次 Q/K/weights/实时
+  lengths 并返回独立输出；`p94_fresh_arena` 每次调用只分配一块。
+- 复用确实省时间：P7 p94_public 19.57/19.01 µs，p92_public
+  21.47/21.03（约 −2.0 至 −2.4 µs），与 p93 的 2.4–2.5 µs 一致。
+- 但公开路径 Python 开销把它吃掉：p94_public 相对 current 在 P6
+  +1.7%/+1.3%、P7 +2.3%/+1.8%、P8 −0.3%/+2.9%，三例都没有稳定提速。
+- 与 p93 的 `p92_reuse_work` 15.50/15.43 相比，p94_public 多约
+  3.5–4.0 µs，来自视图创建与 `current_device()`/
+  `is_current_stream_capturing()`/`current_stream(device)` 查询。
+- 单块 160 KiB arena 比多次分配慢 1.7–2.1 µs；保留多次分配布局。
+- 精度全过：P7 动态长度、分片边界、负分数、并列、输出持有、同 stream
+  连续调用、双 stream 独立工作区与独立输出全部 pass。ASC sha
+  `cffed726…7440a` 与 p92 一致。
+- 结论：不晋升、不跑 `--full`；下一轮把 stream 键与 capture 检查移出
+  每次调用，保留复用工作区。当前最优 P3 p90_radix7、P5 p83、P4 p82、
+  其余 p80。
+- 证据：`runs/p94-develop/`、`ROUND_p94.md`
