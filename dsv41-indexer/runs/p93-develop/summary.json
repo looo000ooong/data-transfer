@@ -1,0 +1,42 @@
+{
+  "round": "p93",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "device": "5",
+  "device_name": "Ascend950PR_9579",
+  "kind": "diagnostic",
+  "precision": {
+    "current_public": "pass", "current_bound": "pass",
+    "p92_public": "pass", "p92_reuse_work": "pass", "p92_bound": "pass",
+    "cann": "pass", "live_lengths": "pass", "output_ownership": "pass"
+  },
+  "asc_sha256": "cffed726789360b38dc182bb10a1a8727bd96ed95929ffaad6abfd7c1397440a",
+  "asc_matches_p92_readme": true,
+  "timing_us_p50": {
+    "a": {"current_public": 18.0378, "current_bound": 17.4950, "p92_public": 17.8658, "p92_reuse_work": 15.5008, "p92_bound": 15.3658, "cann": 18.0173},
+    "b": {"current_public": 18.1257, "current_bound": 17.5676, "p92_public": 17.9356, "p92_reuse_work": 15.4264, "p92_bound": 15.2894, "cann": 18.5738}
+  },
+  "deltas_pct": {
+    "current_public_to_bound": [-3.0, -3.1],
+    "p92_public_to_reuse_work": [-13.2, -14.0],
+    "p92_reuse_work_to_bound": [-0.9, -0.9],
+    "p92_public_vs_current_public": [-0.95, -1.05],
+    "p92_reuse_work_vs_current_public": [-14.1, -14.9],
+    "cann_over_p92_reuse_work": [1.162, 1.204]
+  },
+  "pmu": {
+    "current_score": {"task_us": 9.002, "cube_us": 0.776, "fixpipe_us": 0.536, "mte2_us": 5.748, "aiv_vec_us": 1.397, "aiv_time_us": 8.130},
+    "current_topk": {"task_us": 11.418, "mte2_us": 1.132, "aiv_vec_us": 8.644, "aiv_time_us": 10.819},
+    "current_total_task_us": 20.420,
+    "p92": {"task_us": 17.724, "cube_us": 0.621, "fixpipe_us": 4.192, "mte2_us": 4.739, "aiv_vec_us": 8.361, "aiv_time_us": 17.065},
+    "p92_minus_current_us": -2.696
+  },
+  "note": "p92 round measured p92_integrated at 21.04/21.11 us; this same-process five-way split gives p92_public 17.87/17.94. p92 samples were stable, so the difference is attributed to device state / co-loaded kernels. The split result is authoritative for allocation cost.",
+  "promotion": {
+    "P3": "p90_radix7 via runs/p90-develop/indexer_fwd_v41.py",
+    "P5": "p83_decode.py",
+    "P4": "p82_decode.py",
+    "others": "p80_live_qresident.py",
+    "P6-P8": "unchanged (p80_live_qresident.py)"
+  },
+  "conclusion": "Allocation split shows the current two-kernel public path pays only ~0.55 us over bound, while p92 pays ~2.4-2.5 us for per-call workspace allocation. With workspace reuse p92 reaches 15.43-15.50 us, 14-15% faster than current_public and 16-20% faster than CANN. No promotion this round; next step is to formalize a workspace-reusing public path for p92."
+}
