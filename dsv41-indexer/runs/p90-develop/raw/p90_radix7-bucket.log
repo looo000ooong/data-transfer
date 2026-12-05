@@ -1,0 +1,4 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+CPU reference rank passed for small, large, tied and padded coarse buckets
+{"label": "p90_radix7", "source": "/tmp/p90-p3/sources/p90_radix7.py", "sha256": "67ee22c0829d1efc2587ae145574ead0a600ee06febb9e1a885d9fab36a0486f"}
+P3 exact FP32 threshold, stable ties, mixed prefixes and large buckets passed

@@ -1,0 +1,40 @@
+=================================================================
+                   >>>>>   MindStudio   <<<<<
+    THE END-TO-END TOOLCHAIN TO UNLEASH HUAWEI ASCEND COMPUTE
+=================================================================
+
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+[W1205 10:50:07.583456465 FunctionLoader.cpp:44] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[WARN]  Currently, the root permission is used, which is unrecommended. Please ensure the security of the execution environment and programs.
+[INFO]  Op profiling analysis start.
+[INFO]  Running device task: DeviceProf
+[2026-12-05 10:50:10] [2113837] [ProfDataCollect.cpp:1259] [INFO] Start profiling on device 6, kernel: main_kernel
+[2026-12-05 10:50:10] [2113837] [ProfDataCollect.cpp:1296] [INFO] Warm Up enabled. times:5
+[INFO]  Profiling running finished. All task success.
+[INFO]  Start analyze kernel on device: device6, kernel: main_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Save profiling data with metric [Memory] success.
+[INFO]  Performance Summary Report:
+
+	1) aicore MTE1 bandwidth utilization lower than 80% when active.
+	2) aicore MTE2 bandwidth utilization lower than 80% when active.
+	3) aicore MTE3 bandwidth utilization lower than 80% when active.
+	4) aicore compute usage lower than 20%.
+	5) aivector MTE2 bandwidth utilization lower than 80% when active.
+	6) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: main_kernel
+	Op Type: mix
+	Task Duration(us): 10.719000
+	Block Dim: 28
+	Mix Block Dim: 56
+	Device Id: 6
+	Pid: 2113837
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Profiling results saved in /tmp/p90-p7/pr33/P7/pmu-fp8_native/OPPROF_20261205105006_PXTCNZQADBOZBXLM
+[INFO]  Profiling data parse finished.
+[INFO]  Op profiling finish. Welcome to next use.

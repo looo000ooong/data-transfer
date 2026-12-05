@@ -1,0 +1,17 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+2026-12-05 10:49:49  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 10:49:52  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P7", "variant": "fp8_native", "precision": "pass"}
+2026-12-05 10:49:52  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 10:49:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P7", "variant": "fp8_tile256", "precision": "pass"}
+2026-12-05 10:49:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 10:49:59  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P7", "variant": "bf16_tile256", "precision": "pass"}
+2026-12-05 10:49:59  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 10:50:03  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P7", "variant": "bf16_unsharded", "precision": "pass"}
+{"case": "P7", "variant": "fp8_native", "p50_us": 9.562296327203512, "p90_us": 18.62489152699709, "samples_us": [18.62489152699709, 9.459187276661396, 9.806710295379162, 9.636394679546356, 9.488197974860668, 9.43720806390047], "calls_per_sample": 10}
+{"case": "P7", "variant": "fp8_tile256", "p50_us": 9.397044777870178, "p90_us": 12.707104906439781, "samples_us": [12.707104906439781, 9.20579768717289, 9.026494808495045, 9.549316018819809, 9.29189845919609, 9.502191096544266], "calls_per_sample": 10}
+{"case": "P7", "variant": "bf16_tile256", "p50_us": 10.115152690559626, "p90_us": 11.687492951750755, "samples_us": [11.687492951750755, 10.37458423525095, 9.912904351949692, 10.044011287391186, 10.186294093728065, 9.879795834422112], "calls_per_sample": 10}
+{"case": "P7", "variant": "bf16_unsharded", "p50_us": 13.257900718599558, "p90_us": 14.128186739981174, "samples_us": [14.128186739981174, 13.325992040336132, 13.194791972637177, 13.18780705332756, 13.32100946456194, 13.004499487578869], "calls_per_sample": 10}

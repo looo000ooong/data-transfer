@@ -1,0 +1,5 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+[10:39:55] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+p88: ASC audit passed
+[10:40:11] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+p90_radix7: ASC audit passed

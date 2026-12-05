@@ -1,0 +1,17 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "current", "correctness": "pass"}
+[10:52:21] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+2026-12-05 10:52:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 10:52:27  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p88_integrated", "correctness": "pass"}
+ninja: no work to do.
+{"case": "P3", "variant": "current", "p50_us": 396.8564502429217, "p90_us": 399.602553807199, "samples_us": [405.9605533257127, 397.44930109009147, 399.602553807199, 396.8124045059085, 396.4263014495373, 396.90049597993493, 396.36874571442604, 396.6085962019861, 396.54094725847244, 397.46034890413284, 396.62510389462113, 396.54900319874287, 396.97864558547735, 396.64965588599443, 397.15790189802647, 397.4038059823215], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "p88_integrated", "p50_us": 354.7896456439048, "p90_us": 356.91254306584597, "samples_us": [354.29715644568205, 355.8404976502061, 354.40881038084626, 355.4483992047608, 356.1824560165405, 355.8659926056862, 354.0753503330052, 354.62414380162954, 354.19799387454987, 359.21504022553563, 354.5980900526047, 355.28510343283415, 354.3517552316189, 354.95514748618007, 354.32014847174287, 356.91254306584597], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "cann", "p50_us": 365.8474422991276, "p90_us": 367.65565164387226, "samples_us": [366.5455034933984, 362.0142466388643, 367.65565164387226, 362.07729717716575, 366.8154473416507, 363.39929793030024, 365.75179547071457, 362.00969479978085, 366.5239899419248, 367.74929612874985, 366.77635507658124, 362.7728554420173, 366.10529059544206, 362.53000143915415, 365.9430891275406, 362.48640390112996], "calls_per_sample": 20, "warmup": 8}

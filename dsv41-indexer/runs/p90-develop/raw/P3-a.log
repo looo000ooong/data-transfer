@@ -1,0 +1,28 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+{"label": "p80", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p80-develop/sources/p80_live_qresident.py", "sha256": "7a3e371a26ee0c596946fc3fdf9fb8bdd709539dd5012c6c82be13072d86131a"}
+{"label": "p88", "source": "/home/w00933195/dt_push2/dsv41-indexer/runs/p88-develop/sources/p88_hist_quota.py", "sha256": "d3d6cafa8f1ba18e8af15f56808e1fe08581192389cb88c4742f7c3243974666"}
+{"label": "p90_radix7", "source": "/tmp/p90-p3/sources/p90_radix7.py", "sha256": "67ee22c0829d1efc2587ae145574ead0a600ee06febb9e1a885d9fab36a0486f"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+[10:40:28] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+2026-12-05 10:40:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 10:40:34  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p80", "correctness": "pass"}
+[10:40:47] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+2026-12-05 10:40:35  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 10:40:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p88", "correctness": "pass"}
+[10:41:06] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+2026-12-05 10:40:54  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 10:41:12  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "p90_radix7", "correctness": "pass"}
+{"case": "P3", "variant": "p80", "p50_us": 396.65637305006385, "p90_us": 403.8619459606707, "samples_us": [405.5965458974242, 396.80134505033493, 396.4117495343089, 396.9641402363777, 396.4844043366611, 396.8424047343433, 396.35220309719443, 396.3196533732116, 396.62610506638885, 395.7973560318351, 396.15239948034286, 397.1514059230685, 403.8619459606707, 396.68664103373885, 396.7362456023693, 396.2650545872748], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "p88", "p50_us": 374.8351999092847, "p90_us": 375.6416495889425, "samples_us": [375.023705419153, 375.6416495889425, 374.8774994164705, 374.8269518837333, 374.75029239431024, 375.0727977603674, 374.72574040293694, 374.6717004105449, 374.4698944501579, 374.22404857352376, 374.3076464161277, 374.84344793483615, 375.81290816888213, 375.364744104445, 374.7147507965565, 375.19900361076], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "p90_radix7", "p50_us": 354.3542290572077, "p90_us": 355.3723101504147, "samples_us": [354.30415300652385, 355.7282965630293, 354.2645485140383, 354.7693486325443, 354.08479161560535, 354.6792082488537, 354.0843026712537, 354.40430510789156, 353.96465100347996, 353.72680285945535, 353.9410885423422, 354.4107894413173, 354.22604996711016, 355.3723101504147, 354.41735526546836, 355.109351221472], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "cann", "p50_us": 405.3829761687666, "p90_us": 406.38274513185024, "samples_us": [406.2935942783952, 405.33614810556173, 406.38274513185024, 405.17840534448624, 405.75830498710275, 405.20544862374663, 406.28709830343723, 404.98810121789575, 405.4298042319715, 404.36770068481565, 405.86645482107997, 404.87550431862473, 408.10280479490757, 404.71774991601706, 406.0341976583004, 405.2025033161044], "calls_per_sample": 20, "warmup": 8}

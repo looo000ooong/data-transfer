@@ -1,0 +1,11 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+{"label": "p90_radix7", "source": "/tmp/p90-p3/sources/p90_radix7.py", "sha256": "67ee22c0829d1efc2587ae145574ead0a600ee06febb9e1a885d9fab36a0486f"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "p90_radix7", "test": "initial", "correctness": "pass"}
+{"case": "P3", "variant": "p90_radix7", "test": "in_place_update", "correctness": "pass"}
