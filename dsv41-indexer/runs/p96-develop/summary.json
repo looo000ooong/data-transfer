@@ -1,0 +1,39 @@
+{
+  "round": "p96",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "device": "5",
+  "device_name": "Ascend950PR_9579",
+  "candidate": "p96_pr33_exact",
+  "precision": {
+    "cpu_exact": "pass", "P7": "pass", "cross_shard_near_ties": "pass",
+    "live_lengths": "pass", "output_ownership": "pass", "ties": "pass", "signed": "pass"
+  },
+  "asc_sha256": "f0c8b40a1da36df5e80672f6ab7533cebf7c7f2bf16b88c5f301be1844d5f1fd",
+  "asc_matches_readme": true,
+  "source_sha256": "980d3c4c9223815dc689832457c30dba2f7e1f8e70292b1035efb92c1c30075b",
+  "p92_source_sha256": "6bd313110e659ff04e4a1a19c0f7fe3b04ca5bf4e14524195f61cda1dd42be19",
+  "timing_us_p50": {
+    "a": {"current": 19.1014, "p92_public": 20.8145, "p96_public": 20.8851, "p92_bound": 14.9912, "p96_bound": 13.2967, "cann": 17.7914},
+    "b": {"current": 18.5365, "p92_public": 20.4679, "p96_public": 20.4389, "p92_bound": 15.0388, "p96_bound": 13.0361, "cann": 18.5215}
+  },
+  "deltas_pct": {
+    "p96_bound_vs_p92_bound": [-11.3, -13.3],
+    "p96_public_vs_p92_public": [0.34, -0.14],
+    "p96_public_vs_current": [9.3, 10.3],
+    "p96_bound_vs_current": [-30.4, -29.7],
+    "cann_over_p96_bound": [1.338, 1.421],
+    "cann_over_p96_public": [0.852, 0.906]
+  },
+  "pmu": {
+    "p92": {"task_us": 18.344, "aiv0_time_us": 17.664, "aiv0_vec_us": 8.398, "other_shard_aiv_us": 13.30, "other_shard_vec_us": [4.74, 5.06]},
+    "p96": {"task_us": 16.896, "aiv0_time_us": 16.205, "aiv0_vec_us": 6.505, "other_shard_aiv_us": 12.87, "other_shard_vec_us": [3.65, 4.24]}
+  },
+  "promotion": {
+    "P3": "p90_radix7 via runs/p90-develop/indexer_fwd_v41.py",
+    "P5": "p83_decode.py",
+    "P4": "p82_decode.py",
+    "others": "p80_live_qresident.py",
+    "P6-P8": "unchanged (p80_live_qresident.py)"
+  },
+  "conclusion": "PR33-style 16-bit prefix selection with exact FP32 refinement cuts the bound P7 kernel from 14.99/15.04 to 13.30/13.04 us (-11.3%/-13.3%) and PMU task from 18.34 to 16.90 us. The public entry is unchanged (20.89/20.44 vs 20.81/20.47) because it is host-bound at about 20 us. No promotion and no full run; next step is a low-overhead prepared/bound public interface that exposes the p96 kernel."
+}
