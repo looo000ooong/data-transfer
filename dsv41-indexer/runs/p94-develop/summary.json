@@ -1,0 +1,37 @@
+{
+  "round": "p94",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "device": "5",
+  "device_name": "Ascend950PR_9579",
+  "candidate": "p94_public (stream-local workspace reuse)",
+  "precision": {
+    "P6": "pass", "P7": "pass", "P8": "pass",
+    "P7_live_lengths": "pass", "P7_output_ownership": "pass",
+    "P7_ties": "pass", "P7_signed": "pass",
+    "same_stream_queued": "pass", "two_streams": "pass", "fresh_inputs": "pass"
+  },
+  "asc_sha256": "cffed726789360b38dc182bb10a1a8727bd96ed95929ffaad6abfd7c1397440a",
+  "asc_matches_p92": true,
+  "source_sha256": "6bd313110e659ff04e4a1a19c0f7fe3b04ca5bf4e14524195f61cda1dd42be19",
+  "entry_sha256": "5c880a700e272ed2fc7cc8522493f51fece3ae08958f857c951b36e43718e1f0",
+  "timing_us_p50": {
+    "P6": {"a": {"current": 18.5638, "p94_public": 18.8748, "p92_public": 20.8120, "p94_fresh_arena": 22.6565, "cann": 18.4098},
+           "b": {"current": 18.7048, "p94_public": 18.9504, "p92_public": 20.9417, "p94_fresh_arena": 23.0138, "cann": 18.2041}},
+    "P7": {"a": {"current": 19.1277, "p94_public": 19.5741, "p92_public": 21.4709, "p94_fresh_arena": 23.5408, "cann": 18.5198},
+           "b": {"current": 18.6750, "p94_public": 19.0100, "p92_public": 21.0285, "p94_fresh_arena": 22.6862, "cann": 17.4847}},
+    "P8": {"a": {"current": 19.0187, "p94_public": 18.9524, "p92_public": 20.7774, "p94_fresh_arena": 22.6212, "cann": 18.4672},
+           "b": {"current": 18.6186, "p94_public": 19.1599, "p92_public": 20.9188, "p94_fresh_arena": 22.7015, "cann": 18.2171}}
+  },
+  "deltas_pct_p94_public_vs_current": {"P6": [1.7, 1.3], "P7": [2.3, 1.8], "P8": [-0.3, 2.9]},
+  "deltas_pct_p94_public_vs_p92_public": {"P6": [-9.3, -9.5], "P7": [-8.8, -9.6], "P8": [-8.8, -8.4]},
+  "deltas_pct_fresh_arena_vs_p92_public": {"P6": [8.9, 9.9], "P7": [9.6, 7.9], "P8": [8.9, 8.5]},
+  "cann_over_p94_public": {"P6": [0.975, 0.961], "P7": [0.946, 0.920], "P8": [0.974, 0.951]},
+  "promotion": {
+    "P3": "p90_radix7 via runs/p90-develop/indexer_fwd_v41.py",
+    "P5": "p83_decode.py",
+    "P4": "p82_decode.py",
+    "others": "p80_live_qresident.py",
+    "P6-P8": "unchanged (p80_live_qresident.py)"
+  },
+  "conclusion": "Workspace reuse saves 2.0-2.4 us versus p92_public (matching p93), but the public path per-call view creation and stream/capture lookup add about 3.5-4.0 us, so p94_public is still 1.3-2.9% slower than current on P6-P8. The single-arena variant is 1.7-2.1 us slower than separate allocations. No promotion and no full run; next step is to move the stream key and capture check out of the per-call path while keeping workspace reuse."
+}
