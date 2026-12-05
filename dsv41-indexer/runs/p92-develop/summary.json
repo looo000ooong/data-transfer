@@ -1,0 +1,54 @@
+{
+  "round": "p92",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "device": "5",
+  "device_name": "Ascend950PR_9579",
+  "candidate": "p92_long_radix8",
+  "scope": "P6-P8 contiguous BF16 long decode guard",
+  "precision": {
+    "cpu_radix8": "pass",
+    "4K_random": "pass", "4K_near_ties": "pass", "4K_ties": "pass",
+    "P7": "pass", "P7_live_lengths": "pass", "P7_output_ownership": "pass",
+    "P7_ties": "pass", "P7_signed": "pass"
+  },
+  "asc_sha256": {
+    "P7": "cffed726789360b38dc182bb10a1a8727bd96ed95929ffaad6abfd7c1397440a",
+    "4K_p91": "fc6d8a1c94ce803a77675a803130a294004036604c7ba21096ffcdf9cd407684",
+    "4K_p92": "d6970a0c936c16a4c21294279c86e6e64720c32ceacf4e57c8ded56bbae2c07e"
+  },
+  "asc_matches_readme": true,
+  "source_sha256": {
+    "p91": "3d734c7e6c9c03d34decc11dc096bb25416f52b0a975ebab510a3fd5859d27ae",
+    "p92": "6bd313110e659ff04e4a1a19c0f7fe3b04ca5bf4e14524195f61cda1dd42be19",
+    "entry": "63d09a7f9493808bc140dd37e9dd9af66ab32b2ba14097063244c58b0776000b"
+  },
+  "micro_4k_us": {
+    "random": {"p91": 6.0738, "p92": 5.2964, "delta_pct": -12.8},
+    "near_ties": {"p91": 6.0175, "p92": 5.0486, "delta_pct": -16.1},
+    "ties": {"p91": 5.9683, "p92": 4.7094, "delta_pct": -21.1}
+  },
+  "p7_us": {
+    "a": {"current": 18.7354, "p91": 20.7814, "p92": 21.0376, "cann": 17.7569},
+    "b": {"current": 18.6612, "p91": 21.0796, "p92": 21.1142, "cann": 18.5468},
+    "p92_vs_current_pct": [12.3, 13.1],
+    "p92_vs_p91_pct": [1.2, 0.2],
+    "cann_over_p92": [0.844, 0.878]
+  },
+  "handoff": {
+    "8": {"writes": [633, 652], "arrivals": [671], "waits": [674], "reads": [699, 789]},
+    "9": {"writes": [796, 797, 826, 830], "arrivals": [835], "waits": [838], "reads": [883, 884]}
+  },
+  "workspace_kib": {
+    "scores_w": 128, "scores_r": 128,
+    "cand_iw": 16, "cand_vw": 16, "cand_ir": 16, "cand_vr": 16,
+    "handoff_traffic_total": 320
+  },
+  "promotion": {
+    "P3": "p90_radix7 via runs/p90-develop/indexer_fwd_v41.py",
+    "P5": "p83_decode.py",
+    "P4": "p82_decode.py",
+    "others": "p80_live_qresident.py",
+    "P6-P8": "unchanged (p80_live_qresident.py)"
+  },
+  "conclusion": "The 4x8-bit selector is 12.8-21.1% faster on the standalone 4K row, but the full P7 kernel is not faster than p91 (21.04/21.11 vs 20.78/21.08 us) and remains 12-13% slower than the current entry. The selector is hidden under the sharded score phase; the gap is in the score topology and the two cross-core handoffs (~320 KiB traffic). Do not promote and do not run --full."
+}
