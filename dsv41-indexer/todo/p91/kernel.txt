@@ -1,0 +1,71 @@
+@T.macro
+def handoff(flag):
+    # Issue arrival before wait on both subblocks, even when scheduled on different pipes.
+    for phase in T.serial(2):
+        if phase == 0:
+            T.ascend_cross_core_set_flag(0, "PIPE_MTE3", flag)
+        else:
+            T.ascend_cross_core_wait_flag(0, "PIPE_MTE2", flag)
+
+
+def long_kernel():
+    @T.prim_func
+    def main(
+        q: T.Tensor((32, 128), "bfloat16"),
+        k: T.Tensor((32768, 128), "bfloat16"),
+        weights: T.Tensor((32,), "float32"),
+        lengths: T.Tensor((1,), "int32"),
+        scores_w: T.Tensor((32768,), "float32"),
+        scores_r: T.Tensor((32768,), "float32"),
+        cand_iw: T.Tensor((8, 512), "int32"),
+        cand_vw: T.Tensor((8, 512), "float32"),
+        cand_ir: T.Tensor((1, 4096), "int32"),
+        cand_vr: T.Tensor((1, 4096), "float32"),
+        oi: T.Tensor((1, 512), "int32"),
+        ov: T.Tensor((1, 512), "float32"),
+    ):
+        with T.MixedKernel(28) as (block, sid):
+            query = T.alloc_l1((32, 128), "bfloat16")
+            key = T.alloc_l1((256, 128), "bfloat16")
+            query_l0 = T.alloc_l0a((32, 128), "bfloat16")
+            key_l0 = T.alloc_l0b((256, 128), "bfloat16")
+            products = T.alloc_l0c((32, 256), "float32")
+            dots = T.alloc_shared((32, 128), "float32")
+            w = T.alloc_shared((32,), "float32")
+            tile_scores = T.alloc_shared((128,), "float32")
+            T.annotate_buffer_versions({key: 2, key_l0: 1, products: 2, dots: 2, tile_scores: 2})
+            T.copy(q, query, l2_cache_ctrl="NORMAL_PERS")
+            T.copy(query, query_l0)
+            T.copy(weights, w, l2_cache_ctrl="NORMAL_PERS")
+            first = block * 128 // 28
+            end = (block + 1) * 128 // 28
+            for tile in T.Pipelined(first, end, num_stages=2, annotations={"enable_offset": True}):
+                col = tile * 256 + sid * 128
+                T.copy(k[tile * 256, 0], key, l2_cache_ctrl="NORMAL_PERS")
+                T.copy(key, key_l0)
+                T.gemm(query_l0, key_l0, products, transpose_B=True, clear_accum=True, unit_flag_ctrl=3)
+                T.dual_copy(products, dots, unit_flag_ctrl=3)
+                with T.SimdVF():
+                    score_f32(dots, w, tile_scores)
+                T.copy(tile_scores, scores_w[col:col + 128], l2_cache_ctrl="NORMAL_PERS")
+            handoff(8)
+
+            for shard in T.serial(block * 2 + sid, 8, 56):
+                packed = T.alloc_shared((1, 4096), "float32")
+                T.copy(scores_r[shard * 4096:shard * 4096 + 4096], packed, l2_cache_ctrl="NORMAL_PERS")
+                T.ascend_pipe_barrier("PIPE_ALL")
+                visible = T.min(4096, T.max(0, lengths[0] - shard * 4096))
+                select_f32(packed, packed, visible, shard, False, cand_iw, cand_vw)
+            handoff(9)
+
+            for row in T.serial(block * 2 + sid, 1, 56):
+                candidate_ids = T.alloc_shared((1, 4096), "int32")
+                candidate_vals = T.alloc_shared((1, 4096), "float32")
+                T.copy(cand_ir, candidate_ids, l2_cache_ctrl="NORMAL_PERS")
+                T.copy(cand_vr, candidate_vals, l2_cache_ctrl="NORMAL_PERS")
+                T.ascend_pipe_barrier("PIPE_ALL")
+                visible = T.min(32768, T.max(0, lengths[0]))
+                count = T.if_then_else(visible <= 512, visible, 4096)
+                select_f32(candidate_vals, candidate_ids, count, row, True, oi, ov)
+
+    return main
