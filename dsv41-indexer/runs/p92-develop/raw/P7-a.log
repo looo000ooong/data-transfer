@@ -1,0 +1,25 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-05 12:45:44  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 12:45:50  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-05 12:45:50  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 12:46:01  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P7", "variant": "current", "correctness": "pass"}
+2026-12-05 12:46:02  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 12:46:12  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P7", "variant": "p91", "correctness": "pass"}
+2026-12-05 12:46:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 12:46:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P7", "variant": "p92_integrated", "correctness": "pass"}
+{"case": "P7", "live_lengths": "pass", "output_ownership": "pass", "ties": "pass", "signed": "pass"}
+ninja: no work to do.
+{"case": "P7", "variant": "current", "p50_us": 18.735352205112576, "p90_us": 18.958398140966892, "samples_us": [29.193307273089886, 18.863752484321594, 18.958398140966892, 18.751597963273525, 18.747104331851006, 18.863752484321594, 18.588395323604345, 18.735602498054504, 18.482247833162546, 18.908351194113493, 18.511246889829636, 18.73510191217065, 18.66850070655346, 18.659501802176237, 18.456147518008947, 18.553854897618294], "calls_per_sample": 20, "warmup": 8}
+{"case": "P7", "variant": "p91", "p50_us": 20.781427156180143, "p90_us": 23.190747015178204, "samples_us": [22.658449597656727, 21.164200734347105, 21.03105653077364, 20.934396889060736, 20.95040399581194, 20.77164826914668, 23.190747015178204, 20.683545153588057, 20.763103384524584, 20.641949959099293, 20.791206043213606, 20.722602494060993, 25.538797490298748, 20.616408437490463, 20.639458671212196, 20.59534890577197], "calls_per_sample": 20, "warmup": 8}
+{"case": "P7", "variant": "p92_integrated", "p50_us": 21.037558326497674, "p90_us": 25.584350805729628, "samples_us": [21.745602134615183, 21.47619379684329, 21.058099810034037, 21.272350568324327, 20.956399384886026, 21.033058874309063, 25.584350805729628, 21.042057778686285, 20.70055343210697, 20.91085771098733, 20.729610696434975, 20.85674786940217, 30.08609637618065, 20.871800370514393, 21.05055609717965, 20.843755919486284], "calls_per_sample": 20, "warmup": 8}
+{"case": "P7", "variant": "cann", "p50_us": 17.756869783625007, "p90_us": 18.44215439632535, "samples_us": [18.725101836025715, 17.98245357349515, 17.594348173588514, 17.309945542365313, 18.44215439632535, 17.947901505976915, 18.145190551877022, 17.22029410302639, 18.104154150933027, 17.705047503113747, 17.625896725803614, 17.11419317871332, 18.412608187645674, 17.808692064136267, 17.69149675965309, 17.20330910757184], "calls_per_sample": 20, "warmup": 8}
