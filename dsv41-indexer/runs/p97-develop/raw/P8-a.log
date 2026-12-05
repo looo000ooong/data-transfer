@@ -1,0 +1,13 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P8", "cann_module": "/home/w00933195/li920_py/cann_ops_transformer/__init__.py"}
+ninja: no work to do.
+{"case": "P8", "variant": "delivery", "correctness": "pass"}
+{"case": "P8", "variant": "cann", "p50_us": 18.008280312642455, "p90_us": 18.633459694683552, "samples_us": [18.504250328987837, 18.633459694683552, 18.098147120326757, 17.8432441316545, 17.815700266510248, 17.940904945135117, 17.866806592792273, 17.984502483159304, 17.60340528562665, 18.95289169624448, 18.396053928881884, 18.18524906411767, 17.59035512804985, 18.333445768803358, 18.032058142125607, 17.916853539645672], "calls_per_sample": 20, "warmup": 8}
+{"case": "P8", "variant": "delivery", "p50_us": 18.670002464205027, "p90_us": 18.875300884246826, "samples_us": [19.578344654291868, 18.75109737738967, 18.851796630769968, 18.395052757114172, 18.875300884246826, 18.370046745985746, 18.720049411058426, 18.447148613631725, 18.532248213887215, 18.343504052609205, 18.87379912659526, 18.619955517351627, 18.734554760158062, 18.296902999281883, 18.72455468401313, 18.563296180218458], "calls_per_sample": 20, "warmup": 8}

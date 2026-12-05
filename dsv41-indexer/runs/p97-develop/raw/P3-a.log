@@ -1,0 +1,16 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "cann_module": "/home/w00933195/li920_py/cann_ops_transformer/__init__.py"}
+ninja: no work to do.
+[16:23:08] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+2026-12-05 16:22:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 16:23:14  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P3", "variant": "delivery", "correctness": "pass"}
+{"case": "P3", "variant": "cann", "p50_us": 405.0827701576054, "p90_us": 405.5349505506456, "samples_us": [405.76779283583164, 404.84395576640964, 405.5349505506456, 404.8409522511065, 404.64814519509673, 405.2420030348003, 405.3727490827441, 405.2035044878721, 404.52195098623633, 404.99765891581774, 405.3366486914456, 404.69670202583075, 404.80734314769506, 405.1243420690298, 405.041198246181, 405.2385571412742], "calls_per_sample": 20, "warmup": 8}
+{"case": "P3", "variant": "delivery", "p50_us": 354.38002669252455, "p90_us": 354.840443469584, "samples_us": [355.14640621840954, 353.75735023990273, 354.69376016408205, 354.34775054454803, 354.61215302348137, 354.45389803498983, 354.6527004800737, 354.0983540005982, 354.29365234449506, 354.1775047779083, 354.41230284050107, 354.1284007951617, 354.7749016433954, 354.10134587436914, 354.840443469584, 354.1028592735529], "calls_per_sample": 20, "warmup": 8}

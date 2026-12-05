@@ -1,0 +1,15 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+P1: ASC generated
+[16:18:06] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+P2: ASC generated
+[16:18:19] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage prod uses a non-affine loop nest.
+P3: ASC generated
+P4: ASC generated
+[16:18:30] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key uses a non-affine loop nest.
+[16:18:30] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage products uses a non-affine loop nest.
+[16:18:30] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage dots uses a non-affine loop nest.
+[16:18:30] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage tile_scores_aiv0 uses a non-affine loop nest.
+[16:18:30] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage tile_scores_aiv1 uses a non-affine loop nest.
+P5: ASC generated
+P6-P8-score: ASC generated
+P6-P8-topk: ASC generated

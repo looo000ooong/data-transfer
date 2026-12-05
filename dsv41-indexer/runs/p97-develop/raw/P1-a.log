@@ -1,0 +1,15 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P1", "cann_module": "/home/w00933195/li920_py/cann_ops_transformer/__init__.py"}
+ninja: no work to do.
+2026-12-05 16:21:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 16:21:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P1", "variant": "delivery", "correctness": "pass"}
+{"case": "P1", "variant": "cann", "p50_us": 19.091623835265636, "p90_us": 19.80819506570697, "samples_us": [20.39860701188445, 19.80819506570697, 18.74110894277692, 19.340997096151114, 19.035546574741602, 19.341509323567152, 18.772156909108162, 19.34949541464448, 18.70350679382682, 19.153242465108633, 18.827198073267937, 19.14770109578967, 18.98349728435278, 19.19225323945284, 18.893799278885126, 19.03005177155137], "calls_per_sample": 20, "warmup": 8}
+{"case": "P1", "variant": "delivery", "p50_us": 15.24487161077559, "p90_us": 15.73305344209075, "samples_us": [16.20075199753046, 15.18825301900506, 15.635450836271048, 15.239347703754902, 15.73305344209075, 15.535799320787191, 15.522795729339123, 14.950952026993036, 15.19274665042758, 15.079602599143982, 15.426147729158401, 14.977948740124702, 15.329441521316767, 15.14870673418045, 15.250395517796278, 14.991499483585358], "calls_per_sample": 20, "warmup": 8}

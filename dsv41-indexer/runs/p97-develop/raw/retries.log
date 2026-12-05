@@ -1,0 +1,20 @@
+P3-cann-only ok try=1
+P1-a ok try=1
+P1-b ok try=1
+P2-a fail try=1
+P2-a ok try=2
+P2-b ok try=1
+P3-a fail try=1
+P3-a ok try=2
+P3-b ok try=1
+P4-a ok try=1
+P4-b ok try=1
+P5-a ok try=1
+P5-b ok try=1
+P6-a ok try=1
+P6-b ok try=1
+P7-a ok try=1
+P7-b ok try=1
+P8-a ok try=1
+P8-b ok try=1
+ALLDONE

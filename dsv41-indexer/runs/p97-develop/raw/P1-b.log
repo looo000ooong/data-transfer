@@ -1,0 +1,12 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P1", "cann_module": "/home/w00933195/li920_py/cann_ops_transformer/__init__.py"}
+ninja: no work to do.
+{"case": "P1", "variant": "delivery", "p50_us": 15.231070574373007, "p90_us": 15.645450912415981, "samples_us": [25.82675078883767, 15.645450912415981, 15.2163440361619, 15.226844698190689, 14.913850463926792, 15.61890821903944, 15.014002565294504, 15.235296450555325, 15.008007176220417, 15.328952576965094, 15.161256305873394, 15.431141946464777, 14.975958038121462, 15.471701044589281, 15.222840011119843, 15.238847117871046], "calls_per_sample": 20, "warmup": 8}
+{"case": "P1", "variant": "cann", "p50_us": 18.44215439632535, "p90_us": 18.815696239471436, "samples_us": [19.85124545171857, 18.25185026973486, 18.815696239471436, 18.34400463849306, 18.54030415415764, 18.060056027024984, 18.645450472831726, 18.30090768635273, 18.71410058811307, 18.16925359889865, 18.633902072906494, 18.331001047044992, 18.73704604804516, 18.310442101210356, 18.667452968657017, 18.274399917572737], "calls_per_sample": 20, "warmup": 8}

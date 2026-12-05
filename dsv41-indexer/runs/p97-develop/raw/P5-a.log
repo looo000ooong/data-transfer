@@ -1,0 +1,20 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P5", "cann_module": "/home/w00933195/li920_py/cann_ops_transformer/__init__.py"}
+ninja: no work to do.
+[16:23:57] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key uses a non-affine loop nest.
+[16:23:57] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage products uses a non-affine loop nest.
+[16:23:57] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage dots uses a non-affine loop nest.
+[16:23:57] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage tile_scores_aiv0 uses a non-affine loop nest.
+[16:23:57] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage tile_scores_aiv1 uses a non-affine loop nest.
+2026-12-05 16:23:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 16:24:02  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P5", "variant": "delivery", "correctness": "pass"}
+{"case": "P5", "variant": "cann", "p50_us": 17.119920812547207, "p90_us": 17.465197015553713, "samples_us": [18.29995308071375, 17.465197015553713, 16.88934862613678, 17.211795784533024, 16.9053440913558, 17.318502068519592, 17.318502068519592, 17.089152242988348, 16.831746324896812, 17.33499811962247, 16.94489037618041, 16.931851860135794, 16.949395649135113, 17.150689382106066, 16.864249482750893, 17.222343012690544], "calls_per_sample": 20, "warmup": 8}
+{"case": "P5", "variant": "delivery", "p50_us": 16.005506040528417, "p90_us": 16.224803403019905, "samples_us": [16.92790538072586, 15.993509441614151, 16.193301416933537, 15.824695583432913, 16.224803403019905, 15.897850971668959, 16.18225360289216, 15.78665105625987, 15.987502411007881, 15.829247422516346, 16.017502639442682, 16.02855045348406, 16.126700211316347, 15.874800737947226, 16.159203369170427, 15.926850028336048], "calls_per_sample": 20, "warmup": 8}
