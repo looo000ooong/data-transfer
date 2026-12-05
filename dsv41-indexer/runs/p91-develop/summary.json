@@ -1,0 +1,39 @@
+{
+  "round": "p91",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "device": "5",
+  "device_name": "Ascend950PR_9579",
+  "candidate": "p91_long_sharded",
+  "scope": "P6-P8 contiguous BF16 long decode guard",
+  "precision": {
+    "P6": "pass", "P7": "pass", "P8": "pass",
+    "P7_live_lengths": "pass", "P7_output_ownership": "pass",
+    "P7_ties": "pass", "P7_signed": "pass"
+  },
+  "asc_sha256": "0c0fed974f1261726092d3f8906c89247899cfae3e7f964a7bf331bc832a64b6",
+  "asc_matches_readme": true,
+  "source_sha256": "22282f28aba03979cf7172f4c65d1b2c10879094ae7e8b5548b0468ea1ced410",
+  "entry_sha256": "02c9b434de88a4d9d266ed7d460c01442d36683485cb393ba1cb8d0e0dc2e2b4",
+  "handoff": {
+    "8": {"writes": [648, 667], "arrivals": [686], "waits": [689], "reads": [694, 820]},
+    "9": {"writes": [811, 815, 847, 855], "arrivals": [860], "waits": [863], "reads": [911, 912]}
+  },
+  "timing_us": {
+    "P6": {"a": {"current": 18.6352, "p91": 21.2223, "cann": 18.4073},
+           "b": {"current": 18.6031, "p91": 21.2874, "cann": 18.3292}},
+    "P7": {"a": {"current": 18.7231, "p91": 21.1808, "cann": 18.5330},
+           "b": {"current": 18.7100, "p91": 21.3868, "cann": 18.4454}},
+    "P8": {"a": {"current": 18.5931, "p91": 21.2564, "cann": 18.3808},
+           "b": {"current": 18.6239, "p91": 21.1680, "cann": 18.4529}},
+    "p91_vs_current_pct": {"P6": [13.9, 14.4], "P7": [13.1, 14.3], "P8": [14.3, 13.7]},
+    "cann_over_p91": {"P6": [0.867, 0.861], "P7": [0.875, 0.862], "P8": [0.865, 0.872]}
+  },
+  "promotion": {
+    "P3": "p90_radix7 via runs/p90-develop/indexer_fwd_v41.py",
+    "P5": "p83_decode.py",
+    "P4": "p82_decode.py",
+    "others": "p80_live_qresident.py",
+    "P6-P8": "unchanged (p80_live_qresident.py)"
+  },
+  "conclusion": "p91 sharded single-submit decode is correct and its ASC matches the README, but it is 13-16% slower than the current entry on all of P6/P7/P8 across two reverse-order rounds. Do not promote; keep the p90 entry. The extra cost is consistent with 8-way FP32 shard selection plus a 4096-candidate cross-core merge versus the existing single global selection."
+}
