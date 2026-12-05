@@ -1,0 +1,50 @@
+{
+  "round": "p89",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "device": "5",
+  "device_name": "Ascend950PR_9579",
+  "variants": ["current", "p88_integrated", "cann"],
+  "precision": {
+    "P1": "pass", "P2": "pass", "P3": "pass", "P4": "pass",
+    "P5": "pass", "P6": "pass", "P7": "pass", "P8": "pass",
+    "P3_edge": "pass", "P3_signed": "pass", "P3_bucket": "pass"
+  },
+  "asc_sha256": {
+    "p88_hist_quota": "6cde696c56f220c49f7c638ee220c957c1e508983b334e4ca7a4e239a65933f7"
+  },
+  "source_sha256": {
+    "indexer_fwd_v41": "4b7307be9c8b9ef2c0c8dfbcc39f29109e66e6135e11ff05b850906554956141",
+    "p88_hist_quota": "d3d6cafa8f1ba18e8af15f56808e1fe08581192389cb88c4742f7c3243974666"
+  },
+  "timing_us": {
+    "P1": {"current": 15.0936, "p88": 15.1835, "cann": 20.0058},
+    "P2": {"current": 202.1255, "p88": 202.2454, "cann": 216.7492},
+    "P3_a": {"current": 396.3512, "p88": 375.5029, "cann": 363.4133},
+    "P3_b": {"current": 395.7365, "p88": 374.3647, "cann": 364.2601},
+    "P4": {"current": 15.4872, "p88": 15.6687, "cann": 16.8996},
+    "P5": {"current": 15.0728, "p88": 15.3477, "cann": 17.1329},
+    "P6": {"current": 18.7053, "p88": 18.8533, "cann": 18.6219},
+    "P7": {"current": 18.5686, "p88": 18.7323, "cann": 18.8004},
+    "P8": {"current": 18.5526, "p88": 18.7063, "cann": 18.4737},
+    "P3_speedup_pct": [-5.26, -5.40],
+    "non_p3_delta_us": [0.09, 0.12, 0.18, 0.27, 0.15, 0.16, 0.15],
+    "baseline_run_to_run_us": {"P5": [15.02, 15.66]}
+  },
+  "merged_entry_us": {
+    "P3": {"current": 396.0527, "merged": 375.4081, "delta_pct": -5.21},
+    "P1": {"current": 15.0886, "merged": 15.1585, "delta_pct": 0.46},
+    "P2": {"current": 201.0569, "merged": 201.5612, "delta_pct": 0.25},
+    "P4": {"current": 15.1680, "merged": 15.4329, "delta_pct": 1.75},
+    "P5": {"current": 15.0248, "merged": 15.2311, "delta_pct": 1.37},
+    "P6": {"current": 18.5688, "merged": 18.6677, "delta_pct": 0.53},
+    "P7": {"current": 18.5535, "merged": 18.7939, "delta_pct": 1.30},
+    "P8": {"current": 18.5541, "merged": 18.6427, "delta_pct": 0.48}
+  },
+  "promotion": {
+    "P3": "p88_hist_quota via runs/p89-develop/sources/indexer_fwd_v41.py",
+    "P5": "p83_decode.py",
+    "P4": "p82_decode.py",
+    "others": "p80_live_qresident.py"
+  },
+  "conclusion": "p88 integrated: all eight shapes pass. P3 is 5.26%/5.40% faster than the public path. Non-P3 deltas are +0.1-0.35 us, below the 0.64 us run-to-run variance of the same baseline. Promote p88 for P3; CANN cold is still ~3% ahead."
+}

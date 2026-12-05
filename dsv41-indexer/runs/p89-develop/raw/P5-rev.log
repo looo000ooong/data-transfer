@@ -1,0 +1,21 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+[09:49:06] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage key uses a non-affine loop nest.
+[09:49:06] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage products uses a non-affine loop nest.
+[09:49:06] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage dots uses a non-affine loop nest.
+[09:49:06] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage tile_scores_aiv0 uses a non-affine loop nest.
+[09:49:06] /home/w00933195/tilelang/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage tile_scores_aiv1 uses a non-affine loop nest.
+2026-12-05 09:49:02  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 09:49:11  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P5", "variant": "current", "correctness": "pass"}
+{"case": "P5", "variant": "p88_integrated", "correctness": "pass"}
+ninja: no work to do.
+{"case": "P5", "variant": "cann", "p50_us": 12.787902960553765, "p90_us": 13.196247164160013, "samples_us": [14.259398449212313, 12.819201219826937, 12.464204337447882, 12.756604701280594, 12.335507199168205, 12.882344890385866, 12.51130597665906, 12.87579070776701, 12.680550571531057, 13.098644558340311, 12.648000847548246, 12.91434746235609, 12.462702579796314, 12.90435902774334, 12.426648754626513, 13.196247164160013], "calls_per_sample": 20, "warmup": 8}
+{"case": "P5", "variant": "p88_integrated", "p50_us": 15.484943287447095, "p90_us": 15.85930585861206, "samples_us": [16.624957788735628, 15.364540740847588, 15.747605357319117, 15.288905706256628, 15.661993529647589, 15.494192484766245, 15.523750334978104, 15.420152340084314, 15.53479814901948, 15.311944298446178, 15.558802988380194, 15.216798055917025, 15.85930585861206, 15.269906725734472, 15.475694090127945, 15.32949972897768], "calls_per_sample": 20, "warmup": 8}
+{"case": "P5", "variant": "current", "p50_us": 15.19452198408544, "p90_us": 15.415099915117025, "samples_us": [15.415099915117025, 15.218800399452448, 15.29790461063385, 15.445146709680557, 15.094655100256205, 15.22529637441039, 15.158753376454115, 15.183747746050358, 15.255401376634836, 15.198299661278725, 15.190744306892157, 15.081604942679405, 15.172245912253857, 15.104655176401138, 15.146692749112844, 15.211803838610649], "calls_per_sample": 20, "warmup": 8}

@@ -1,0 +1,16 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-05 09:48:49  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 09:48:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P4", "variant": "current", "correctness": "pass"}
+{"case": "P4", "variant": "p88_integrated", "correctness": "pass"}
+ninja: no work to do.
+{"case": "P4", "variant": "cann", "p50_us": 18.954172264784575, "p90_us": 20.001991651952267, "samples_us": [19.928847905248404, 19.219843670725822, 18.366053700447083, 19.33000748977065, 18.79514893516898, 20.03955887630582, 18.87379912659526, 20.001991651952267, 19.30894795805216, 19.306945614516735, 18.650945276021957, 19.03454540297389, 18.459197599440813, 18.323457334190607, 17.81069440767169, 18.555799033492804], "calls_per_sample": 20, "warmup": 8}
+{"case": "P4", "variant": "p88_integrated", "p50_us": 15.548052033409476, "p90_us": 16.35699300095439, "samples_us": [16.35699300095439, 15.263399109244347, 15.59690572321415, 15.280395746231079, 15.567801892757416, 15.32695023342967, 15.528302174061537, 15.338498633354902, 15.820201952010393, 15.818257816135883, 16.36355882510543, 15.943404287099838, 15.821203123778105, 15.188800171017647, 15.423097647726536, 15.181745402514935], "calls_per_sample": 20, "warmup": 8}
+{"case": "P4", "variant": "current", "p50_us": 15.384575817734003, "p90_us": 16.030040569603443, "samples_us": [15.391095075756311, 15.321001410484314, 15.378056559711695, 15.442143194377422, 15.220802742987871, 15.189254190772772, 15.250849537551403, 15.199801418930292, 15.464646276086569, 15.463691670447588, 16.030040569603443, 16.04304416105151, 15.434157103300095, 15.43115358799696, 15.09709982201457, 15.146192163228989], "calls_per_sample": 20, "warmup": 8}

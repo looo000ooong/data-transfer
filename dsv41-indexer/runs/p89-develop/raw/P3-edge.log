@@ -1,0 +1,11 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+{"label": "indexer_fwd_v41", "source": "/home/w00933195/dt_push2/dsv41-indexer/todo/p89/indexer_fwd_v41.py", "sha256": "4b7307be9c8b9ef2c0c8dfbcc39f29109e66e6135e11ff05b850906554956141"}
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P3", "variant": "indexer_fwd_v41", "test": "initial", "correctness": "pass"}
+{"case": "P3", "variant": "indexer_fwd_v41", "test": "in_place_update", "correctness": "pass"}

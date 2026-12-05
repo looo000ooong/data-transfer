@@ -1,0 +1,4 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+CPU reference rank passed for small, large, tied and padded coarse buckets
+{"label": "indexer_fwd_v41", "source": "/home/w00933195/dt_push2/dsv41-indexer/todo/p89/indexer_fwd_v41.py", "sha256": "4b7307be9c8b9ef2c0c8dfbcc39f29109e66e6135e11ff05b850906554956141"}
+P3 exact FP32 threshold, stable ties, mixed prefixes and large buckets passed

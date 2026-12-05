@@ -1,0 +1,15 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+{"case": "P5", "variant": "current", "correctness": "pass"}
+2026-12-05 09:54:12  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+{"case": "P5", "variant": "merged", "correctness": "pass"}
+ninja: no work to do.
+{"case": "P5", "variant": "current", "p50_us": 15.024776803329587, "p90_us": 15.495240222662687, "samples_us": [23.921893443912268, 15.112152323126793, 15.147693920880556, 15.495240222662687, 15.061593148857355, 15.03905514255166, 14.91984585300088, 14.954397920519114, 14.972954522818327, 14.845747500658035, 14.881347306072712, 15.117647126317024, 15.010498464107513, 14.944409485906363, 14.93640011176467, 15.072606038302183], "calls_per_sample": 20, "warmup": 8}
+{"case": "P5", "variant": "merged", "p50_us": 15.231099678203464, "p90_us": 15.479698777198792, "samples_us": [15.583354979753494, 15.479698777198792, 15.100650489330292, 15.262840315699577, 15.041546430438757, 15.357055235654116, 15.001010615378618, 15.306903515011072, 15.43915132060647, 15.242851804941893, 15.003001317381859, 15.299452934414148, 14.884304255247116, 15.219347551465034, 14.904350973665714, 15.191256534308195], "calls_per_sample": 20, "warmup": 8}
+{"case": "P5", "variant": "cann", "p50_us": 12.736354256048799, "p90_us": 13.543840032070875, "samples_us": [13.956951443105936, 12.69555650651455, 12.567348312586546, 12.480700388550758, 12.808199971914291, 12.777152005583048, 12.858747504651546, 12.35549570992589, 13.220799155533314, 12.571853585541248, 13.060052879154682, 12.47219042852521, 12.928841169923544, 12.384040746837854, 13.543840032070875, 12.512248940765858], "calls_per_sample": 20, "warmup": 8}
