@@ -1,0 +1,3 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+Handoff 8: writes [712, 731], arrivals [750], waits [753], reads [778, 868] (zero-based)
+Handoff 9: writes [875, 876, 905, 909], arrivals [914], waits [917], reads [924, 925] (zero-based)
