@@ -1,0 +1,26 @@
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+2026-12-05 14:43:49  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 14:43:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+2026-12-05 14:43:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 14:44:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P7", "variant": "current", "correctness": "pass"}
+2026-12-05 14:44:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=None`
+2026-12-05 14:44:14  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+{"case": "P7", "variant": "p94_public", "correctness": "pass"}
+{"case": "P7", "variant": "p92_public", "correctness": "pass"}
+{"case": "P7", "variant": "p94_fresh_arena", "correctness": "pass"}
+{"case": "P7", "same_stream_queued": "pass", "two_streams": "pass", "fresh_inputs": "pass"}
+{"case": "P7", "live_lengths": "pass", "output_ownership": "pass", "ties": "pass", "signed": "pass"}
+ninja: no work to do.
+{"case": "P7", "variant": "current", "p50_us": 19.127677660435438, "p90_us": 19.609404262155294, "samples_us": [29.056542553007603, 19.609404262155294, 19.09314887598157, 19.343500025570393, 18.835742957890034, 19.349507056176662, 18.991949036717415, 19.132148008793592, 18.877792172133923, 19.45565454661846, 18.973450642079115, 19.251357298344374, 18.812203779816628, 19.123207312077284, 18.79669725894928, 19.186746794730425], "calls_per_sample": 20, "warmup": 8}
+{"case": "P7", "variant": "p94_public", "p50_us": 19.57407803274691, "p90_us": 20.67600144073367, "samples_us": [23.38859485462308, 20.25589346885681, 19.793142564594746, 19.74160550162196, 19.519799388945103, 19.457656890153885, 19.543804228305817, 19.646459259092808, 19.48175486177206, 20.67600144073367, 19.604351837188005, 19.670999608933926, 19.276398234069347, 19.420101307332516, 19.43865790963173, 19.422604236751795], "calls_per_sample": 20, "warmup": 8}
+{"case": "P7", "variant": "p92_public", "p50_us": 21.470949286594987, "p90_us": 21.902844309806824, "samples_us": [22.132706362754107, 21.518755238503218, 21.50869695469737, 21.560851018875837, 21.34600654244423, 21.46919723600149, 21.429103799164295, 21.632947027683258, 21.168752573430538, 21.902844309806824, 21.424097940325737, 21.674006711691618, 21.22680889442563, 21.331501193344593, 21.331501193344593, 21.472701337188482], "calls_per_sample": 20, "warmup": 8}
+{"case": "P7", "variant": "p94_fresh_arena", "p50_us": 23.540796246379614, "p90_us": 24.81170231476426, "samples_us": [24.804205168038607, 24.81170231476426, 23.49819988012314, 24.03155667707324, 23.174739908427, 23.529294412583113, 23.20430940017104, 23.512751795351505, 23.225846234709024, 26.54979471117258, 23.497745860368013, 23.613404482603073, 23.552298080176115, 23.621460422873497, 23.426604457199574, 23.589853662997484], "calls_per_sample": 20, "warmup": 8}
+{"case": "P7", "variant": "cann", "p50_us": 18.519751029089093, "p90_us": 19.70503944903612, "samples_us": [19.22730589285493, 17.835746984928846, 19.50570149347186, 18.679501954466105, 18.058100249618292, 18.18625023588538, 18.77815229818225, 18.171744886785746, 18.682493828237057, 20.575360395014286, 19.70503944903612, 18.31845147535205, 18.360000103712082, 17.622404266148806, 18.926349002867937, 18.012989312410355], "calls_per_sample": 20, "warmup": 8}
