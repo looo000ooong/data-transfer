@@ -422,3 +422,8 @@ p38 已筛出可提升的候选，但交付尚未更新。
 
 - [p90 实卡结果](runs/p90-develop/RESULT.md) P3 晋升，约 354 µs，稳定领先独立进程 CANN 的约 363 µs。P7 的 PR33 BF16 单提交八分片比平面快约 1.31×，绑定只带来约 1% 收益。
 - [p91 P6–P8 单提交精确分片](todo/p91/README.md) 用 FP32 局部 top-k 和归并替换长 decode 两提交，先跑三例和 P7 边界，通过后跑八例晋升回归。
+
+## p91 回传与 p92 长 decode 字节 radix
+
+- [p91 回传](runs/p91-develop/RESULT.md) 八分片精确路径通过精度，但三例 p50 回退约 13%–14%，暂沿用现有入口。
+- [p92 长 decode](todo/p92/README.md) 参照 PR33/CANN 的字节直方图，p91 同拓扑换 4×8-bit FP32 精确选择并复用并列配额。先跑 4K 和 P7 对照，稳定提速后跑八例。
