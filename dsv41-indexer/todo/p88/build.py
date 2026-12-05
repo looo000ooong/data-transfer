@@ -25,10 +25,10 @@ def build(out):
         """
         prefix = T.simd.vadd(lower, T.simd.vsub(index, one32))
         if digit_start != 0 and digit == 2:
-            bins = T.simd.vci(0, "int16")
-            chosen = T.simd.vcmp(bins, count, op="eq")
-            selected = T.simd.vsel(tirx.reinterpret("int16x128", cum), zero16, chosen)
-            le = T.simd.vdupv(T.simd.vcadd(selected), pos="POS_LOWEST")
+            above = T.simd.vcmps(cum, nk, op="gt")
+            big16 = T.simd.vdup(T.int16(32767), "int16", m16)
+            selected = T.simd.vsel(tirx.reinterpret("int16x128", cum), big16, above)
+            le = T.simd.vdupv(T.simd.vcmin(selected), pos="POS_LOWEST")
             # Inclusive end of the cutoff bin minus the zero-based padded rank.
             le32 = T.simd.vcvt(T.simd.vcvt(le, "float32"), "int32")
             quota = T.simd.vsub(le32, T.simd.vdup(rank, "int32", full))

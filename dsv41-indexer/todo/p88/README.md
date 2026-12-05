@@ -8,7 +8,7 @@ p87 的 P3 为 384.32/383.98 µs，比 p80 快约 3%，距同轮 CANN 仍有约 
 
 P3 的 score、N128、FP32 Fixpipe、L0B/L0C/UB 双槽和动态长度保持 p87 口径，P3 以外由 p88 试验模块的 p80 guard 处理。本轮不接入当前正式分发。CPU 模型同时核对精确阈值和配额，覆盖大桶、近分、正负零、跨桶和向量补齐。
 
-WSL 同构建已通过两份 ASC 的检查。p87 哈希与历史一致，p88 ASC SHA256 为 `df105f632b08954d3b95209663a44378f0208de3ec9e5c1ce94c215881d59189`。设备精度和性能由工作机验证。
+实卡修正版取 `min{cum | cum > rank}` 作为阈值 bin 的累计计数，避开了原先的 lane 类型冲突和配额错误。生成脚本已同步实卡源码，p88 工作机 ASC SHA256 为 `6cde696c56f220c49f7c638ee220c957c1e508983b334e4ca7a4e239a65933f7`。 [p88 回传](../../runs/p88-develop/RESULT.md)
 
 ## 工作机执行
 
@@ -22,4 +22,4 @@ bash dsv41-indexer/todo/p88/run.sh /tmp/p88-p3 --pmu
 2. 同卡两轮反序配对 p80、p87、p88、CANN，保留 p50/p90 与原始样本。验证独立 Torch 参考、原地更新长度、负分数、全零、FP32 近分、跨桶和大桶；额外核对第 512 名并列时的精确索引顺序。
 3. `--pmu` 只对 p87、p88 和 CANN 各采一次 `msprof op` 的 `Memory,PipeUtilization` 汇总。主要看 AIV Vec、task、Fixpipe 和实际命中核。工作机无需采 PipeTimeline 或计算流水交集。
 
-回传环境、两份 ASC 与哈希、候选源码与哈希、两轮计时、精度和 PMU 日志及 CSV。若两轮精度通过且 p50/p90 都低于 p87 和 CANN，再接入正式分发并完成 P1–P8 回归。
+回传环境、两份 ASC 与哈希、候选源码与哈希、两轮计时、精度和 PMU 日志及 CSV。最快候选的接入与晋升验证按 [p89 八例回归](../p89/README.md) 执行，CANN 差距单独跟踪。
