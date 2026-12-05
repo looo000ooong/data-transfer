@@ -1,0 +1,40 @@
+{
+  "round": "p95",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "device": "5",
+  "device_name": "Ascend950PR_9579",
+  "candidate": "p95_merge_bucket",
+  "precision": {
+    "P7": "pass", "cross_shard_near_ties": "pass",
+    "live_lengths": "pass", "output_ownership": "pass",
+    "ties": "pass", "signed": "pass"
+  },
+  "asc_sha256": "1168bd9b0497a9033d7b0d8d23e698a26bd0f3e0de52c4db4741c5b203535cd7",
+  "asc_matches_readme": true,
+  "source_sha256": "88c2b279f870675be2261bd65cee2da4ecbbaedb8f2fde957eb87381bf080892",
+  "p92_source_sha256": "6bd313110e659ff04e4a1a19c0f7fe3b04ca5bf4e14524195f61cda1dd42be19",
+  "timing_us_p50": {
+    "a": {"current": 18.5598, "p92_public": 20.5305, "p95_public": 20.6457, "p92_bound": 15.0358, "p95_bound": 15.0145, "cann": 17.7714},
+    "b": {"current": 18.5103, "p92_public": 20.3355, "p95_public": 20.4372, "p92_bound": 14.9704, "p95_bound": 14.9416, "cann": 18.4366}
+  },
+  "deltas_pct": {
+    "p95_bound_vs_p92_bound": [-0.14, -0.19],
+    "p95_public_vs_p92_public": [0.56, 0.50],
+    "p95_public_vs_current": [11.2, 10.4],
+    "p95_bound_vs_current": [-19.1, -19.3],
+    "cann_over_p95_bound": [1.184, 1.234],
+    "cann_over_p95_public": [0.861, 0.902]
+  },
+  "pmu": {
+    "p92": {"task_us": 18.133, "aiv0_time_us": 17.412, "aiv0_vec_us": 8.360, "other_shard_aiv_us": [13.04, 13.05], "other_shard_vec_us": [4.73, 5.06]},
+    "p95": {"task_us": 17.913, "aiv0_time_us": 17.238, "aiv0_vec_us": 8.064, "other_shard_aiv_us": [13.15, 13.15], "other_shard_vec_us": [4.75, 5.08]}
+  },
+  "promotion": {
+    "P3": "p90_radix7 via runs/p90-develop/indexer_fwd_v41.py",
+    "P5": "p83_decode.py",
+    "P4": "p82_decode.py",
+    "others": "p80_live_qresident.py",
+    "P6-P8": "unchanged (p80_live_qresident.py)"
+  },
+  "conclusion": "Replacing the final 4096-candidate merge with the p90 threshold-bucket selection is neutral: bound 15.01/14.94 vs p92 15.04/14.97 (-0.14%/-0.19%), public 20.65/20.44 vs 20.53/20.34 (+0.56%/+0.50%). PMU task drops 18.13 to 17.91 us, but only AIV0 improves by 0.17 us while the other shards rise slightly. The merge is not the critical path. No promotion and no full run; next step is the public-path overhead or a prepared binding."
+}
