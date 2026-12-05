@@ -1,0 +1,86 @@
+=================================================================
+                   >>>>>   MindStudio   <<<<<
+    THE END-TO-END TOOLCHAIN TO UNLEASH HUAWEI ASCEND COMPUTE
+=================================================================
+
+[W1205 15:33:35.457373636 FunctionLoader.cpp:44] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+Loading tilelang libs from dev root: /home/w00933195/tilelang/build
+ninja: no work to do.
+[WARN]  Currently, the root permission is used, which is unrecommended. Please ensure the security of the execution environment and programs.
+[INFO]  Op profiling analysis start.
+[INFO]  Running device task: DeviceProf
+Failed to load op 'kv_quant_sparse_flash_attention_v2': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+ninja: no work to do.
+Failed to register legacy module 'kv_quant_sparse_flash_attention': cannot import name 'convert_kv_quant_sparse_flash_attention' from 'cann_ops_transformer.ops.attention.kv_quant_sparse_flash_attention_v2.graph_convert_kv_quant_sparse_flash_attention' (/home/w00933195/li920_py/cann_ops_transformer/ops/attention/kv_quant_sparse_flash_attention_v2/graph_convert_kv_quant_sparse_flash_attention.py)
+[INFO]  Kernel Cast_b2717900ea7de2d41ea9c63d23aa269b_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Abs_5c5e58e043224cccf51a06108010ae13_high_performance_102 skipped: not selected via --kernel-name.
+[INFO]  Kernel ReduceMax_float32_int64_high_performance_10285 skipped: not selected via --kernel-name.
+[INFO]  Kernel ClipByValueV2_54f1d1caf8fe36c496f699fefe98fbca_high_performance_8 skipped: not selected via --kernel-name.
+[INFO]  Kernel Muls_291664ae3e88b38b8b46c2efbbea27c9_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Log_fb42ea349cd1f1779279250bf66d5d90_high_performance_5 skipped: not selected via --kernel-name.
+[INFO]  Kernel Ceil_5c5e58e043224cccf51a06108010ae13_high_performance_7 skipped: not selected via --kernel-name.
+[INFO]  Kernel Pow_ee98c6628030785f610b924ab1557b31_high_performance_300000001000100 skipped: not selected via --kernel-name.
+[INFO]  Kernel RealDiv_FLOAT32_high_precision_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel ClipByValueV2_54f1d1caf8fe36c496f699fefe98fbca_high_performance_8 skipped: not selected via --kernel-name.
+[INFO]  Kernel Abs_5c5e58e043224cccf51a06108010ae13_high_performance_102 skipped: not selected via --kernel-name.
+[INFO]  Kernel Sub_22da2d463071d0367997632c181a6a76_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Abs_5c5e58e043224cccf51a06108010ae13_high_performance_102 skipped: not selected via --kernel-name.
+[INFO]  Kernel ArgMin_d2de96e53a4ea3822bbd612e0c751cb1_high_performance_10001_mix_aiv skipped: not selected via --kernel-name.
+[INFO]  Kernel Sign_80cbbfa4accec6c45b996f98531ebca9_high_performance_103 skipped: not selected via --kernel-name.
+[INFO]  Kernel Index_float32_high_performance_260 skipped: not selected via --kernel-name.
+[INFO]  Kernel Mul_ee98c6628030785f610b924ab1557b31_high_performance_8 skipped: not selected via --kernel-name.
+[INFO]  Kernel Mul_ee98c6628030785f610b924ab1557b31_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Cast_9f288b80370c6545ffe8cef142d37f5c_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Cast_b2717900ea7de2d41ea9c63d23aa269b_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Abs_5c5e58e043224cccf51a06108010ae13_high_performance_102 skipped: not selected via --kernel-name.
+[INFO]  Kernel ReduceMax_float32_int64_high_performance_10285 skipped: not selected via --kernel-name.
+[INFO]  Kernel ClipByValueV2_54f1d1caf8fe36c496f699fefe98fbca_high_performance_8 skipped: not selected via --kernel-name.
+[INFO]  Kernel Muls_291664ae3e88b38b8b46c2efbbea27c9_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Log_fb42ea349cd1f1779279250bf66d5d90_high_performance_5 skipped: not selected via --kernel-name.
+[INFO]  Kernel Ceil_5c5e58e043224cccf51a06108010ae13_high_performance_7 skipped: not selected via --kernel-name.
+[INFO]  Kernel Pow_ee98c6628030785f610b924ab1557b31_high_performance_300000001000100 skipped: not selected via --kernel-name.
+[INFO]  Kernel RealDiv_FLOAT32_high_precision_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel ClipByValueV2_54f1d1caf8fe36c496f699fefe98fbca_high_performance_8 skipped: not selected via --kernel-name.
+[INFO]  Kernel Abs_5c5e58e043224cccf51a06108010ae13_high_performance_102 skipped: not selected via --kernel-name.
+[INFO]  Kernel Sub_22da2d463071d0367997632c181a6a76_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Abs_5c5e58e043224cccf51a06108010ae13_high_performance_102 skipped: not selected via --kernel-name.
+[INFO]  Kernel ArgMin_d2de96e53a4ea3822bbd612e0c751cb1_high_performance_10001_mix_aiv skipped: not selected via --kernel-name.
+[INFO]  Kernel Sign_80cbbfa4accec6c45b996f98531ebca9_high_performance_103 skipped: not selected via --kernel-name.
+[INFO]  Kernel Index_float32_high_performance_260 skipped: not selected via --kernel-name.
+[INFO]  Kernel Mul_ee98c6628030785f610b924ab1557b31_high_performance_8 skipped: not selected via --kernel-name.
+[INFO]  Kernel Mul_ee98c6628030785f610b924ab1557b31_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Cast_9f288b80370c6545ffe8cef142d37f5c_high_performance_0 skipped: not selected via --kernel-name.
+[INFO]  Kernel Fill_INT64_INT32_high_performance_11 skipped: not selected via --kernel-name.
+[2026-12-05 15:33:43] [2642820] [ProfDataCollect.cpp:1259] [INFO] Start profiling on device 5, kernel: main_kernel
+[2026-12-05 15:33:43] [2642820] [ProfDataCollect.cpp:1296] [INFO] Warm Up enabled. times:5
+[INFO]  Profiling running finished. All task success.
+[INFO]  Start analyze kernel on device: device5, kernel: main_kernel, name is: 0
+[INFO]  Save profiling data with metric [PipeUtilization] success.
+[INFO]  Save profiling data with metric [Memory] success.
+[INFO]  Performance Summary Report:
+
+	1) aicore MTE1 bandwidth utilization lower than 80% when active.
+	2) aicore MTE2 bandwidth utilization lower than 80% when active.
+	3) aicore MTE3 bandwidth utilization lower than 80% when active.
+	4) aicore compute usage lower than 20%.
+	5) aivector MTE2 bandwidth utilization lower than 80% when active.
+	6) aivector compute usage lower than 20%.
+
+[INFO]  Operator Basic Information:
+
+	Op Name: main_kernel
+	Op Type: mix
+	Task Duration(us): 16.896000
+	Block Dim: 28
+	Mix Block Dim: 56
+	Device Id: 5
+	Pid: 2642820
+	Current Freq: 1650
+	Rated Freq: 1650
+
+[INFO]  Profiling results saved in /tmp/p96-p7/pmu-p96/OPPROF_20261205153334_KFJBJTSKQUBBFBFW
+[INFO]  Profiling data parse finished.
+[INFO]  Op profiling finish. Welcome to next use.
