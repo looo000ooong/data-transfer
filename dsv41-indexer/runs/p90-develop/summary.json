@@ -1,0 +1,59 @@
+{
+  "round": "p90",
+  "tilelang": "f31c019d7791c4d5c353ae34cc908ab1a7d7835c",
+  "device": "5/6/7",
+  "device_name": "Ascend950PR_9579",
+  "p3": {
+    "variants": ["p80", "p88", "p90_radix7", "cann"],
+    "precision": {"p90_radix7": {"initial": "pass", "in_place_update": "pass", "signed": "pass", "cpu_bucket": "pass", "device_bucket": "pass"}},
+    "asc_sha256": {
+      "p88": "6cde696c56f220c49f7c638ee220c957c1e508983b334e4ca7a4e239a65933f7",
+      "p90_radix7": "90529253e3514d2f6c358386ed2cec4f1d15dbdcf7032d7881522fc7955930ef"
+    },
+    "source_sha256": {"p90_radix7": "67ee22c0829d1efc2587ae145574ead0a600ee06febb9e1a885d9fab36a0486f"},
+    "timing_us": {
+      "a": {"p80": 396.6564, "p88": 374.8352, "p90": 354.3542, "cann_hot": 405.3830},
+      "b": {"p80": 395.6837, "p88": 374.2829, "p90": 353.6184, "cann_hot": 404.4063},
+      "cann_cold_probe": [362.66, 362.57, 362.53],
+      "p90_vs_p88_pct": [-5.46, -5.53],
+      "p90_vs_p80_pct": [-10.66, -10.63],
+      "cann_over_p90_cold": [1.023, 1.025]
+    },
+    "pmu": {
+      "p88": {"task_us": 378.404, "cube_us": 192.89, "fixpipe_us": 245.87, "mte1_us": 40.72, "mte2_us": 213.83, "aiv_vec_us": 258.07, "aiv_task_us": 374.74},
+      "p90": {"task_us": 360.124, "cube_us": 192.89, "fixpipe_us": 248.28, "mte1_us": 40.63, "mte2_us": 219.00, "aiv_vec_us": 253.75, "aiv_task_us": 355.80},
+      "cann": {"task_us": 416.509, "cube_us": 192.82, "fixpipe_us": 120.42, "mte1_us": 140.49, "mte2_us": 212.87, "aiv_vec_us": 223.72, "aiv_task_us": 413.71}
+    }
+  },
+  "eight_shape": {
+    "P1": {"current": 15.1099, "p90": 15.2156, "cann": 18.4078},
+    "P2": {"current": 201.3689, "p90": 201.7054, "cann": 216.5739},
+    "P3": {"current": 396.8565, "p90": 354.7896, "cann": 365.8474},
+    "P4": {"current": 15.2952, "p90": 15.6224, "cann": 17.0143},
+    "P5": {"current": 14.9714, "p90": 15.3415, "cann": 16.7651},
+    "P6": {"current": 18.5338, "p90": 18.6194, "cann": 18.4957},
+    "P7": {"current": 18.5723, "p90": 18.8170, "cann": 18.5706},
+    "P8": {"current": 18.5080, "p90": 18.6555, "cann": 18.4924},
+    "precision": "P1-P8 pass"
+  },
+  "p7_diagnostic": {
+    "public_a": {"current": 18.0573, "bound": 17.9574, "cann": 19.0838},
+    "public_b": {"current": 17.9707, "bound": 17.7776, "cann": 18.5390},
+    "precision": "pass", "live_lengths": "pass", "ownership": "pass",
+    "pr33": {
+      "fp8_native": 9.5623, "fp8_tile256": 9.3970,
+      "bf16_tile256": 10.1152, "bf16_unsharded": 13.2579,
+      "precision": "all pass",
+      "sharded_vs_unsharded": 1.31,
+      "pmu_task_us": {"fp8_native": 10.719, "bf16_tile256": 13.851, "bf16_unsharded": 16.858}
+    },
+    "conclusion": "Bound beats CANN by 4-6% but only ~1% over current; record caller input-reuse precondition. PR33 sharded bf16 is 1.31x faster than unsharded; port sharded first, then restore exact FP32 ranking/values."
+  },
+  "promotion": {
+    "P3": "p90_radix7 via runs/p90-develop/indexer_fwd_v41.py",
+    "P5": "p83_decode.py",
+    "P4": "p82_decode.py",
+    "others": "p80_live_qresident.py"
+  },
+  "conclusion": "Two-pass 7-bit coarse radix cuts P3 to 354.35/353.62 us: 5.5% faster than p88, 10.6% faster than p80, and 2.3-2.5% faster than cold CANN. Eight-shape precision passes; non-P3 deltas are within run-to-run noise. Promote p90 for P3."
+}
