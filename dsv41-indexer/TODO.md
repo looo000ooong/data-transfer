@@ -427,3 +427,8 @@ p38 已筛出可提升的候选，但交付尚未更新。
 
 - [p91 回传](runs/p91-develop/RESULT.md) 八分片精确路径通过精度，但三例 p50 回退约 13%–14%，暂沿用现有入口。
 - [p92 长 decode](todo/p92/README.md) 参照 PR33/CANN 的字节直方图，p91 同拓扑换 4×8-bit FP32 精确选择并复用并列配额。先跑 4K 和 P7 对照，稳定提速后跑八例。
+
+## p92 回传与 p93 P7 开销拆分
+
+- [p92 回传](runs/p92-develop/RESULT.md) 4K 选择器快 13%–21%，整核仍约 21.1 µs，未晋升。
+- [p93 P7 分配与分片就绪](todo/p93/README.md) 同卡测公开入口、工作区复用及预分配输出，配少量 device task 汇总。WSL 核对现有 flag 不支持任意 block 分组，分片局部就绪需改变 score 归属后再上板。
