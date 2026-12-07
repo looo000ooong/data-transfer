@@ -37,7 +37,7 @@ PR #34 是当前内核最快的实现，取代 p90/p83/p82/p80 组合。八例�
 
 ### MFU / BWU（kernel-only）
 
-口径：useful FLOP = `2·B·H·D·Σ_s visible(s)`，只计 score GEMM（relu、加权、topk 不计入 Cube 分子）；bytes = Q + K + W + lengths + 输出，长 decode 另计 logits 写+读，短 decode 另计 scratch。峰值取 Cube bf16 378 TFLOPS、HBM 1.6 TB/s；机器平衡点 236 FLOP/B。时间用上表 kernel-only。
+口径：useful FLOP = `2·B·H·D·Σ_s visible(s)`，只计 score GEMM（relu、加权、topk 不计入 Cube 分子）；bytes = Q + K + W + lengths + 输出，长 decode 另计 logits 写+读，短 decode 另计 scratch。峰值取 Cube bf16 378 TFLOPS、HBM 1.6 TB/s；机器平衡点 236 FLOP/B。本机为 950PR **9579**（`npu-smi` NPU Name 9579，`memory_size=137438953472 B` = 128 GiB，28 AIC / 56 AIV），对应白皮书 128 GB 档的 1.6 TB/s；1.4 TB/s 是 112 GiB 的 957b/957bx SKU，不适用于本机。时间用上表 kernel-only。
 
 | 用例 | 时间 µs | useful GFLOP | MFU | 字节 MB | BWU | AI FLOP/B | 瓶颈 | roofline 下限 µs |
 |---|---:|---:|---:|---:|---:|---:|---|---:|
