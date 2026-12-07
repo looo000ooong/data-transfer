@@ -880,3 +880,21 @@
   P2-a/P3-a 各重试一次。失败日志已保留。
 - **当前最优不变**：P3 p90_radix7、P5 p83、P4 p82、其余（含 P6–P8）
   p80；交付入口 `delivery/indexer_topk.py`。
+
+## PR #34 晋升（kernel-only 性能指标）
+
+- 用户决定：最优算子按 PR #34 来，性能指标采用 kernel-only
+  `do_bench(backend="msprof")`（只计设备内核时间）。
+- 交付入口 `delivery/indexer_topk.py` 改为直接导出
+  `delivery/pr34_indexer/`（tilelang 分支 `84c4bab5` 的
+  `indexer.py`、`_kernels.py`、`__init__.py`）。
+- 八例精度全过（独立 FP32 参考）。卡 4，CANN 9.2 `li920`，
+  TileLang `f31c019d`，单位 µs：
+  P1 15.1/19.5（1.291×）、P2 204.9/242.9（1.185×）、
+  P3 359.3/417.6（1.162×）、P4 7.0/11.1（1.588×）、
+  P5 12.0/14.4（1.200×）、P6 8.8/18.1（2.050×）、
+  P7 9.0/18.1（2.024×）、P8 9.0/18.2（2.024×）。
+- 公开入口端到端仍约 26 µs（P6–P8）：长 decode 是 score、select
+  两次提交，host 开销约 17 µs；按完整公开调用计时会慢于 CANN。
+  该口径仅作参考，不作为本轮指标。
+- 当前最优：PR #34（全部 P1–P8）。

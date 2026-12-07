@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Lightning Indexer 最优公开算子
 
-交付入口为 [delivery/indexer_topk.py](delivery/indexer_topk.py)，基于截至 p96 回传已晋升的 p90/p83/p82/p80 组合。保留仓库目录结构即可使用，入口直接导出历史实测的调用函数。目标设备为 Ascend950PR，TileLang 为 `f31c019d7791c4d5c353ae34cc908ab1a7d7835c`，性能 baseline 为 CANN 9.2 `LightningIndexerV2`（`li920`）。
+交付入口为 [delivery/indexer_topk.py](delivery/indexer_topk.py)，实现为 **PR #34**（tilelang 分支 `84c4bab5`，vendored 到 `delivery/pr34_indexer/`）。性能指标采用 kernel-only 口径：`do_bench(..., backend="msprof")`，只计设备内核时间，不含 Python/launch 开销。目标设备为 Ascend950PR；实测环境为 CANN 9.2 `li920` + TileLang `f31c019d7791c4d5c353ae34cc908ab1a7d7835c`。
 
 ## 接口
 
@@ -15,7 +15,27 @@ indices, values = indexer_fwd_v41_topk_batched(q, k, weights, lengths, topk=512)
 
 单 batch 的输入为 BF16 Q `[S, 32, 128]`、BF16 K `[C, 128]`、FP32 权重 `[S, 32]` 和 int32 可见长度 `[S]`。多 batch 接口在各输入前增加 batch 维。Q/K 的 FP4 fake-quant 由调用方完成，算子接收处理后的 BF16 张量。两入口默认 `apply_mask=True`、`offset=0`。输出为 int32 升序索引和对应 FP32 分数，不足 top-k 的位置填 `-1/-inf`。P1 使用 `topk=256`。
 
-## P1–P8 路径与历史实测
+## PR #34 最优算子（当前交付）
+
+PR #34 是当前内核最快的实现，取代 p90/p83/p82/p80 组合。八例精度全部通过（独立 FP32 参考）。指标为 kernel-only `do_bench(backend="msprof")`，卡 4，CANN 9.2 `li920`，TileLang `f31c019d`；单位 µs。
+
+| 用例 | ours | CANN | CANN ÷ ours |
+|---|---:|---:|---:|
+| P1 | 15.1 | 19.5 | 1.291 |
+| P2 | 204.9 | 242.9 | 1.185 |
+| P3 | 359.3 | 417.6 | 1.162 |
+| P4 | 7.0 | 11.1 | 1.588 |
+| P5 | 12.0 | 14.4 | 1.200 |
+| P6 | 8.8 | 18.1 | 2.050 |
+| P7 | 9.0 | 18.1 | 2.024 |
+| P8 | 9.0 | 18.2 | 2.024 |
+
+说明：
+
+- PR #34 长 decode 是 score、select 两次提交，kernel 8.8–9.0 µs，但公开入口端到端约 26 µs；若按完整公开调用计时，P6–P8 会慢于 CANN。本表按 kernel-only 口径。
+- 旧 p90 交付（公开调用约 18.9 µs）保留在下文作为历史；其 kernel 约 13–15 µs。
+
+## 历史：p90 交付路径（已被 PR #34 取代）
 
 以下是 p90 晋升回归中交付组合与 CANN 的同例配对数据，单位为 µs。八例精度均通过。P2 当时遇到设备报错后在另一张卡单独配对重跑。p97 会对新交付入口在同一张卡上重新验收。[p90 结果与原始样本](runs/p90-develop/RESULT.md)
 
@@ -57,7 +77,7 @@ bash dsv41-indexer/todo/p97/run.sh /tmp/p97-delivery
 按 [p97 TODO](todo/p97/README.md) 回传八例独立参考精度、两轮 p50/p90、原始样本和同构建 ASC。上表是历史实测；p97 验收结果见下方。早期仅 score 的 C2/C5 见 [历史交付说明](https://github.com/looo000ooong/data-transfer/blob/6a97573a30615a9302ecc7ae1a9f5dbb2067bb32/dsv41-indexer/DELIVERY.md)。
 
 
-## p97 交付验收结果
+## 历史：p97 交付验收（p90 入口）
 
 同一张设备 5、TileLang `f31c019d`、CANN 9.2 `li920`，两轮反序配对。
 八例精度全部通过，七份 ASC 与预验证哈希一致。单位 µs。

@@ -1295,3 +1295,18 @@
 - 结论：交付入口在 P1/P2/P3 稳定领先 CANN；P6–P8 仍受公开路径
   host-bound 限制。当前最优不变。
 - 证据：`runs/p97-develop/`、`ROUND_p97.md`、`DELIVERY.md`
+
+## E73（PR #34 晋升，kernel-only 指标）
+
+- 来源：用户决定最优算子按 PR #34；性能指标用 kernel-only
+  `do_bench(backend="msprof")`。
+- 交付入口改为 `delivery/pr34_indexer/`（tilelang 分支
+  `84c4bab5`），`delivery/indexer_topk.py` 直接导出。
+- 八例精度全过。卡 4，CANN 9.2 `li920`，TileLang `f31c019d`，
+  单位 µs（ours/CANN）：P1 15.1/19.5、P2 204.9/242.9、
+  P3 359.3/417.6、P4 7.0/11.1、P5 12.0/14.4、P6 8.8/18.1、
+  P7 9.0/18.1、P8 9.0/18.2；CANN ÷ ours 1.16–2.05。
+- 公开入口端到端约 26 µs，长 decode 两次提交导致 host-bound；
+  该口径仅参考。
+- 结论：PR #34 成为当前最优算子（全部 P1–P8）。
+- 证据：`DELIVERY.md`、`delivery/pr34_indexer/`。

@@ -1,13 +1,11 @@
-"""Public entry points for the promoted P1–P8 Lightning Indexer."""
+"""Public entry points for the DeepSeek V4.1 Lightning Indexer.
 
-import importlib.util
-from pathlib import Path
+The implementation is PR #34 (tilelang branch, commit 84c4bab5) vendored
+under ``delivery/pr34_indexer``.  It supersedes the earlier p90/p83/p82/p80
+combination: the long-decode kernel is ~8.8 us on Ascend950PR versus
+~13-15 us for the p90 lineage.
+"""
 
+from pr34_indexer import indexer_fwd_v41_topk, indexer_fwd_v41_topk_batched
 
-_source = Path(__file__).resolve().parents[1] / "runs/p90-develop/indexer_fwd_v41.py"
-_spec = importlib.util.spec_from_file_location("dsv41_indexer_promoted", _source)
-_impl = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_impl)
-
-indexer_fwd_v41_topk = _impl.indexer_fwd_v41_topk
-indexer_fwd_v41_topk_batched = _impl.indexer_fwd_v41_topk_batched
+__all__ = ["indexer_fwd_v41_topk", "indexer_fwd_v41_topk_batched"]
