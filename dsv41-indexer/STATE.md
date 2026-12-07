@@ -898,3 +898,19 @@
   两次提交，host 开销约 17 µs；按完整公开调用计时会慢于 CANN。
   该口径仅作参考，不作为本轮指标。
 - 当前最优：PR #34（全部 P1–P8）。
+
+### PR #34 MFU / BWU（kernel-only）
+
+- 口径：useful FLOP = 2·B·H·D·Σ visible(s)，只计 score GEMM；
+  bytes = Q+K+W+lengths+输出，长 decode 加 logits 写+读，短 decode
+  加 scratch。峰值 Cube bf16 378 TFLOPS、HBM 1.6 TB/s，平衡点
+  236 FLOP/B。
+- P1：MFU 9.41%、BWU 22.25%、AI 99.9（访存受限，下限 3.36 µs）。
+- P2：MFU 44.36%、BWU 15.68%、AI 668.5（计算受限，下限 90.9 µs）。
+- P3：MFU 50.62%、BWU 18.06%、AI 662.1（计算受限，下限 181.9 µs）。
+- P4：MFU 0.63%、BWU 4.94%、AI 30.3（小 shape 固定开销，下限 0.35 µs）。
+- P5：MFU 5.92%、BWU 46.09%、AI 30.3（下限 5.53 µs）。
+- P6：MFU 8.07%、BWU 61.53%、AI 31.0（下限 5.41 µs）。
+- P7/P8：MFU 7.89%、BWU 60.16%、AI 31.0（下限 5.41 µs）。
+- 结论：P2/P3 计算受限，离 roofline 约 2 倍；P6–P8 访存受限，
+  离 roofline 约 1.6 倍；P4/P1 小 shape 固定开销主导。
