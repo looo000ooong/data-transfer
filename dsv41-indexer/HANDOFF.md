@@ -3,10 +3,11 @@
 目标：在一台**全新的 Ascend 设备**上继续调优，不复用旧机器的目录、环境变量或进程。
 下面只说明需要哪几个仓、每个仓怎么用、指标怎么测。
 
-建议先定义四个变量，后文都用它们：
+建议先定义五个变量，后文都用它们：
 
 ```bash
 export TL=<tilelang 仓路径>          # PR #34 所在仓
+export OT=<ops-transformer 仓路径>   # baseline 所在仓
 export DT=<data-transfer 仓路径>     # 历史工作与交付
 export HARNESS=<harness 仓路径>      # Operator Harness
 export WS=<harness 工作区路径>
@@ -19,8 +20,12 @@ export WS=<harness 工作区路径>
 | 仓 | 地址 | 用途 |
 |---|---|---|
 | tilelang | `https://github.com/looo000ooong/tilelang.git` | PR #34 的 kernel 与 host 入口 |
+| ops-transformer | `https://gitcode.com/cann/ops-transformer.git` | **baseline**：CANN `LightningIndexerV2` 的源码与 torch 扩展 |
 | data-transfer | `https://github.com/looo000ooong/data-transfer.git` | 历史轮次、当前交付、实验记录 |
 | tilelang-mlir-ascend | `https://github.com/tile-ai/tilelang-mlir-ascend.git` | Operator Harness（`harness` 分支） |
+
+注意：baseline **不是** CANN toolkit 本身。CANN 只提供编译器和运行时；
+`LightningIndexerV2` 的算子实现、host 接口和 torch 扩展都在 ops-transformer 仓里。
 
 当前交付的 PR #34 版本是 tilelang 仓 `ascend/lightning-indexer-v41` 分支的
 commit `84c4bab5`。分支头可能已经前进；用新头时务必重新跑精度和计时。
@@ -91,10 +96,37 @@ from indexer_topk import indexer_fwd_v41_topk, indexer_fwd_v41_topk_batched
 
 ---
 
-## 2. Baseline 怎么构建
+## 2. Baseline 仓与用法
 
-Baseline 是 CANN `LightningIndexerV2`，通过 CANN 的 ops-transformer / torch_npu
-封装调用（模块名通常是 `cann_ops_transformer`）。核心调用：
+Baseline 是**单独的 ops-transformer 仓**，不是 CANN toolkit：
+
+```bash
+git clone https://gitcode.com/cann/ops-transformer.git "$OT"
+cd "$OT"
+git checkout master          # 本次参考版本 d16a86ff3
+```
+
+要用的算子目录是**顶层**的：
+
+```
+attention/lightning_indexer_v2/
+  op_host/        # host 接口、metadata
+  op_kernel/      # AscendC kernel
+  torch_extension/  # torch 扩展，安装后模块名 cann_ops_transformer
+  examples/ tests/ docs/
+```
+
+不要用 `experimental/attention/lightning_indexer_v2`：那个只支持 arch22
+（910B/910_93），文档明确说不支持 950。
+
+构建/安装按仓内说明走。torch 扩展在首次 import 时也会通过
+`torch.utils.cpp_extension` JIT 构建，需要：
+
+- `ninja` 在 `PATH` 上；
+- `CXX=/usr/bin/g++-11 CC=/usr/bin/gcc-11`（默认 `c++` 可能是 g++-9，不认 C++20）；
+- 一个可用的 CANN toolkit 作为编译器和运行时。
+
+安装好后模块名是 `cann_ops_transformer`。核心调用：
 
 ```python
 import cann_ops_transformer as c
@@ -119,7 +151,8 @@ def baseline_call():
 
 要点：
 
-- CANN 的 K 形状是 `[B, C, 1, D]`；我们的入口是 `[C, D]` / `[B, C, D]`。
+- baseline 的 K 形状是 `[B, C, 1, D]`；我们的入口是 `[C, D]` / `[B, C, D]`。
+- baseline 是 **score + topk 融合**的单个 kernel；不要拿它当逐元素 score 参考。
 - prefill（S>1）用 `mask_mode=3`、`cmp_ratio=r`；decode（S=1）用 `mask_mode=0`、
   `cmp_ratio=1`。
 - 输入先做 FP4 fake-quant：`q = fp4_fake_quant(q)`、
@@ -371,8 +404,9 @@ ROUND_pNN.md
 # 1) 确认设备与 SKU（AIC/AIV、HBM 档位、健康状态）
 npu-smi info
 
-# 2) 取三个仓
+# 2) 取四个仓
 git clone https://github.com/looo000ooong/tilelang.git "$TL"
+git clone https://gitcode.com/cann/ops-transformer.git "$OT"
 git clone https://github.com/looo000ooong/data-transfer.git "$DT"
 git clone https://github.com/tile-ai/tilelang-mlir-ascend.git "$HARNESS"
 
