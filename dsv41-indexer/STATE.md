@@ -914,3 +914,16 @@
 - P7/P8：MFU 7.89%、BWU 60.16%、AI 31.0（下限 5.41 µs）。
 - 结论：P2/P3 计算受限，离 roofline 约 2 倍；P6–P8 访存受限，
   离 roofline 约 1.6 倍；P4/P1 小 shape 固定开销主导。
+
+### PR #34 P6–P8 计时修正（2026-12-08）
+
+- `do_bench(backend="msprof")` 的解析器按 kernel 名聚合；score 和
+  select 都叫 `main`，两者都有记录时只取 AIC 记录
+  （`dur_list = aic_list or aiv_list`），丢掉 AIV-only 的 select。
+- `msprof op` 实测 P6：score 9.12 µs + select 11.12 µs = 20.24 µs；
+  CANN `LightningIndexerV2` 是单 kernel，18.2 µs。P6–P8 实际由
+  CANN 领先（CANN ÷ ours 0.89–0.90×），此前 2.05×/2.02× 作废。
+- 修正后 P6–P8：MFU 3.51%、BWU 26.75%、AI 31.0、roofline 下限
+  5.41 µs（headroom 3.74×）。
+- P1–P5 是单 kernel，数字仍有效；P3 用 msprof op 复核 358.13 µs
+  vs do_bench 359.3 µs，差 0.3%。

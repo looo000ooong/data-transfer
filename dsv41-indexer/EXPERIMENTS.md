@@ -1316,3 +1316,8 @@
   P6 8.07%/61.53%、P7 7.89%/60.16%、P8 7.89%/60.16%。
   P2/P3 计算受限（离 roofline 约 2 倍）；P6–P8 访存受限
   （约 1.6 倍）；P4/P1 小 shape 固定开销主导。
+- **修正（2026-12-08）**：`do_bench(backend="msprof")` 对同名多 kernel
+  只取 AIC 记录，PR #34 的 score/select 都叫 `main`，select 是
+  AIV-only，被丢掉。`msprof op` 实测 P6 为 9.12 + 11.12 = 20.24 µs，
+  CANN 单 kernel 18.2 µs。P6–P8 改为 CANN 领先（0.89–0.90×）；
+  修正后 MFU 3.51%、BWU 26.75%。P1–P5 单 kernel 数字仍有效。

@@ -8,7 +8,7 @@
   `dsv41-indexer/delivery/pr34_indexer/`，入口 `delivery/indexer_topk.py`。
 - 性能指标采用 **kernel-only**：`do_bench(..., backend="msprof")`，只计设备内核时间。
 - 八例 kernel-only 相对 CANN：P1 1.29×、P2 1.19×、P3 1.16×、P4 1.59×、
-  P5 1.20×、P6 2.05×、P7 2.02×、P8 2.02×。
+  P5 1.20×；P6–P8 是 0.89–0.90×（CANN 领先）。
 - 公开入口端到端 P6–P8 约 26 µs（score、select 两次提交），旧 p90 单提交约
   18.9 µs；端到端口径只作参考，不作为本轮指标。
 
@@ -166,6 +166,10 @@ t_cann = do_bench(bfn, backend="msprof", warmup=25, rep=100,
 
 - `do_bench` 自己做 warmup、自动决定 repeat，并过滤它插入的 cache-flush kernel。
 - 每次调用重新分配输出，和真实调用一致。
+- **重要限制**：`do_bench(backend="msprof")` 的解析器按 kernel 名聚合；同名多 kernel
+  且分属 AIC/AIV 时只取 AIC 记录（`dur_list = aic_list or aiv_list`）。PR #34 的
+  score/select 都叫 `main`，select 是 AIV-only，会被丢掉，导致 P6–P8 从 20.24 µs
+  被低估成 8.8–9.0 µs。多 kernel 场景用 `msprof op` 的 `OpBasicInfo.csv` 复核。
 - 一行一个 case 输出：`case B S C K acc ours_us cann_us cann/ours`。
 
 运行：
@@ -212,9 +216,9 @@ msprof op --aic-metrics=Memory,PipeUtilization \
 | P3 | 359.3 | 417.6 | 1.162 | 50.62% | 18.06% |
 | P4 | 7.0 | 11.1 | 1.588 | 0.63% | 4.94% |
 | P5 | 12.0 | 14.4 | 1.200 | 5.92% | 46.09% |
-| P6 | 8.8 | 18.1 | 2.050 | 8.07% | 61.53% |
-| P7 | 9.0 | 18.1 | 2.024 | 7.89% | 60.16% |
-| P8 | 9.0 | 18.2 | 2.024 | 7.89% | 60.16% |
+| P6 | 20.24 | 18.1 | 0.894 | 3.51% | 26.75% |
+| P7 | 20.24 | 18.1 | 0.894 | 3.51% | 26.75% |
+| P8 | 20.24 | 18.2 | 0.899 | 3.51% | 26.75% |
 
 ## 5. Harness 的构建与使用
 
